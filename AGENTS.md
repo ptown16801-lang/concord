@@ -75,7 +75,7 @@ required checks; explain the precise next action when a commit remains pending.
 Commit permission alone does not establish push, merge or deployment permission.
 
 Concord's own technical records (audits, specifications, assessments, verification reports) live in this repository; Linear holds the task description and links to the pull request.
-Research from outside sources is filed privately under the owner's research guide, not in this repository.
+Research (owner decision, 2026-12-01): `research/` holds the reports, reviews and syntheses for Concord, and is public on GitHub. Paper texts, third-party code, pinned source inputs, credentials and private records stay out of Git.
 
 ## Public information
 
