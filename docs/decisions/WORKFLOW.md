@@ -165,7 +165,3 @@ are recorded but not network-validated in ordinary checks. Historical source lin
 may be redacted or marked unavailable in a public derivative, with originals
 preserved privately. Humans must review these limits. Required owner decisions cannot be satisfied with fabricated
 URLs/dates, a passing check or a placeholder “approval.”
-
-## Open process items
-
-- **Data-protection rules.** Owner question (2026-11-27): are some of Concord's data-protection rules too strict? Process item, not a separate issue. It will be examined in the research synthesis (`research/`, topic "Data protection"). Add decisions only through the steps above.
