@@ -1,18 +1,12 @@
-# Decision maintenance — 2026-09-24
-
-Prepared a source-backed root master and historical reconciliation on an isolated
-branch; added maintenance instructions, reproducible summary and offline-capable
-validation. No substantive policy adoption or product implementation is claimed.
-Published for review as PR41; integration remains pending. See `docs/decisions/RECEIPT.md`.
-
-The reconciliation-difference audit records JON-163 draft.3 and its actual advisory
-response, preserves the existing CONCORD-WF-002 consultation instruction and ID,
-corrects stale publication/project-identity wording, and indexes newer local work
-without repeating or merging it. See `docs/decisions/RECONCILIATION_AUDIT_2026-09-24.md`.
-
 # Changelog
 
 This file consolidates the implementation history that was previously split across divergent Finger branches and pull-request descriptions. Historical branches/commits remain available as provenance; this log records the reconciled state rather than rewriting those histories.
+
+## 2026-11-14 — Bootstrap impeachment, population and eligibility
+
+### Added
+
+- Added the bootstrap impeachment service, store and authorities, eligibility, the population registry with its `001_population.sql` migration, shared input validation (`src/validation.js`), two test-support workers and three test files, through PR #70 (merge `fa38bc0`, JON-261). The approved bootstrap impeachment specification and its working copy are under `docs/specs/`. These are local, synthetic components; no production authority or deployment is claimed. No decision change.
 
 ## 2026-11-10 — AGT governance sandbox
 
@@ -20,13 +14,33 @@ This file consolidates the implementation history that was previously split acro
 
 - Added the AGT governance sandbox: admission contracts in `contracts/`, local examples in `examples/agt-local/`, the adapter, policy worker, policy evidence and sandbox runtime in `src/governance/`, three AGT test files, and the sandbox, audit and JON-132 rowid-repair documents. AGT files are identical to the head of PR #50 (`9e40e86`), which carries the audit fixes from PR #34 and the rowid approval repair, except `examples/agt-local/isolation.js` and `docs/decisions/JON132_ROWID_REPAIR_20261014.md`, which have machine paths removed.
 - Added the `@microsoft/agent-governance-sdk` 5.0.0 dependency (with a `js-yaml` 5.4.2 override of the SDK's pinned 5.2.1, kept from PR #34 to address the YAML denial-of-service advisory GHSA-pm4m-ph32-ghv5), its lockfile entries, the `governance:*` scripts, and `npm ci --ignore-scripts` in CI.
-- Nothing else from draft PR #37 (voting, bootstrap impeachment, population, eligibility, archive verifier, runtime preflight, review workflow, decision register changes) is included. No decision change.
+- At this date nothing else from draft PR #37 (voting, bootstrap impeachment, population, eligibility, archive verifier, runtime preflight, review workflow, decision register changes) was included. Bootstrap impeachment, population and eligibility followed on 2026-11-14 (entry above). No decision change.
 
 ## 2026-11-09 — Finger removed
 
 ### Removed
 
 - Removed Finger (the browser interaction-capture demo) from the repository: `src/finger/`, `src/server.js`, the `public/` demo files, the four Finger test files, the `package.json` Finger exports and `start` script, and the Finger component reference. The project owner decided Finger is not part of Concord. Earlier entries below and the dated records under `docs/` are unchanged historical records; git history keeps the removed files. The default branch no longer has a runnable application or a startup command.
+
+## 2026-11-09 — Scheduler harness and research folder
+
+### Added
+
+- Added the synthetic scheduler simulation harness from PR #33 (JON-128) under `test/scheduler/`, marked as research (PR #65, merge `f0fe109`, JON-252). It selects no production scheduler.
+- Added the public `research/` folder with the JON-127 scheduler comparison under `research/jon127/` (PR #66, JON-255). Research only; nothing in it is adopted or decided.
+
+## 2026-09-24 — Decision maintenance
+
+Prepared a source-backed root master and historical reconciliation on an isolated
+branch; added maintenance instructions, reproducible summary and offline-capable
+validation. No substantive policy adoption or product implementation is claimed.
+Published for review as PR41 and merged into `Develo` on 2026-09-24 (merge commit
+`441f135`; see CON-074). See `docs/decisions/RECEIPT.md`.
+
+The reconciliation-difference audit records JON-163 draft.3 and its actual advisory
+response, preserves the existing CONCORD-WF-002 consultation instruction and ID,
+corrects stale publication/project-identity wording, and indexes newer local work
+without repeating or merging it. See `docs/decisions/RECONCILIATION_AUDIT_2026-09-24.md`.
 
 ## Unreleased — reconciliation audit, 2026-09-16
 
