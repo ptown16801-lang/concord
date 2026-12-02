@@ -24,8 +24,8 @@ These links identify the source revisions with recorded design acceptance. Maint
 
 Read each candidate's scope and the [status page](PROJECT_STATUS.md) before treating it as an integrated capability.
 
-- [Governance integration](https://github.com/ptown16801-lang/concord/pull/37) — combined governance components and subsequent repairs.
-- [Synthetic scheduler evaluation](https://github.com/ptown16801-lang/concord/blob/e4b979dea42e606bc8ac0b64b458bb084d8ad3a6/test/scheduler/README.md) — evaluation harness, not a selected production scheduler.
+- [Governance sandbox and bootstrap components](GOVERNANCE_SANDBOX.md) — on the default branch under `src/governance/` and `src/population/`; synthetic, with no production authority. The closed [PR #37](https://github.com/ptown16801-lang/concord/pull/37) holds the rest of the earlier integration candidate.
+- [Synthetic scheduler evaluation](../test/scheduler/README.md) — evaluation harness kept as research on the default branch, not a selected production scheduler.
 - [Decision propagation pilot](https://github.com/ptown16801-lang/concord/blob/d72b8c1db1daa465e3f8e462f504918219be4e1a/docs/design/JON-24-LOCAL-PILOT.md) — bounded local synthetic implementation.
 - [Coin integration design](COIN_MODEL_F_INTEGRATION_PLAN_V0.1.md) — implementation plan and study requirements.
 - Coin model documents: [formal specification](COIN_MODEL_A_V0.1.md), [prior-art audit](JON-98_EXACT_MODEL_PRIOR_ART_AUDIT.md) with its [source verification](JON-98_SOURCE_VERIFICATION.md), [threat and emergence model](COIN_MODEL_C_THREAT_EMERGENCE_V0.1.md), [hidden research instrumentation](COIN_MODEL_D_HIDDEN_INSTRUMENTATION_V0.1.md), and [agent-facing interface](COIN_MODEL_E_INTERFACE_V0.1.md).

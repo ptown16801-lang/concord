@@ -14,7 +14,7 @@ The [accepted identity and persistence contract](IDENTITY_PERSISTENCE_CONTRACT.m
 
 Initiatives need qualified participants, time, and execution capacity. Work allocation must account for deadlines, workload, continuity, and lawful institutional priorities. The scheduler allocates resources; an independent legality checker determines whether an action is permitted. Optimization preference must not become a substitute for authority.
 
-The [accepted scheduling and continuity contract](SCHEDULER_CHECKER_CONTINUITY_CONTRACT.md) describes the design. A [synthetic evaluation harness](https://github.com/ptown16801-lang/concord/blob/e4b979dea42e606bc8ac0b64b458bb084d8ad3a6/test/scheduler/README.md) supports bounded research; its existence does not select a production scheduling algorithm.
+The [accepted scheduling and continuity contract](SCHEDULER_CHECKER_CONTINUITY_CONTRACT.md) describes the design. A [synthetic evaluation harness](../test/scheduler/README.md) supports bounded research; its existence does not select a production scheduling algorithm.
 
 ## Agreements, institutions, and authority
 

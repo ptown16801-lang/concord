@@ -20,7 +20,7 @@ The [detailed experiment guide](research/coin-experiment/README.md) links the fu
 
 ## Scheduling and continuity
 
-The [scheduler evaluation harness](https://github.com/ptown16801-lang/concord/blob/e4b979dea42e606bc8ac0b64b458bb084d8ad3a6/test/scheduler/README.md) supports synthetic evaluation of bounded scheduling behavior. A comparison harness, a candidate algorithm, an approved allocation policy, and a deployed scheduler are separate things. No production scheduling technology is selected by this guide.
+The [scheduler evaluation harness](../test/scheduler/README.md) supports synthetic evaluation of bounded scheduling behavior. A comparison harness, a candidate algorithm, an approved allocation policy, and a deployed scheduler are separate things. No production scheduling technology is selected by this guide.
 
 ## Propagation and replay
 

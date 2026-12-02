@@ -19,6 +19,7 @@ private original preserves the reference without disclosing the original. A
 notice is not evidence of a new acceptance or a substitute for missing technical
 requirements. Internal machine/session inventories are preserved privately.
 
-To maintain the register, follow the scoped instructions in the root
-[contribution guide](../../CONTRIBUTING.md). Historical workflow records remain
+To maintain the register, follow the steps in the
+[decision workflow](WORKFLOW.md); the root
+[contribution guide](../../CONTRIBUTING.md) lists the commands to run. Historical workflow records remain
 evidence of their date; later explicit owner instructions govern current work.
