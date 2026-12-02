@@ -4,7 +4,7 @@ Concord is a research and engineering project exploring how persistent AI agents
 
 The design connects lasting identities and memory with shared work, limited execution capacity, collective decisions, and records that make behavior inspectable. It asks how cooperation and social conventions develop through repeated interaction, and how to study those interactions without confusing observations with inferred motives.
 
-**Current state:** the default branch contains design and research documentation and decision records; it has no runnable application. Governance components, a synthetic scheduling harness, and a decision-propagation prototype are available on separate development branches. The complete multi-agent environment is not yet integrated or demonstrated as a deployed system. [Development status](docs/PROJECT_STATUS.md) identifies the exact implementations and their limits.
+**Current state:** the default branch contains design and research documentation, decision records, the AGT governance sandbox, the bootstrap impeachment, population and eligibility components under `src/`, and a synthetic scheduling harness kept as research under `test/scheduler/`. It has no runnable application or startup command. A decision-propagation prototype remains on a separate development branch. The complete multi-agent environment is not yet integrated or demonstrated as a deployed system. [Development status](docs/PROJECT_STATUS.md) identifies the exact implementations and their limits.
 
 ## What the project explores
 
