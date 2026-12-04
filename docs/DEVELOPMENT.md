@@ -1,6 +1,6 @@
 # Development
 
-Start with [development status](PROJECT_STATUS.md) to choose the code you want to inspect. The default branch contains design and research documentation, decision tooling, the governance and population components under `src/`, and the scheduler harness under `test/scheduler/`; it has no runnable application. Other implementations are identified by exact public revisions. A feature in a pull request may not exist in your checkout.
+Start with the [changelog](../CHANGELOG.md) to see what has merged, and the [source README](../src/README.md) for what the default branch holds. The default branch contains design and research documentation, decision tooling, the governance and population components under `src/`, and the scheduler harness under `test/scheduler/`; it has no runnable application. Other implementations are identified by exact public revisions. A feature in a pull request may not exist in your checkout.
 
 ## Requirements and checks
 

@@ -1,6 +1,6 @@
 # Concord architecture
 
-Concord is designed as a persistent multi-agent environment with separate ownership of identity, scheduling, agreements, protected data, and publication. The [overview](../OVERVIEW.md) explains the purpose; [development status](../PROJECT_STATUS.md) identifies available implementations.
+Concord is designed as a persistent multi-agent environment with separate ownership of identity, scheduling, agreements, protected data, and publication. The [overview](../OVERVIEW.md) explains the purpose; the [changelog](../../CHANGELOG.md) records which implementations have merged.
 
 The accepted design separates these responsibilities:
 
@@ -12,6 +12,6 @@ The accepted design separates these responsibilities:
 
 Publication records, private memory, current operational state, research observations, and user-interface projections have different access and authority. A historical record or visible dashboard must not manufacture permission to act. Observation and hypothetical replay must remain distinguishable from actual institutional events.
 
-These contracts are engineering designs. The default branch implements only parts of them (the governance sandbox, bootstrap impeachment, the population registry and eligibility, all synthetic); the [status page](../PROJECT_STATUS.md) records what is implemented and what remains a separate candidate.
+These contracts are engineering designs. The default branch implements only parts of them (the governance sandbox, bootstrap impeachment, the population registry and eligibility, all synthetic); the [changelog](../../CHANGELOG.md) records what has merged, and the [pull request list](https://github.com/ptown16801-lang/concord/pulls) what remains a separate candidate.
 
 Further design references cover [population and voting](POPULATION_AND_VOTING.md), [cross-component boundaries](../design/POPULATION_VOTING_BOUNDARIES.md), [controlled publication](../design/ARCHIVIST_PUBLICATION.md), and [checkpoint exploration](../design/CHECKPOINT_NEIGHBORHOOD.md). Each identifies its own acceptance and implementation limits.

@@ -9,8 +9,8 @@ generated navigation, not a separate policy authority.
 This directory preserves the September 2026 reconciliation and its source
 snapshots. Dated receipts, review packets, branch comparisons and test counts
 describe the revision named in each record. They are not current release status.
-Use [development status](../PROJECT_STATUS.md) for the published baseline and
-separate candidates.
+Use the [changelog](../../CHANGELOG.md) for the published baseline and the
+[pull request list](https://github.com/ptown16801-lang/concord/pulls) for separate candidates.
 
 The [source register](SOURCES.md) and `sources.json` retain stable source IDs.
 Some snapshots are sanitized public derivatives; their registry entries distinguish

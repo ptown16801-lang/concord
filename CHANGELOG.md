@@ -2,6 +2,12 @@
 
 This file consolidates the implementation history that was previously split across divergent Finger branches and pull-request descriptions. Historical branches/commits remain available as provenance; this log records the reconciled state rather than rewriting those histories.
 
+## 2026-12-02 — Status page retired
+
+### Removed
+
+- Removed `docs/PROJECT_STATUS.md` (owner decision, 2026-12-02). Its contents were copies of facts kept elsewhere and had drifted. Each kind of fact now has one place: decisions in `DECISIONS.md`, merges in this changelog, default-branch contents in the tree (`src/README.md`, `test/README.md`), unmerged work in the GitHub pull request list. The table in `docs/README.md` points to each. No decision change.
+
 ## 2026-11-14 — Bootstrap impeachment, population and eligibility
 
 ### Added

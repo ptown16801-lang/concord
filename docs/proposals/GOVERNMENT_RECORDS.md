@@ -18,7 +18,7 @@ See the [security contract](../SECURITY_DOMAIN_CONTRACT.md),
 [scheduler contract](../SCHEDULER_CHECKER_CONTINUITY_CONTRACT.md),
 [population and voting guide](../architecture/POPULATION_AND_VOTING.md),
 [Archivist design](../design/ARCHIVIST_PUBLICATION.md), and
-[implementation status](../PROJECT_STATUS.md). The governing
+[changelog](../../CHANGELOG.md). The governing
 [decision register](../../DECISIONS.md) retains its authority and its documented
 reconciliation limits. Older contract language does not override later CON-045/046.
 

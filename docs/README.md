@@ -1,11 +1,14 @@
 # Concord documentation
 
-Start with the [project overview](OVERVIEW.md) and [development status](PROJECT_STATUS.md). The overview explains Concord's design; the status page identifies which implementations are available on the default branch or separate development branches.
+Start with the [project overview](OVERVIEW.md), which explains Concord's design. The table below says where each kind of fact is recorded. There is no separate status page; each source below is the only place its facts are kept.
 
 | Reader need | Guide |
 | --- | --- |
 | Understand the system | [Project overview](OVERVIEW.md) |
-| Find implemented work and its limits | [Development status](PROJECT_STATUS.md) |
+| What was decided | [Decision register](../DECISIONS.md) |
+| What landed, when, and by which pull request | [Changelog](../CHANGELOG.md) |
+| What is on the default branch | The tree itself: [source README](../src/README.md) and [test README](../test/README.md) |
+| What is on a branch and not merged | The [pull request list](https://github.com/ptown16801-lang/concord/pulls) |
 | Inspect or run available code | [Development guide](DEVELOPMENT.md) |
 | Understand experiments and evidence | [Research guide](RESEARCH.md) |
 | Understand negotiated work | [Marketplace and collaboration contract](ECONOMY_MARKETPLACE_CONTRACT.md) |
@@ -22,7 +25,7 @@ These links identify the source revisions with recorded design acceptance. Maint
 
 ## Implementation and research candidates
 
-Read each candidate's scope and the [status page](PROJECT_STATUS.md) before treating it as an integrated capability.
+Read each candidate's scope, then check the [changelog](../CHANGELOG.md) and the [pull request list](https://github.com/ptown16801-lang/concord/pulls) before treating it as an integrated capability.
 
 - [Governance sandbox and bootstrap components](GOVERNANCE_SANDBOX.md) — on the default branch under `src/governance/` and `src/population/`; synthetic, with no production authority. The closed [PR #37](https://github.com/ptown16801-lang/concord/pull/37) holds the rest of the earlier integration candidate.
 - [Synthetic scheduler evaluation](../test/scheduler/README.md) — evaluation harness kept as research on the default branch, not a selected production scheduler.

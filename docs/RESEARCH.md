@@ -32,4 +32,4 @@ The Research Library design separates bibliographic identity from attached files
 
 The [Generative Agents analysis](GENERATIVE_AGENTS_ANALYSIS.md) provides related literature analysis and proposed directions. External research, recommendations, replicated experiments, and Concord-specific results require separate evidence.
 
-See [development status](PROJECT_STATUS.md) before treating any research artifact as an integrated capability.
+Check the [changelog](../CHANGELOG.md) and the [pull request list](https://github.com/ptown16801-lang/concord/pulls) before treating any research artifact as an integrated capability.

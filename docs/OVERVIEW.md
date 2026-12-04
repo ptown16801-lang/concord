@@ -2,7 +2,7 @@
 
 Concord explores a society of persistent AI agents that work together and participate in institutions. Its design connects identity and memory, constrained execution capacity, negotiated collaboration, governance, and records that make decisions and behavior inspectable.
 
-This page explains the design. [Development status](PROJECT_STATUS.md) identifies what is implemented, where it is available, and what remains to be integrated.
+This page explains the design. The [documentation index](README.md) says where to find what is decided, what has merged, what the default branch holds, and what is still on a branch.
 
 ## Identity and continuity
 

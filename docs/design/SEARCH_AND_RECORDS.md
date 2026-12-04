@@ -28,4 +28,4 @@ Historical records describe a large generated corpus and embedded reader. The or
 
 ## Remaining verification
 
-Current source records identify incomplete proof of full indexing, arbitrary scientific-paper routing beyond exact GOV-ID lookup, multi-match selection across the corpus, contextual help for all interactive assets, and behavior when Research Library layers are partially unavailable. Reader/mobile regression and cross-module deep links also need actual evidence at the chosen implementation revision. See [project status](../PROJECT_STATUS.md).
+Current source records identify incomplete proof of full indexing, arbitrary scientific-paper routing beyond exact GOV-ID lookup, multi-match selection across the corpus, contextual help for all interactive assets, and behavior when Research Library layers are partially unavailable. Reader/mobile regression and cross-module deep links also need actual evidence at the chosen implementation revision. See the [changelog](../../CHANGELOG.md) for what has merged.

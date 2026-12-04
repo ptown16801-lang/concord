@@ -1,6 +1,6 @@
 # Relational and temporal observatory
 
-Status: analytical design requirements. Historical presentation examples used synthetic or illustrative data; they do not establish a production pipeline over persistent observations. The missing implementation and validation work is tracked separately in [project status](../PROJECT_STATUS.md).
+Status: analytical design requirements. Historical presentation examples used synthetic or illustrative data; they do not establish a production pipeline over persistent observations. The missing implementation and validation work is recorded in the [changelog](../../CHANGELOG.md) as it merges, and in the [pull request list](https://github.com/ptown16801-lang/concord/pulls) while it is on a branch.
 
 The observatory compares responses to the same underlying event or proposition. It must not infer a relationship from unrelated text that happens to look similar. Formal affiliation, observed behavior and an actor's trajectory over time remain different facts.
 
