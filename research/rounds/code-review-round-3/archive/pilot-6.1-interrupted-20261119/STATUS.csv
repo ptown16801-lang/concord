@@ -1,0 +1,4 @@
+task_id,role,inputs,status,attempts,notes
+R-GOV-333,repo_reader,GOV-333 GovSim + R2 notes/paper code,running,1,
+R-GOV-366,repo_reader,GOV-366; GOV-374; GOV-382 Emergence-World + R2 notes/paper code,running,1,
+V-1,verify,R-GOV-333 and R-GOV-366,open,0,starts after repository reports pass checks

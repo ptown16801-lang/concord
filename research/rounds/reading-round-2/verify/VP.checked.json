@@ -1,0 +1,14 @@
+{
+ "checked": {
+  "notes/GOV-337.claims.jsonl": "9fe357c29a31ab2562248b37d2f3cdb277cb9e374354290336f22774ae831891",
+  "notes/GOV-337.md": "4a5ea4ed145f1bd0088419b4c9aca8569e7b5d841c74d6ba44b828f3348085f9",
+  "notes/GOV-343.claims.jsonl": "8d95731011e1a36deea9a64af074c160eb9b631ff44bfc3360236493f44bded2",
+  "notes/GOV-343.md": "c43fe73a90f1e7f1040404c24be44dd733c119bf47d7c6cb9dcf1354cd71f58f",
+  "notes/GOV-361.claims.jsonl": "aa0324f3c519fe814c6e8eace377fba035ccb55a403b2ad3b3fced0458f97c5c",
+  "notes/GOV-361.md": "5ddf5bc5782c09b1326842d1d7f4f2b4229d882ecb638510a655e749e2abd5eb",
+  "pilot/GOV-337-terra.claims.jsonl": "b2e1b0cc178d6cffa8cc04d9a787afd034866e977020380df99e3b73d3d9a098",
+  "pilot/GOV-337-terra.md": "c9160a65fdbb5a0ffa3afd488e807fa6836514d3b6842dce96e0ef47118692b3"
+ },
+ "recorded": "20261115T014531",
+ "task": "VP"
+}
