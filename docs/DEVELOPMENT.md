@@ -1,10 +1,10 @@
 # Development
 
-Start with [development status](PROJECT_STATUS.md) to choose the code you want to inspect. The default branch contains design and research documentation and decision tooling, and no runnable application; other implementations are identified by exact public revisions. A feature in a pull request may not exist in your checkout.
+Start with the [changelog](../CHANGELOG.md) to see what has merged, and the [source README](../src/README.md) for what the default branch holds. The default branch contains design and research documentation, decision tooling, the governance and population components under `src/`, and the scheduler harness under `test/scheduler/`; it has no runnable application. Other implementations are identified by exact public revisions. A feature in a pull request may not exist in your checkout.
 
 ## Requirements and checks
 
-Use Node.js 22.5 or newer on Linux. The repository uses JavaScript ES modules and Node's built-in test runner. The committed lockfile currently declares no external runtime dependencies.
+Use Node.js 22.5 or newer on Linux. The repository uses JavaScript ES modules and Node's built-in test runner. The committed lockfile declares one runtime dependency, `@microsoft/agent-governance-sdk`, used by the governance sandbox.
 
 From the repository root:
 
@@ -14,11 +14,11 @@ npm run check
 npm test
 ```
 
-`npm ci` uses the committed lockfile. `npm run check` checks syntax for the decision-tooling script; it does not check every file in every branch. `npm test` runs the checked-out Node tests. CI runs Node 22 and 24 and also checks the decision-documentation format. Do not substitute a historical test count for a result on your revision.
+`npm ci` uses the committed lockfile. `npm run check` checks the syntax of the decision-tooling script and the runtime and test-support files listed in `package.json`; it does not check every file in every branch. `npm test` runs the checked-out Node tests. CI runs Node 22 and 24 and also checks the decision-documentation format. Do not substitute a historical test count for a result on your revision.
 
 ## Repository layout
 
-- `src/` currently holds only a README; runtime candidates are on separate branches.
+- `src/` holds the governance sandbox and bootstrap impeachment components (`src/governance/`), the population registry (`src/population/`) and shared validation; see the [source README](../src/README.md).
 - `test/` contains Node tests and fixtures for the checked-out code.
 - `scripts/` contains repository checks and automation helpers.
 - `docs/architecture/` explains subsystem boundaries and points to maintained contracts.

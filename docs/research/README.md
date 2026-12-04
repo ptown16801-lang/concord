@@ -1,6 +1,6 @@
 # Research documentation
 
-The [research guide](../RESEARCH.md) introduces Concord's research questions and links to exact public designs and synthetic implementations. The [development status](../PROJECT_STATUS.md) distinguishes those artifacts from integrated capabilities.
+The [research guide](../RESEARCH.md) introduces Concord's research questions and links to exact public designs and synthetic implementations. The [changelog](../../CHANGELOG.md) records which of those artifacts have merged into the default branch.
 
 Research records should identify the question, method, source or code revision, observations, and limits. Keep proposed studies, synthetic checks, reproduced external findings, and measured Concord results distinct. Historical run logs and private account setup are not research conclusions.
 

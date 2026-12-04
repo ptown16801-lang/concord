@@ -9,8 +9,8 @@ generated navigation, not a separate policy authority.
 This directory preserves the September 2026 reconciliation and its source
 snapshots. Dated receipts, review packets, branch comparisons and test counts
 describe the revision named in each record. They are not current release status.
-Use [development status](../PROJECT_STATUS.md) for the published baseline and
-separate candidates.
+Use the [changelog](../../CHANGELOG.md) for the published baseline and the
+[pull request list](https://github.com/ptown16801-lang/concord/pulls) for separate candidates.
 
 The [source register](SOURCES.md) and `sources.json` retain stable source IDs.
 Some snapshots are sanitized public derivatives; their registry entries distinguish
@@ -19,6 +19,7 @@ private original preserves the reference without disclosing the original. A
 notice is not evidence of a new acceptance or a substitute for missing technical
 requirements. Internal machine/session inventories are preserved privately.
 
-To maintain the register, follow the scoped instructions in the root
-[contribution guide](../../CONTRIBUTING.md). Historical workflow records remain
+To maintain the register, follow the steps in the
+[decision workflow](WORKFLOW.md); the root
+[contribution guide](../../CONTRIBUTING.md) lists the commands to run. Historical workflow records remain
 evidence of their date; later explicit owner instructions govern current work.

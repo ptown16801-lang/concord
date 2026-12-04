@@ -129,4 +129,4 @@ This delivered coordination contract does not by itself accept its producer impl
 
 The combined checks must cover competing processes, close/revocation ordering, authenticated duplicate delivery, ambiguous replies, crash/restart/replay, cursor gaps, raw writes, capacity races with reservations and reserve units, protected classes, redaction, abstention, zero denominator, post-ballot disqualification and restoration around close. Producer tests and standalone fixtures do not establish production acceptance.
 
-Consult the [implementation status](../PROJECT_STATUS.md) for actual published revisions, review scope and unresolved integration work. This document adds no execution authority and changes no decision.
+Consult the [changelog](../../CHANGELOG.md) for published revisions and the [pull request list](https://github.com/ptown16801-lang/concord/pulls) for unresolved integration work. This document adds no execution authority and changes no decision.

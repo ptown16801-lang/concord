@@ -4,7 +4,7 @@ Concord is a research and engineering project exploring how persistent AI agents
 
 The design connects lasting identities and memory with shared work, limited execution capacity, collective decisions, and records that make behavior inspectable. It asks how cooperation and social conventions develop through repeated interaction, and how to study those interactions without confusing observations with inferred motives.
 
-**Current state:** the default branch contains design and research documentation and decision records; it has no runnable application. Governance components, a synthetic scheduling harness, and a decision-propagation prototype are available on separate development branches. The complete multi-agent environment is not yet integrated or demonstrated as a deployed system. [Development status](docs/PROJECT_STATUS.md) identifies the exact implementations and their limits.
+**Current state:** the default branch contains design and research documentation, decision records, the AGT governance sandbox, the bootstrap impeachment, population and eligibility components under `src/`, and a synthetic scheduling harness kept as research under `test/scheduler/`. It has no runnable application or startup command. A decision-propagation prototype remains on a separate development branch. The complete multi-agent environment is not yet integrated or demonstrated as a deployed system. The [changelog](CHANGELOG.md) records what has merged and when.
 
 ## What the project explores
 
@@ -16,10 +16,9 @@ The design connects lasting identities and memory with shared work, limited exec
 ## Start here
 
 - [Architecture and project overview](docs/OVERVIEW.md) explains how the major parts fit together.
-- [Development status](docs/PROJECT_STATUS.md) separates available code, accepted designs, proposals, and unfinished integration.
 - [Development guide](docs/DEVELOPMENT.md) covers setup, tests, and repository layout.
 - [Research guide](docs/RESEARCH.md) explains the experiments and their evidence limits.
-- [Documentation index](docs/README.md) links to detailed specifications and references.
+- [Documentation index](docs/README.md) links to detailed specifications and says where decisions, merges, default-branch contents and unmerged branches are recorded.
 
 ## Technologies and getting started
 

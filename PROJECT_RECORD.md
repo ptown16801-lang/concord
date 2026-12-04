@@ -1,6 +1,6 @@
 # Concord project record
 
-The [project overview](docs/OVERVIEW.md) explains Concord, and [development status](docs/PROJECT_STATUS.md) distinguishes the published implementation from separate candidates.
+The [project overview](docs/OVERVIEW.md) explains Concord. The [changelog](CHANGELOG.md) records what has merged, and the [pull request list](https://github.com/ptown16801-lang/concord/pulls) what remains on separate branches.
 
 The consolidated [decision register](DECISIONS.md) is published on `Develo`. Its entries retain their own acceptance and implementation status; publication does not approve every proposal or establish a deployed system. Compare any candidate branch with the exact default revision before integrating it.
 
