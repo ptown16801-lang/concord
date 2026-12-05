@@ -1,0 +1,29 @@
+name: branch-name
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  branch-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reject auto-generated placeholder branch names
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          # Strip any "prefix/" (e.g. claude/, codex/) and test the remainder.
+          name="${HEAD_REF##*/}"
+          # Claude Code's fallback session names look like adjective-surname-6hex,
+          # e.g. exciting-elbakyan-cd8d50. They carry no information; reject them.
+          if printf '%s' "$name" | grep -Eq '^[a-z]+-[a-z]+-[0-9a-f]{6}$'; then
+            echo "::error::Branch '$HEAD_REF' is an auto-generated placeholder name (adjective-surname-hex)."
+            echo "Rename the branch to describe the work, ideally with its Linear issue id,"
+            echo "e.g. claude/jon-261-receipt-validation."
+            echo "In Linear, press Cmd/Ctrl+Shift+. on the issue to copy a ready-made branch name."
+            exit 1
+          fi
+          echo "Branch name '$HEAD_REF' is OK."
