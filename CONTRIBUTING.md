@@ -12,7 +12,7 @@ npm run check
 npm test
 ```
 
-The [development guide](docs/DEVELOPMENT.md) explains local startup and the repository layout. Preserve existing edits and make a focused branch from the intended base. Avoid unrelated formatting, generated data, private records, and credentials.
+The [development guide](docs/DEVELOPMENT.md) explains local startup and the repository layout. Preserve existing edits and make a focused branch from the intended base. Name the branch for the work, ideally with its Linear issue id (for example `claude/jon-261-receipt-validation`); CI rejects auto-generated placeholder names. Avoid unrelated formatting, generated data, private records, and credentials.
 
 Choose checks appropriate to the change. Runtime changes need syntax checks and relevant tests; changes spanning components need the full suite. Documentation changes need source and link checks. Decision tooling additionally uses `npm run decisions:generate`, `npm run decisions:check`, and `npm run decisions:test`. Do not edit `CURRENT_DECISIONS.md` by hand.
 

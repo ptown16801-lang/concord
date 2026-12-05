@@ -19,7 +19,10 @@ jobs:
           name="${HEAD_REF##*/}"
           # Claude Code's fallback session names look like adjective-surname-6hex,
           # e.g. exciting-elbakyan-cd8d50. They carry no information; reject them.
-          if printf '%s' "$name" | grep -Eq '^[a-z]+-[a-z]+-[0-9a-f]{6}$'; then
+          # Require at least one digit in the 6-char suffix so real words that end
+          # in six a-f letters (e.g. add-docs-facade) are not flagged.
+          if printf '%s' "$name" | grep -Eq '^[a-z]+-[a-z]+-[0-9a-f]{6}$' \
+             && printf '%s' "$name" | grep -Eq '[0-9][0-9a-f]*$'; then
             echo "::error::Branch '$HEAD_REF' is an auto-generated placeholder name (adjective-surname-hex)."
             echo "Rename the branch to describe the work, ideally with its Linear issue id,"
             echo "e.g. claude/jon-261-receipt-validation."
