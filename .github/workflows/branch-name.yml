@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   branch-name:
@@ -25,8 +26,29 @@ jobs:
              && printf '%s' "$name" | grep -Eq '[0-9][0-9a-f]*$'; then
             echo "::error::Branch '$HEAD_REF' is an auto-generated placeholder name (adjective-surname-hex)."
             echo "Rename the branch to describe the work, ideally with its Linear issue id,"
-            echo "e.g. claude/jon-261-receipt-validation."
+            echo "e.g. claude/jon-375-block-merged-branch-reuse."
             echo "In Linear, press Cmd/Ctrl+Shift+. on the issue to copy a ready-made branch name."
             exit 1
           fi
           echo "Branch name '$HEAD_REF' is OK."
+
+      - name: Reject a branch name already used by a merged pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_OWNER: ${{ github.event.pull_request.head.repo.owner.login || github.repository_owner }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # A branch whose pull request already merged is finished. New work on the
+          # same name hides under the old title, so it needs a new branch.
+          # Ask GitHub for merged pull requests from this branch name, other than this one.
+          used=$(gh api --paginate -X GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=closed -f head="$HEAD_OWNER:$HEAD_REF" -f per_page=100 \
+            --jq ".[] | select(.merged_at != null and .number != $PR_NUMBER) | \"#\(.number)\"" \
+            | paste -sd' ' -)
+          if [ -n "$used" ]; then
+            echo "::error::Branch '$HEAD_REF' was already used by merged pull request $used."
+            echo "Start a new branch from the base branch for this work and open the pull request from it."
+            exit 1
+          fi
+          echo "Branch name '$HEAD_REF' has not been used by a merged pull request."
