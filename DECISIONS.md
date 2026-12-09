@@ -1194,7 +1194,7 @@ This replaces only the Research Library parts of three entries. [CON-001](#CON-0
 <a id="CON-100"></a>
 ### CON-100 — Concord is written in Python
 
-- Status: Proposed
+- Status: Accepted
 - Scope: The language of Concord's application code and its tests. The repository's decision and check tooling stays JavaScript for now.
 - Acceptance: Owner decision in chat, 2026-11-27; the owner approved this entry's exact text before it was written (CON-074).
 - Acceptance date: 2026-11-27
