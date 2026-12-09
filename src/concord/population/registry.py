@@ -6,6 +6,8 @@ living at once; the database itself enforces that, whatever code writes to it.
 
 The schema is ``migrations/001_population.sql``, a byte-for-byte copy of the
 JavaScript one, so either language can open a database the other created.
+``details`` is stored as the same JSON text JavaScript would write, and read
+back as JavaScript would read it.
 
 Records keep the JavaScript field names (``identityClass``, ``createdAt``).
 
@@ -15,21 +17,26 @@ Deliberate differences from the JavaScript version:
   JavaScript accepted anything ``Date.parse`` could read and stored it as given.
 * ``details`` must be plain JSON data: dicts with text keys, lists, text,
   finite numbers, true/false and None. JavaScript silently dropped or
-  converted other values. Whole numbers must fit JavaScript's exact range
-  (up to 2**53 - 1), so both languages read back the same value. A decimal
-  such as ``1.0`` is stored as ``1.0`` where JavaScript stored ``1``.
-* An identifier holding half of a surrogate pair is refused. JavaScript
-  accepted it and SQLite then stored a different character.
+  converted other values. Whole numbers given as ``int`` must fit JavaScript's
+  exact range (up to 2**53 - 1).
+* Text holding half of a surrogate pair is refused. JavaScript accepted it
+  and SQLite then stored a different character.
 * The connection runs in SQLite's defensive mode, so journaling (and with it
   rollback) cannot be switched off through this connection.
 * A change whose audit event was not actually written is rolled back.
   JavaScript committed it if a database trigger silently skipped the event.
 * JavaScript's ``RangeError`` is ``ValueError`` here, and a missing living
   identity raises ``LookupError``. Database refusals raise ``sqlite3.Error``.
+  Error wording is not part of the contract.
 
-Known gap, shared with the JavaScript version because it is in the schema:
-a writer with its own connection can replace an event row with
-``INSERT OR REPLACE``, or insert an identity below the ceiling with no event.
+Known gaps, shared with the JavaScript version:
+
+* In the schema: a writer with its own connection can replace an event row
+  with ``INSERT OR REPLACE``, insert an identity below the ceiling with no
+  event, or mark an identity terminal with no event.
+* A change is committed before the identity is read back for the return
+  value. If that final read fails, the caller sees an error although the
+  change was saved.
 
 Not yet built (accepted designs in ``docs/design/SEALED_CENSUS.md`` and
 ``docs/design/POPULATION_VOTING_BOUNDARIES.md``): identity classes with
@@ -41,10 +48,14 @@ from __future__ import annotations
 import json
 import math
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, Self
 
 from concord.validation import (
+    MAX_SAFE_INTEGER,
     attributable,
     blank,
     canonical_timestamp,
@@ -80,77 +91,96 @@ def _required_id(value: Any, name: str) -> str:
 
 
 def _timestamp(value: Any, name: str) -> str:
+    _required_string(value, name)
     if not canonical_timestamp(value):
-        raise TypeError(f"{name} must be a timestamp like 2026-09-16T12:00:00.000Z")
+        raise TypeError(f"{name} must be an ISO timestamp in the form 2026-09-16T12:00:00.000Z")
     return value
 
 
-def _assert_json(value: Any, seen: tuple[int, ...] = ()) -> None:
-    """Refuse anything that would not survive a round trip through JSON."""
-    if value is None or isinstance(value, bool):
-        return
-    if isinstance(value, int):
-        if not is_safe_integer(value):
-            raise TypeError("details whole numbers must be between -(2**53 - 1) and 2**53 - 1")
-        return
-    if isinstance(value, float):
-        if not math.isfinite(value):
-            raise TypeError("details numbers must be finite")
-        return
-    if isinstance(value, str):
-        if not well_formed(value):
-            raise TypeError("details text must be valid Unicode")
-        return
-    if isinstance(value, (dict, list)):
-        if id(value) in seen:
-            raise TypeError("details must not contain itself")
-        seen = (*seen, id(value))
-        if isinstance(value, dict):
-            for key, child in value.items():
-                if not isinstance(key, str):
-                    raise TypeError("details keys must be text")
-                _assert_json(key)
-                _assert_json(child, seen)
-        else:
-            for child in value:
-                _assert_json(child, seen)
-        return
-    raise TypeError(f"details cannot hold a {type(value).__name__}")
-
-
-def _details(value: Any) -> str:
+def _details_object(value: Any) -> dict:
     if value is None:
-        return "{}"
+        return {}
     if not isinstance(value, dict):
         raise TypeError("details must be an object")
-    _assert_json(value)
-    return json.dumps(_javascript_order(value), separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    return value
 
 
 def _is_index_key(key: str) -> bool:
     """True for keys JavaScript treats as array indexes: "0", "7", "42", not "07"."""
-    return key.isascii() and key.isdigit() and (key == "0" or key[0] != "0") and int(key) < 2**32 - 1
+    return (
+        len(key) <= 10
+        and key.isascii()
+        and key.isdigit()
+        and (key == "0" or key[0] != "0")
+        and int(key) < 2**32 - 1
+    )
 
 
-def _javascript_order(value: Any) -> Any:
-    """Order dict keys as JavaScript does, so both languages store the same text.
+def _javascript_number(value: float) -> str:
+    """Write a decimal number the way JavaScript's ``String(number)`` does."""
+    if value == 0:
+        return "0"
+    sign = "-" if value < 0 else ""
+    _, digit_tuple, exponent = Decimal(repr(abs(value))).as_tuple()
+    digits = "".join(map(str, digit_tuple)).rstrip("0")
+    point = len(digit_tuple) + exponent  # the value is 0.<digits> x 10**point
+    count = len(digits)
+    if count <= point <= 21:
+        return sign + digits + "0" * (point - count)
+    if 0 < point <= 21:
+        return sign + digits[:point] + "." + digits[point:]
+    if -6 < point <= 0:
+        return sign + "0." + "0" * -point + digits
+    power = point - 1
+    mantissa = digits if count == 1 else digits[0] + "." + digits[1:]
+    return f"{sign}{mantissa}e{'+' if power > 0 else '-'}{abs(power)}"
 
-    JavaScript lists index-like keys first, in numeric order, then the rest in
-    the order they were added.
+
+def _stringify(value: Any, seen: tuple[int, ...] = ()) -> str:
+    """Write plain data as the exact text JavaScript's ``JSON.stringify`` produces.
+
+    Anything that would not survive a round trip through JSON is refused.
     """
-    if isinstance(value, dict):
-        indexes = sorted((key for key in value if _is_index_key(key)), key=int)
-        others = [key for key in value if not _is_index_key(key)]
-        return {key: _javascript_order(value[key]) for key in (*indexes, *others)}
-    if isinstance(value, list):
-        return [_javascript_order(child) for child in value]
-    return value
+    if value is None:
+        return "null"
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    if isinstance(value, int):
+        if not is_safe_integer(value):
+            raise TypeError("details whole numbers must be between -(2**53 - 1) and 2**53 - 1")
+        return str(value)
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise TypeError("details numbers must be finite")
+        return _javascript_number(value)
+    if isinstance(value, str):
+        if not well_formed(value):
+            raise TypeError("details text must be valid Unicode")
+        return json.dumps(value, ensure_ascii=False)
+    if isinstance(value, (dict, list)):
+        if id(value) in seen:
+            raise TypeError("details must not contain itself")
+        seen = (*seen, id(value))
+        if isinstance(value, list):
+            return "[" + ",".join(_stringify(child, seen) for child in value) + "]"
+        for key in value:
+            if not isinstance(key, str):
+                raise TypeError("details keys must be text")
+        # JavaScript lists index-like keys first, in numeric order, then the rest as added.
+        ordered = (*sorted(filter(_is_index_key, value), key=int), *(key for key in value if not _is_index_key(key)))
+        return "{" + ",".join(f"{_stringify(key)}:{_stringify(value[key], seen)}" for key in ordered) + "}"
+    raise TypeError(f"details cannot hold a {type(value).__name__}")
 
 
 def _parse_whole_number(text: str) -> int | float:
-    # Python refuses to convert extremely long digit strings; JavaScript reads them as a
-    # (possibly infinite) decimal. Stay readable instead of failing on such a stored value.
-    return int(text) if len(text) <= 400 else float(text)
+    """Read a stored whole number as JavaScript would: exactly, or as the nearest decimal."""
+    if len(text) <= 17:
+        number = int(text)
+        if -MAX_SAFE_INTEGER <= number <= MAX_SAFE_INTEGER:
+            return number
+    return float(text)
 
 
 def _map_identity(row: tuple | None) -> dict | None:
@@ -221,18 +251,18 @@ class PopulationRegistry:
             "createdBy": _required_id(given.get("createdBy"), "createdBy"),
             "authorityReference": _required_id(given.get("authorityReference"), "authorityReference"),
             "createdAt": _timestamp(given.get("createdAt"), "createdAt"),
-            "details": _details(given.get("details")),
         }
+        details = _details_object(given.get("details"))
         if identity["creationRoute"] not in CREATION_ROUTES:
             raise ValueError(f"creationRoute must be one of: {', '.join(CREATION_ROUTES)}")
+        details_text = _stringify(details)
 
-        try:
-            self.database.execute("BEGIN IMMEDIATE")
+        with self._transaction():
             # This early check gives callers a clear refusal. Safety does not rest
             # on it: the schema trigger enforces the ceiling independently.
             if not self.has_capacity():
                 raise ValueError("population ceiling of 300 reached")
-            self.database.execute(
+            self._change(
                 """
                 INSERT INTO population_identities (
                   id, division, identity_class, creation_route, created_by,
@@ -249,25 +279,14 @@ class PopulationRegistry:
                     identity["createdAt"],
                 ),
             )
-            recorded = self.database.execute(
-                """
-                INSERT INTO population_events (
-                  identity_id, event_type, actor_id, authority_reference, occurred_at, details
-                ) VALUES (?, 'created', ?, ?, ?, ?)
-                """,
-                (
-                    identity["id"],
-                    identity["createdBy"],
-                    identity["authorityReference"],
-                    identity["createdAt"],
-                    identity["details"],
-                ),
+            self._record_event(
+                identity["id"],
+                "created",
+                identity["createdBy"],
+                identity["authorityReference"],
+                identity["createdAt"],
+                details_text,
             )
-            self._require_audit_event(recorded)
-            self.database.execute("COMMIT")
-        except BaseException:
-            self._rollback()
-            raise
         return self.get_identity(identity["id"])
 
     def mark_terminal(self, transition: Any) -> dict:
@@ -278,11 +297,11 @@ class PopulationRegistry:
             "actorId": _required_id(given.get("actorId"), "actorId"),
             "authorityReference": _required_id(given.get("authorityReference"), "authorityReference"),
             "occurredAt": _timestamp(given.get("occurredAt"), "occurredAt"),
-            "details": _details(given.get("details")),
         }
-        try:
-            self.database.execute("BEGIN IMMEDIATE")
-            updated = self.database.execute(
+        details_text = _stringify(_details_object(given.get("details")))
+
+        with self._transaction():
+            updated = self._change(
                 """
                 UPDATE population_identities
                 SET terminal_at = ?, terminal_reason = ?, terminal_by = ?, terminal_reference = ?
@@ -296,27 +315,16 @@ class PopulationRegistry:
                     change["id"],
                 ),
             )
-            if updated.rowcount != 1:
+            if updated != 1:
                 raise LookupError(f"Living identity not found: {change['id']}")
-            recorded = self.database.execute(
-                """
-                INSERT INTO population_events (
-                  identity_id, event_type, actor_id, authority_reference, occurred_at, details
-                ) VALUES (?, 'terminal', ?, ?, ?, ?)
-                """,
-                (
-                    change["id"],
-                    change["actorId"],
-                    change["authorityReference"],
-                    change["occurredAt"],
-                    change["details"],
-                ),
+            self._record_event(
+                change["id"],
+                "terminal",
+                change["actorId"],
+                change["authorityReference"],
+                change["occurredAt"],
+                details_text,
             )
-            self._require_audit_event(recorded)
-            self.database.execute("COMMIT")
-        except BaseException:
-            self._rollback()
-            raise
         return self.get_identity(change["id"])
 
     def get_identity(self, identity_id: Any) -> dict | None:
@@ -345,14 +353,38 @@ class PopulationRegistry:
             for row in rows
         ]
 
-    @staticmethod
-    def _require_audit_event(recorded: sqlite3.Cursor) -> None:
-        # A database trigger can silently skip an insert. No change commits without its event.
-        if recorded.rowcount != 1:
-            raise sqlite3.IntegrityError("population audit event was not recorded")
-
-    def _rollback(self) -> None:
-        # A failed statement can already have ended the transaction; rolling back
-        # twice must not hide the original error.
+    @contextmanager
+    def _transaction(self) -> Iterator[None]:
+        """Run one all-or-nothing change. Never touches a transaction it did not start."""
         if self.database.in_transaction:
-            self.database.execute("ROLLBACK")
+            raise sqlite3.OperationalError("cannot start a transaction within a transaction")
+        try:
+            self.database.execute("BEGIN IMMEDIATE")
+            yield
+            self.database.execute("COMMIT")
+        except BaseException:
+            # A failed statement can already have ended the transaction; rolling back
+            # twice must not hide the original error.
+            if self.database.in_transaction:
+                self.database.execute("ROLLBACK")
+            raise
+
+    def _change(self, sql: str, parameters: tuple) -> int:
+        """Run one insert or update and return how many rows it really changed."""
+        # Asking SQLite directly is not thrown off by connection settings that make a
+        # write return rows, and it does not count rows changed by triggers.
+        self.database.execute(sql, parameters).fetchall()
+        return self.database.execute("SELECT changes()").fetchone()[0]
+
+    def _record_event(self, identity_id: str, event_type: str, actor_id: str, authority: str, at: str, details: str) -> None:
+        recorded = self._change(
+            """
+            INSERT INTO population_events (
+              identity_id, event_type, actor_id, authority_reference, occurred_at, details
+            ) VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (identity_id, event_type, actor_id, authority, at, details),
+        )
+        # A database trigger can silently skip an insert. No change commits without its event.
+        if recorded != 1:
+            raise sqlite3.IntegrityError("population audit event was not recorded")

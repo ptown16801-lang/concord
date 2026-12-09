@@ -213,27 +213,25 @@ class PopulationRegistryPortTest(unittest.TestCase):
             self.assertEqual(len(registry.get_events("p1")), 1)
             self.assertIs(registry.database.in_transaction, False)
 
-    def test_an_interrupt_during_a_change_leaves_no_open_transaction(self):
-        class InterruptAfterBegin:
+    def test_an_interrupt_as_the_transaction_begins_leaves_none_open(self):
+        class InterruptAsBeginReturns:
             def __init__(self, database):
                 self._database = database
-                self._armed = False
 
             def __getattr__(self, name):
                 return getattr(self._database, name)
 
             def execute(self, sql, *parameters):
-                if self._armed:
-                    self._armed = False
+                cursor = self._database.execute(sql, *parameters)
+                if sql.startswith("BEGIN"):
                     raise KeyboardInterrupt
-                self._armed = sql.startswith("BEGIN")
-                return self._database.execute(sql, *parameters)
+                return cursor
 
         for change in (lambda r: r.create_identity(creation("p2")), lambda r: r.mark_terminal(terminal())):
             with PopulationRegistry() as registry:
                 registry.create_identity(creation("p1"))
                 real = registry.database
-                registry.database = InterruptAfterBegin(real)
+                registry.database = InterruptAsBeginReturns(real)
                 try:
                     with self.assertRaises(KeyboardInterrupt):
                         change(registry)
@@ -243,16 +241,88 @@ class PopulationRegistryPortTest(unittest.TestCase):
                 self.assertEqual(registry.get_population()["living"], 1)
                 registry.create_identity(creation("p3"))
 
-    def test_details_are_stored_as_javascript_would_store_them(self):
+    def test_a_callers_own_open_transaction_is_refused_and_left_intact(self):
         with PopulationRegistry() as registry:
-            registry.create_identity(creation("p1", details={"b": 1, "10": "ten", "2": "two", "07": "text key", "a": {"1": 1, "0": 0}}))
-            stored = registry.database.execute("SELECT details FROM population_events").fetchone()[0]
-            self.assertEqual(stored, '{"2":"two","10":"ten","b":1,"07":"text key","a":{"0":0,"1":1}}')
+            registry.create_identity(creation("p1"))
+            registry.database.execute("CREATE TABLE callers_work (note TEXT)")
+            registry.database.execute("BEGIN")
+            registry.database.execute("INSERT INTO callers_work VALUES ('pending')")
+            for change in (lambda: registry.create_identity(creation("p2")), lambda: registry.mark_terminal(terminal())):
+                with self.assertRaisesRegex(sqlite3.OperationalError, "within a transaction"):
+                    change()
+                self.assertIs(registry.database.in_transaction, True)
+            registry.database.execute("COMMIT")
+            self.assertEqual(registry.database.execute("SELECT note FROM callers_work").fetchall(), [("pending",)])
+            self.assertIsNone(registry.get_identity("p2"))
+            self.assertIs(registry.get_identity("p1")["living"], True)
+
+    def test_connection_settings_and_triggers_cannot_fake_or_hide_a_change(self):
+        with PopulationRegistry() as registry:
+            # An old SQLite setting that makes every write return a row.
+            registry.database.execute("PRAGMA count_changes = ON")
+            registry.create_identity(creation("p1"))
+            registry.mark_terminal(terminal())
+            self.assertEqual([event["eventType"] for event in registry.get_events("p1")], ["created", "terminal"])
+        with PopulationRegistry() as registry:
+            # A trigger that writes a row elsewhere and then silently skips the audit event.
+            registry.database.execute("CREATE TABLE decoy (n INTEGER)")
+            registry.database.execute("""
+                CREATE TRIGGER skip_with_decoy BEFORE INSERT ON population_events
+                BEGIN INSERT INTO decoy VALUES (1); SELECT RAISE(IGNORE); END
+            """)
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "audit event was not recorded"):
+                registry.create_identity(creation("p1"))
+            self.assertIsNone(registry.get_identity("p1"))
+
+    def test_details_are_stored_as_javascript_would_store_them(self):
+        # Expected text taken from JSON.stringify in Node for the same values.
+        cases = [
+            ({"b": 1, "10": "ten", "2": "two", "07": "text key", "a": {"1": 1, "0": 0}},
+             '{"2":"two","10":"ten","b":1,"07":"text key","a":{"0":0,"1":1}}'),
+            ({"9" * 4301: 1, "4294967294": 2, "4294967295": 3, "1": 4},
+             '{"1":4,"4294967294":2,"' + "9" * 4301 + '":1,"4294967295":3}'),
+            ({"n": [1.0, -0.0, 0.1, 1e-7, 1.5e-7, 0.000001, 1e21, 1.5e21, 123456789012345680000.0, 1e300, -2.5, 5e-324]},
+             '{"n":[1,0,0.1,1e-7,1.5e-7,0.000001,1e+21,1.5e+21,123456789012345680000,1e+300,-2.5,5e-324]}'),
+            ({"big": 9007199254740994.0, "t": True, "f": False, "z": None, "s": 'a"b\\c\n\u0001'},
+             '{"big":9007199254740994,"t":true,"f":false,"z":null,"s":"a\\"b\\\\c\\n\\u0001"}'),
+        ]
+        with PopulationRegistry() as registry:
+            for index, (details, expected) in enumerate(cases):
+                registry.create_identity(creation(f"p{index}", details=details))
+                stored = registry.database.execute(
+                    "SELECT details FROM population_events WHERE identity_id = ?", (f"p{index}",)
+                ).fetchone()[0]
+                self.assertEqual(stored, expected)
             for too_big in [2**53, -(2**53), 9007199254740993]:
                 with self.subTest(too_big=too_big), self.assertRaises(TypeError):
-                    registry.create_identity(creation("p2", details={"n": too_big}))
-            registry.create_identity(creation("p2", details={"n": 2**53 - 1}))
-            self.assertEqual(registry.get_events("p2")[0]["details"], {"n": 2**53 - 1})
+                    registry.create_identity(creation("q", details={"n": too_big}))
+            registry.create_identity(creation("q", details={"n": 2**53 - 1}))
+            self.assertEqual(registry.get_events("q")[0]["details"], {"n": 2**53 - 1})
+
+    def test_stored_numbers_read_back_as_javascript_reads_them(self):
+        with PopulationRegistry() as registry:
+            registry.create_identity(creation("p1"))
+            registry.database.execute("DROP TRIGGER population_events_no_update")
+            stored = '{"exact":9007199254740991,"rounded":9007199254740993,"negative":-9007199254740993,"decimal":1.5}'
+            registry.database.execute("UPDATE population_events SET details = ?", (stored,))
+            details = registry.get_events("p1")[0]["details"]
+            self.assertEqual(details, {"exact": 9007199254740991, "rounded": 9007199254740992.0,
+                                       "negative": -9007199254740992.0, "decimal": 1.5})
+            self.assertIsInstance(details["exact"], int)
+            self.assertIsInstance(details["rounded"], float)
+
+    def test_checks_run_in_the_javascript_order(self):
+        with PopulationRegistry() as registry:
+            # An unknown route is reported before a value only Python's stricter details check refuses.
+            with self.assertRaisesRegex(ValueError, "creationRoute must be one of"):
+                registry.create_identity(creation("p1", creationRoute="decree", details={"n": float("inf")}))
+            # A details value that is not an object is reported before an unknown route, as in JavaScript.
+            with self.assertRaisesRegex(TypeError, "details must be an object"):
+                registry.create_identity(creation("p1", creationRoute="decree", details=[]))
+            with self.assertRaisesRegex(TypeError, "createdAt must be a non-empty string"):
+                registry.create_identity(creation("p1", createdAt="  "))
+            with self.assertRaisesRegex(TypeError, "createdAt must be an ISO timestamp"):
+                registry.create_identity(creation("p1", createdAt="yesterday"))
 
     def test_a_stored_number_too_long_for_python_is_still_readable(self):
         with PopulationRegistry() as registry:
