@@ -37,11 +37,21 @@ def utf16_sort_key(value: str) -> bytes:
     return value.encode("utf-16-be", "surrogatepass")
 
 
+def well_formed(value: str) -> bool:
+    """True when the text has no unpaired surrogate, so it can be stored as UTF-8."""
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 def attributable(value: object) -> bool:
     """One identifier policy for the population and eligibility boundaries.
 
     A plain identifier is a string of 1 to 256 UTF-16 code units with no
-    leading or trailing whitespace and no C0, DEL or C1 control character.
+    leading or trailing whitespace, no C0, DEL or C1 control character, and no
+    unpaired surrogate.
     """
     if not isinstance(value, str) or not value:
         return False
@@ -49,7 +59,8 @@ def attributable(value: object) -> bool:
         return False
     if value[0] in _JS_WHITESPACE or value[-1] in _JS_WHITESPACE:
         return False
-    return _CONTROL.search(value) is None
+    # JavaScript accepts half of a surrogate pair here; SQLite cannot store one faithfully.
+    return _CONTROL.search(value) is None and well_formed(value)
 
 
 def blank(value: str) -> bool:
@@ -61,7 +72,8 @@ def canonical_timestamp(value: object) -> bool:
     """True for text in the one accepted time form, ``YYYY-MM-DDTHH:MM:SS.mmmZ``.
 
     The form is fixed width and always UTC, so stored times sort correctly as
-    text. The date and time must also be real (no month 13, no 25 o'clock).
+    text. The date and time must also be real (no month 13, no 25 o'clock), and
+    the year must be 0001 to 9999.
     """
     if not isinstance(value, str) or _TIME_TEXT.fullmatch(value) is None:
         return False

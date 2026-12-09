@@ -151,7 +151,8 @@ class PopulationRegistryPortTest(unittest.TestCase):
             self.skipTest("the JavaScript registry has been removed")
         self.assertEqual(python_schema.read_bytes(), javascript_schema.read_bytes())
 
-    def test_database_enforces_the_ceiling_and_history_without_this_class(self):
+    def test_database_refuses_plain_over_cap_inserts_updates_and_deletes_without_this_class(self):
+        # This does not cover every raw write: see test_known_schema_gap_is_recorded.
         with tempfile.TemporaryDirectory(prefix="concord-population-") as directory:
             filename = str(Path(directory) / "population.sqlite")
             with PopulationRegistry(filename) as registry:
@@ -170,6 +171,110 @@ class PopulationRegistryPortTest(unittest.TestCase):
                     raw.execute("UPDATE population_identities SET division = 'elsewhere' WHERE id = 'identity-0'")
             finally:
                 raw.close()
+
+    def test_known_schema_gap_is_recorded(self):
+        # A writer with its own connection can still replace an event row. The schema is shared
+        # with the JavaScript version and is not changed by this port; this test pins the gap so
+        # that closing it later is a visible change.
+        with PopulationRegistry() as registry:
+            registry.create_identity(creation("p1"))
+            registry.database.execute(
+                "INSERT OR REPLACE INTO population_events (identity_id, event_type, actor_id,"
+                " authority_reference, occurred_at, details) VALUES ('p1', 'created', 'someone-else', 'y', ?, '{}')",
+                (AT,),
+            )
+            self.assertEqual(registry.get_events("p1")[0]["actorId"], "someone-else")
+
+    def test_journaling_cannot_be_switched_off_to_defeat_rollback(self):
+        with PopulationRegistry() as registry:
+            mode = registry.database.execute("PRAGMA journal_mode = OFF").fetchone()[0]
+            self.assertNotEqual(mode.lower(), "off")
+            registry.database.execute("""
+                CREATE TRIGGER reject_test_audit BEFORE INSERT ON population_events
+                BEGIN SELECT RAISE(ABORT, 'simulated audit failure'); END
+            """)
+            with self.assertRaises(sqlite3.Error):
+                registry.create_identity(creation("p1"))
+            self.assertEqual(registry.get_population()["living"], 0)
+
+    def test_a_silently_skipped_audit_event_rolls_the_change_back(self):
+        with PopulationRegistry() as registry:
+            registry.create_identity(creation("p1"))
+            registry.database.execute("""
+                CREATE TRIGGER skip_test_audit BEFORE INSERT ON population_events
+                BEGIN SELECT RAISE(IGNORE); END
+            """)
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "audit event was not recorded"):
+                registry.create_identity(creation("p2"))
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "audit event was not recorded"):
+                registry.mark_terminal(terminal())
+            self.assertIsNone(registry.get_identity("p2"))
+            self.assertIs(registry.get_identity("p1")["living"], True)
+            self.assertEqual(len(registry.get_events("p1")), 1)
+            self.assertIs(registry.database.in_transaction, False)
+
+    def test_an_interrupt_during_a_change_leaves_no_open_transaction(self):
+        class InterruptAfterBegin:
+            def __init__(self, database):
+                self._database = database
+                self._armed = False
+
+            def __getattr__(self, name):
+                return getattr(self._database, name)
+
+            def execute(self, sql, *parameters):
+                if self._armed:
+                    self._armed = False
+                    raise KeyboardInterrupt
+                self._armed = sql.startswith("BEGIN")
+                return self._database.execute(sql, *parameters)
+
+        for change in (lambda r: r.create_identity(creation("p2")), lambda r: r.mark_terminal(terminal())):
+            with PopulationRegistry() as registry:
+                registry.create_identity(creation("p1"))
+                real = registry.database
+                registry.database = InterruptAfterBegin(real)
+                try:
+                    with self.assertRaises(KeyboardInterrupt):
+                        change(registry)
+                finally:
+                    registry.database = real
+                self.assertIs(real.in_transaction, False)
+                self.assertEqual(registry.get_population()["living"], 1)
+                registry.create_identity(creation("p3"))
+
+    def test_details_are_stored_as_javascript_would_store_them(self):
+        with PopulationRegistry() as registry:
+            registry.create_identity(creation("p1", details={"b": 1, "10": "ten", "2": "two", "07": "text key", "a": {"1": 1, "0": 0}}))
+            stored = registry.database.execute("SELECT details FROM population_events").fetchone()[0]
+            self.assertEqual(stored, '{"2":"two","10":"ten","b":1,"07":"text key","a":{"0":0,"1":1}}')
+            for too_big in [2**53, -(2**53), 9007199254740993]:
+                with self.subTest(too_big=too_big), self.assertRaises(TypeError):
+                    registry.create_identity(creation("p2", details={"n": too_big}))
+            registry.create_identity(creation("p2", details={"n": 2**53 - 1}))
+            self.assertEqual(registry.get_events("p2")[0]["details"], {"n": 2**53 - 1})
+
+    def test_a_stored_number_too_long_for_python_is_still_readable(self):
+        with PopulationRegistry() as registry:
+            registry.create_identity(creation("p1"))
+            registry.database.execute("DROP TRIGGER population_events_no_update")
+            registry.database.execute("UPDATE population_events SET details = ?", ('{"n":' + "9" * 4301 + "}",))
+            self.assertEqual(registry.get_events("p1")[0]["details"], {"n": float("inf")})
+
+    def test_half_a_surrogate_pair_is_refused_before_any_write(self):
+        with PopulationRegistry() as registry:
+            for field in ["id", "division", "createdBy", "authorityReference"]:
+                with self.subTest(field=field), self.assertRaises(TypeError):
+                    registry.create_identity(creation("p1", **{field: "x\ud800"}))
+            with self.assertRaises(TypeError):
+                registry.create_identity(creation("p1", identityClass="x\ud800"))
+            with self.assertRaises(TypeError):
+                registry.create_identity(creation("p1", details={"note": "x\ud800"}))
+            registry.create_identity(creation("p1"))
+            with self.assertRaises(TypeError):
+                registry.mark_terminal(terminal(reason="x\ud800"))
+            self.assertIs(registry.get_identity("p1")["living"], True)
+            self.assertIs(registry.database.in_transaction, False)
 
     def test_reopening_the_database_keeps_identities_and_history(self):
         with tempfile.TemporaryDirectory(prefix="concord-population-") as directory:

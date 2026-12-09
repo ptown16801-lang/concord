@@ -25,6 +25,11 @@ class AttributableTest(unittest.TestCase):
             with self.subTest(value=good):
                 self.assertTrue(attributable(good))
 
+    def test_rejects_half_a_surrogate_pair(self):
+        self.assertFalse(attributable("x\ud800"))
+        self.assertFalse(attributable("\udc00x"))
+        self.assertTrue(attributable("x\U0001f600"))
+
     def test_rejects_non_strings_and_empty(self):
         for bad in ["", None, 1, True, b"id", ["id"], {"id": 1}]:
             with self.subTest(value=bad):
@@ -66,7 +71,7 @@ class HelperTest(unittest.TestCase):
         self.assertTrue(canonical_timestamp("2024-02-29T23:59:59.999Z"))
         for bad in ["2026-09-16", "2026-09-16T12:00:00Z", "2026-09-16T12:00:00.000+00:00", "2026-09-16 12:00:00.000Z",
                     "2026-02-30T12:00:00.000Z", "2026-09-16T24:00:00.000Z", "2026-09-16T12:00:00.000Z\n",
-                    "\u0662\u0660\u0662\u0666-09-16T12:00:00.000Z", None, 0, 1789000000000]:
+                    "\u0662\u0660\u0662\u0666-09-16T12:00:00.000Z", "0000-01-01T00:00:00.000Z", None, 0, 1789000000000]:
             with self.subTest(bad=bad):
                 self.assertFalse(canonical_timestamp(bad))
 
