@@ -299,15 +299,79 @@ class PopulationRegistryPortTest(unittest.TestCase):
             registry.create_identity(creation("q", details={"n": 2**53 - 1}))
             self.assertEqual(registry.get_events("q")[0]["details"], {"n": 2**53 - 1})
 
+    def test_number_subclasses_and_deep_nesting_cannot_store_unreadable_details(self):
+        import enum
+
+        class Status(int, enum.Enum):
+            OK = 1
+
+            def __str__(self):
+                return "Status.OK"
+
+        class Ratio(float):
+            def __repr__(self):
+                return "Ratio"
+
+        deep = {}
+        cursor = deep
+        for _ in range(600):
+            cursor["a"] = {}
+            cursor = cursor["a"]
+        within = {}
+        cursor = within
+        for _ in range(62):
+            cursor["a"] = {}
+            cursor = cursor["a"]
+        with PopulationRegistry() as registry:
+            registry.create_identity(creation("p1", details={"status": Status.OK, "ratio": Ratio(0.5), "within": within}))
+            stored = registry.database.execute("SELECT details FROM population_events").fetchone()[0]
+            self.assertTrue(stored.startswith('{"status":1,"ratio":0.5,"within":{"a":'))
+            self.assertEqual(registry.get_events("p1")[0]["details"]["status"], 1)
+            with self.assertRaisesRegex(TypeError, "nested more than 64 levels"):
+                registry.create_identity(creation("p2", details=deep))
+            self.assertIsNone(registry.get_identity("p2"))
+
+    def test_an_interrupted_rollback_is_undone_before_the_next_change(self):
+        class InterruptTheRollback:
+            def __init__(self, database):
+                self._database = database
+
+            def __getattr__(self, name):
+                return getattr(self._database, name)
+
+            def execute(self, sql, *parameters):
+                if sql == "ROLLBACK":
+                    raise KeyboardInterrupt
+                return self._database.execute(sql, *parameters)
+
+        with PopulationRegistry() as registry:
+            registry.database.execute("""
+                CREATE TRIGGER reject_test_audit BEFORE INSERT ON population_events
+                WHEN NEW.identity_id = 'p1'
+                BEGIN SELECT RAISE(FAIL, 'simulated audit failure'); END
+            """)
+            real = registry.database
+            registry.database = InterruptTheRollback(real)
+            try:
+                with self.assertRaises(KeyboardInterrupt):
+                    registry.create_identity(creation("p1"))
+            finally:
+                registry.database = real
+            self.assertIs(real.in_transaction, True)  # the half-finished change is pending, not saved
+            registry.create_identity(creation("p2"))
+            self.assertIsNone(registry.get_identity("p1"))
+            self.assertEqual(registry.get_population()["living"], 1)
+
     def test_stored_numbers_read_back_as_javascript_reads_them(self):
         with PopulationRegistry() as registry:
             registry.create_identity(creation("p1"))
             registry.database.execute("DROP TRIGGER population_events_no_update")
-            stored = '{"exact":9007199254740991,"rounded":9007199254740993,"negative":-9007199254740993,"decimal":1.5}'
+            stored = '{"exact":9007199254740991,"rounded":9007199254740993,"negative":-9007199254740993,"decimal":1.5,"zero":-0}'
             registry.database.execute("UPDATE population_events SET details = ?", (stored,))
             details = registry.get_events("p1")[0]["details"]
             self.assertEqual(details, {"exact": 9007199254740991, "rounded": 9007199254740992.0,
-                                       "negative": -9007199254740992.0, "decimal": 1.5})
+                                       "negative": -9007199254740992.0, "decimal": 1.5, "zero": 0})
+            self.assertEqual(str(details["zero"]), "-0.0")
             self.assertIsInstance(details["exact"], int)
             self.assertIsInstance(details["rounded"], float)
 
@@ -319,6 +383,10 @@ class PopulationRegistryPortTest(unittest.TestCase):
             # A details value that is not an object is reported before an unknown route, as in JavaScript.
             with self.assertRaisesRegex(TypeError, "details must be an object"):
                 registry.create_identity(creation("p1", creationRoute="decree", details=[]))
+            loop = {}
+            loop["self"] = loop
+            with self.assertRaisesRegex(TypeError, "details must not contain itself"):
+                registry.create_identity(creation("p1", creationRoute="decree", details=loop))
             with self.assertRaisesRegex(TypeError, "createdAt must be a non-empty string"):
                 registry.create_identity(creation("p1", createdAt="  "))
             with self.assertRaisesRegex(TypeError, "createdAt must be an ISO timestamp"):

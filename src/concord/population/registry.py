@@ -19,6 +19,8 @@ Deliberate differences from the JavaScript version:
   finite numbers, true/false and None. JavaScript silently dropped or
   converted other values. Whole numbers given as ``int`` must fit JavaScript's
   exact range (up to 2**53 - 1).
+  ``details`` nested more than 64 levels deep is refused.
+* ``has_capacity`` takes an ``int``; JavaScript also accepted ``1.0``.
 * Text holding half of a surrogate pair is refused. JavaScript accepted it
   and SQLite then stored a different character.
 * The connection runs in SQLite's defensive mode, so journaling (and with it
@@ -37,6 +39,10 @@ Known gaps, shared with the JavaScript version:
 * A change is committed before the identity is read back for the return
   value. If that final read fails, the caller sees an error although the
   change was saved.
+* No code can rule out an interrupt (Ctrl-C) arriving in the instant between
+  a failure and its rollback. If that happens the unfinished change stays
+  uncommitted and this class undoes it before its next change; a caller who
+  commits on the raw connection in between would save it.
 
 Not yet built (accepted designs in ``docs/design/SEALED_CENSUS.md`` and
 ``docs/design/POPULATION_VOTING_BOUNDARIES.md``): identity classes with
@@ -64,6 +70,7 @@ from concord.validation import (
 )
 
 POPULATION_CEILING = 300
+MAX_DETAILS_DEPTH = 64
 CREATION_ROUTES = ("founding", "executive_authorization", "agent_petition")
 
 _MIGRATION = (Path(__file__).parent / "migrations" / "001_population.sql").read_text(encoding="utf-8")
@@ -98,10 +105,19 @@ def _timestamp(value: Any, name: str) -> str:
 
 
 def _details_object(value: Any) -> dict:
+    """The checks JavaScript also makes at this point: an object that does not contain itself."""
     if value is None:
         return {}
     if not isinstance(value, dict):
         raise TypeError("details must be an object")
+    pending: list[tuple[Any, tuple[int, ...]]] = [(value, ())]
+    while pending:
+        item, seen = pending.pop()
+        if isinstance(item, (dict, list)):
+            if id(item) in seen:
+                raise TypeError("details must not contain itself")
+            seen = (*seen, id(item))
+            pending.extend((child, seen) for child in (item.values() if isinstance(item, dict) else item))
     return value
 
 
@@ -121,7 +137,7 @@ def _javascript_number(value: float) -> str:
     if value == 0:
         return "0"
     sign = "-" if value < 0 else ""
-    _, digit_tuple, exponent = Decimal(repr(abs(value))).as_tuple()
+    _, digit_tuple, exponent = Decimal(float.__repr__(abs(value))).as_tuple()
     digits = "".join(map(str, digit_tuple)).rstrip("0")
     point = len(digit_tuple) + exponent  # the value is 0.<digits> x 10**point
     count = len(digits)
@@ -150,11 +166,11 @@ def _stringify(value: Any, seen: tuple[int, ...] = ()) -> str:
     if isinstance(value, int):
         if not is_safe_integer(value):
             raise TypeError("details whole numbers must be between -(2**53 - 1) and 2**53 - 1")
-        return str(value)
+        return int.__repr__(value)  # not str(): an enum member would write its name
     if isinstance(value, float):
         if not math.isfinite(value):
             raise TypeError("details numbers must be finite")
-        return _javascript_number(value)
+        return _javascript_number(float(value))
     if isinstance(value, str):
         if not well_formed(value):
             raise TypeError("details text must be valid Unicode")
@@ -162,6 +178,8 @@ def _stringify(value: Any, seen: tuple[int, ...] = ()) -> str:
     if isinstance(value, (dict, list)):
         if id(value) in seen:
             raise TypeError("details must not contain itself")
+        if len(seen) >= MAX_DETAILS_DEPTH:
+            raise TypeError(f"details must not be nested more than {MAX_DETAILS_DEPTH} levels deep")
         seen = (*seen, id(value))
         if isinstance(value, list):
             return "[" + ",".join(_stringify(child, seen) for child in value) + "]"
@@ -176,6 +194,8 @@ def _stringify(value: Any, seen: tuple[int, ...] = ()) -> str:
 
 def _parse_whole_number(text: str) -> int | float:
     """Read a stored whole number as JavaScript would: exactly, or as the nearest decimal."""
+    if text == "-0":
+        return -0.0
     if len(text) <= 17:
         number = int(text)
         if -MAX_SAFE_INTEGER <= number <= MAX_SAFE_INTEGER:
@@ -208,6 +228,7 @@ class PopulationRegistry:
     def __init__(self, filename: str = ":memory:"):
         # isolation_level=None: this class opens and closes every transaction itself.
         self.database = sqlite3.connect(filename, timeout=5.0, isolation_level=None)
+        self._own_transaction = False
         try:
             # Match Node's SQLite: "text" in double quotes is a column name, never a string.
             self.database.setconfig(sqlite3.SQLITE_DBCONFIG_DQS_DML, False)
@@ -357,7 +378,11 @@ class PopulationRegistry:
     def _transaction(self) -> Iterator[None]:
         """Run one all-or-nothing change. Never touches a transaction it did not start."""
         if self.database.in_transaction:
-            raise sqlite3.OperationalError("cannot start a transaction within a transaction")
+            if not self._own_transaction:
+                raise sqlite3.OperationalError("cannot start a transaction within a transaction")
+            # A previous change of ours was interrupted before it could be undone. Undo it now.
+            self.database.execute("ROLLBACK")
+        self._own_transaction = True
         try:
             self.database.execute("BEGIN IMMEDIATE")
             yield
@@ -367,7 +392,9 @@ class PopulationRegistry:
             # twice must not hide the original error.
             if self.database.in_transaction:
                 self.database.execute("ROLLBACK")
+            self._own_transaction = False
             raise
+        self._own_transaction = False
 
     def _change(self, sql: str, parameters: tuple) -> int:
         """Run one insert or update and return how many rows it really changed."""
