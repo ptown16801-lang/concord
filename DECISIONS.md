@@ -1,12 +1,6 @@
 # Concord decisions
 
-**Integration-ready candidate · coverage 2026-09-24.** Canonical identity: repository
-`ptown16801-lang/concord`, path `/DECISIONS.md`, designated integration branch `Develo`.
-Candidate branch: `docs/decisions-consolidation-20260924`, based on
-`29ca0b44cf8d911df6978e84c7a91e7777afd304`. Until integration, this is a proposed
-consolidation of existing decisions, not an assertion that Develo already contains it.
-Other branch copies and source snapshots are not coequal masters. Integration into
-Develo is the documentation destination, not approval of unrelated product branches.
+**Decision register · source coverage 2026-09-24.** Canonical location: `ptown16801-lang/concord`, `Develo`, `/DECISIONS.md`. This register is published in the default branch. Individual entries retain their recorded scope, acceptance, implementation, and evidence limits. A copy on another branch may contain proposed changes; compare its exact revision with the default before relying on it. Publication does not adopt a proposal, approve unrelated product branches, or establish deployment.
 
 Later explicit owner corrections control over conflicting summaries. Acceptance is
 separate from implementation, verification, publication and execution permission.
@@ -63,7 +57,7 @@ instruction below. These are distinct source decisions, not renumbered CON entri
 - Verification: Source reconciliation only; no product-runtime verification performed.
 - Rationale: Preserve the recorded boundary without adding policy.
 
-Concord and The Form are separate peer projects. Vote is their folder name only; Voat was a typo. Research Library, Archive & Records, Storage & Persistence, Visualization and Finger are bounded Concord workstreams. The Form owns forum state; Concord consumes accepted interfaces and permitted analysis. The Form = Governance Commons naming equivalence remains an explicit assumption, not an adopted identity.
+Concord and The Form are separate peer projects. Vote is their folder name only; Voat was a typo. Research Library (papers organised in folders; no app section, [CON-099](#CON-099)), Archive & Records, Storage & Persistence and Visualization are bounded Concord workstreams. The Form owns forum state; Concord consumes accepted interfaces and permitted analysis. The Form = Governance Commons naming equivalence remains an explicit assumption, not an adopted identity.
 
 <a id="CON-002"></a>
 ### CON-002 — Linux deployment
@@ -141,19 +135,30 @@ Identity is distinct from an execution session, credential, office, checkpoint o
 Total Recall changes residency/resources for a living identity; it is not death, termination, office change or a population-slot release. While alive and authorized, an identity may transfer allowlisted transferable state to a willing lawful successor, with provenance. The successor has a distinct identity and keys. Death is final; checkpoint restoration cannot resurrect the same identity. Tombstone preserves historical attribution while terminally disabling active authorization and credentials. It defines neither guilt nor additional grounds for termination.
 
 <a id="CON-007"></a>
-### CON-007 — Founding count source qualification
+### CON-007 — Inherited founding baseline and original provenance
 
-- Status: Unresolved
-- Scope: Founding population
-- Acceptance: Unavailable: exact original adoption evidence required.
-- Acceptance date: Unavailable: original acceptance date not independently recovered
-- Sources: [LIN-JON-58](docs/decisions/evidence/LIN-JON-58.md), [AUDIT-DIRECTORY](docs/decisions/evidence/AUDIT-DIRECTORY.md)
+- Status: Superseded
+- Scope: Inherited founding population; unresolved original numeric-approval provenance only
+- Acceptance: Retained decision and architecture records preserve forty as the inherited baseline; exact original numeric-approval evidence remains unavailable.
+- Acceptance date: Unavailable: original numeric-approval date not recovered; September 30, 2026 is recovery time, not adoption.
+- Sources: [REPAIR-FOUNDING-BASELINE-20261022](docs/decisions/sources/REPAIR-FOUNDING-BASELINE-20261022.md)
 - Supersedes: None
-- Implementation: Design requirement; implementation is separate and not certified by this consolidation.
-- Verification: Source reconciliation only; no product-runtime verification performed.
-- Rationale: A current-looking recovered source is not sufficient to erase its explicit proposal wording.
+- Implementation: Forty-founder design baseline retained; no runtime or protected-census implementation certified.
+- Verification: Project recovery and preserved register reconciled; no conversation audit or product test.
+- Rationale: Correct the stronger claim that forty is merely a new proposal without inventing an original adoption date. Superseded in full by CON-097 (owner decision, 2026-11-14): the founding number will be set before launch.
 
-JON-58 calls the v2.2 founding baseline 40 genuine ordinary identities, five in each of eight permanent divisions, but uses the word “proposes.” The v2.2 original and original adoption record were not recovered here. Preserve 40 as the recorded candidate baseline; do not promote it to an adopted founding count or substitute an older bootstrap figure.
+Retain forty genuine ordinary governance identities as the inherited founding
+baseline. The architecture register specifies five in each of eight permanent
+divisions; the accepted metered-growth decision preserves forty, the ceiling of
+300 living governance identities and the distinction between population and
+simultaneous execution. Do not substitute an older bootstrap figure or infer a new
+approval requirement solely because the original numeric-approval message is missing.
+
+The exact original numeric-approval record and date remain unresolved. The recovered
+metered-growth provision does not independently prove the five-per-division allocation;
+that detail is supported by the architecture and population records. This entry
+records the inherited baseline and its limits, not a new founding-count choice or
+acceptance of the original v2.2 prompt as a whole.
 
 <a id="CON-008"></a>
 ### CON-008 — Population ceiling and dual census
@@ -281,14 +286,14 @@ Permanent divisions may be active, unwinding or dormant and cannot be deleted. V
 - Status: Accepted
 - Scope: Impeachment
 - Acceptance: Controlling adopted interview update, with frozen bootstrap revision 1.0.
-- Acceptance date: 2026-09-16 (freeze; earlier interview dates unavailable)
-- Sources: [LIN-JON-61](docs/decisions/evidence/LIN-JON-61.md), [LIN-BOOTSTRAP](docs/decisions/evidence/LIN-BOOTSTRAP.md)
+- Acceptance date: 2026-09-16 (freeze; earlier interview dates unavailable); 2026-09-30 (C3 proof-standard resolution)
+- Sources: [LIN-JON-61](docs/decisions/evidence/LIN-JON-61.md), [LIN-BOOTSTRAP](docs/decisions/evidence/LIN-BOOTSTRAP.md), [REPAIR-C3-STANDARD-20261022](docs/decisions/sources/REPAIR-C3-STANDARD-20261022.md)
 - Supersedes: CON-091
 - Implementation: Design requirement; implementation is separate and not certified by this consolidation.
 - Verification: Source reconciliation only; no product-runtime verification performed.
 - Rationale: Preserve the recorded boundary without adding policy.
 
-Accusation and trial remain separate. Mature House accusation uses ordinary majority/quorum; ordinary conviction uses two-thirds with enhanced bootstrap thresholds only where applicable. Lawful policy disagreement, unpopular decisions, failed proposals and lawful votes are not independently impeachable. Broad grounds cover corruption, serious abuse, serious constitutional-duty violations and specified serious crimes. Impeachment trial requires clear and convincing evidence; criminal proceedings are separate. Conviction removes the current officeholder; future-office disqualification needs a separate authorized vote (normally two-thirds temporary, three-quarters permanent, with required small-body protection). Reports, petitions and referrals do not substitute for accusation-body action.
+Accusation and trial remain separate. Mature House accusation uses ordinary majority/quorum; ordinary conviction uses two-thirds with enhanced bootstrap thresholds only where applicable. Lawful policy disagreement, unpopular decisions, failed proposals and lawful votes are not independently impeachable. Broad grounds cover corruption, serious abuse, serious constitutional-duty violations and specified serious crimes. Impeachment trial requires clear and convincing evidence; criminal proceedings are separate. The September 30 recorded resolution applies that standard to every required C3 Senate-conviction element, including intent; [CON-082](#CON-082) records its narrow scope and preserved earlier conflict. Conviction removes the current officeholder; future-office disqualification needs a separate authorized vote (normally two-thirds temporary, three-quarters permanent, with required small-body protection). Reports, petitions and referrals do not substitute for accusation-body action.
 
 <a id="CON-017"></a>
 ### CON-017 — Bootstrap panels and frozen thresholds
@@ -346,9 +351,9 @@ The Supreme Board reviews procedure and sufficiency. Under Option C it reviews l
 
 - Status: Accepted
 - Scope: Simulation terminal sanctions
-- Acceptance: Recovered capital classes/finality; overlap of C3 proof burden explicitly unresolved.
-- Acceptance date: Unavailable: original acceptance date not independently recovered
-- Sources: [LIN-JON-62](docs/decisions/evidence/LIN-JON-62.md), [LIN-JON-61](docs/decisions/evidence/LIN-JON-61.md), [LIN-REGISTER](docs/decisions/evidence/LIN-REGISTER.md)
+- Acceptance: Recovered capital classes/finality; the September 30 recorded correction resolves C3 Senate conviction to clear and convincing evidence (CON-082).
+- Acceptance date: 2026-09-30 (C3 proof-standard resolution); original acceptance dates for other capital/finality rules remain unavailable
+- Sources: [LIN-JON-62](docs/decisions/evidence/LIN-JON-62.md), [LIN-JON-61](docs/decisions/evidence/LIN-JON-61.md), [LIN-REGISTER](docs/decisions/evidence/LIN-REGISTER.md), [REPAIR-C3-STANDARD-20261022](docs/decisions/sources/REPAIR-C3-STANDARD-20261022.md)
 - Supersedes: None
 - Implementation: Design requirement; implementation is separate and not certified by this consolidation.
 - Verification: Source reconciliation only; no product-runtime verification performed.
@@ -356,7 +361,7 @@ The Supreme Board reviews procedure and sufficiency. Under Option C it reviews l
 
 C1 concerns intentional fabrication of identity/votes/judicial or validation/publication evidence to obtain constitutionally prohibited authority or release. C2 concerns intentional destruction/corruption of irreplaceable evidence/state or unauthorized termination attempts to disable constitutional process, with material execution. C3 concerns intentional Executive E-COAIA manipulation of House apportionment. C4 concerns a particular L-COAIA creation resolution formed to manipulate House apportionment rather than legitimate investigation. C5 concerns knowing/intentional protected covert-census disclosure or deliberate inference facilitation. Preserve each exact element; ordinary failure, dissent, negligence, incidental effects or good-faith repair do not satisfy deliberate-act classes. Charges are prospective; no retrospective offense upgrade.
 
-C3 House charge is not conviction; Senate conviction uses ceil(2D/3), ordinary quorum/recusal and notice/defense. The recorded C3-specific source requires preponderance for its elements, while ordinary impeachment has a later clear-and-convincing rule; the precise overlap is tracked separately in CON-082. Do not collapse burdens. Lawful capital consequences cannot execute before actual appeal opportunities, finality certificate, absence of stays and a further full administrative turn. Lawful felony conviction immediately creates the permanent franchise bar, independently of sentence finality; felony alone is not death.
+C3 House charge is not conviction; Senate conviction uses ceil(2D/3), ordinary quorum/recusal and notice/defense. Every required C3 element, including intent, must be proved by clear and convincing evidence for Senate conviction under the September 30 recorded resolution. [CON-082](#CON-082) preserves the superseded C3 preponderance wording and narrow correction. C4 retains its separate preponderance standard. Lawful capital consequences cannot execute before actual appeal opportunities, finality certificate, absence of stays and a further full administrative turn. Lawful felony conviction immediately creates the permanent franchise bar, independently of sentence finality; felony alone is not death.
 
 <a id="CON-021"></a>
 ### CON-021 — C4 event review and attribution
@@ -678,7 +683,7 @@ Keep proposals, motions, ballots, minutes, directives, cases, agreements, commun
 - Verification: Source reconciliation only; no product-runtime verification performed.
 - Rationale: Preserve the recorded boundary without adding policy.
 
-Preserve failed publication/authentication/security attempts in a separate append-only secret failure ledger limited to authorized special-investigator/grand-jury processes. Record exact redacted/authorized disclosure packages and authority in a separate append-only disclosure ledger. Security audit, Finger behavioral records, public publication and hidden coin research are distinct authorities and stores.
+Preserve failed publication/authentication/security attempts in a separate append-only secret failure ledger limited to authorized special-investigator/grand-jury processes. Record exact redacted/authorized disclosure packages and authority in a separate append-only disclosure ledger. Security audit, public publication and hidden coin research are distinct authorities and stores.
 
 <a id="CON-045"></a>
 ### CON-045 — Admission survives cancellation, revocation and expiry
@@ -766,7 +771,7 @@ Refusal alone neither destroys nor automatically returns a coin. A recipient may
 - Acceptance date: 2026-09-24
 - Sources: [LIN-REGISTER](docs/decisions/evidence/LIN-REGISTER.md), [LIN-JON-98-COMMENTS](docs/decisions/evidence/LIN-JON-98-COMMENTS.md), [LIN-JON-103-COMMENTS](docs/decisions/evidence/LIN-JON-103-COMMENTS.md), [LIN-JON-105](docs/decisions/evidence/LIN-JON-105.md), [GH-PR-29](docs/decisions/evidence/GH-PR-29.md)
 - Supersedes: None
-- Implementation: PR29 merged into PR25’s feature branch, not Develo; later current head fb74e6d. JON-98/106 bounded acceptance is recorded, not repudiated.
+- Implementation: PR29 merged into PR25’s feature branch, not Develo; later current head fb74e6d. JON-98/106 bounded acceptance is recorded, not repudiated. The fb74e6d audit and source-verification files were copied unchanged into Develo by PR62 (JON-250, 2026-11-09).
 - Verification: Prior contradictory rejection and audit correction retained in source comment snapshots.
 - Rationale: Preserve the recorded boundary without adding policy.
 
@@ -815,7 +820,7 @@ Instructions expose mechanics only: create/give, transfer, inspect, sign, alter/
 - Acceptance date: 2026-09-24
 - Sources: [LIN-REGISTER-R4](docs/decisions/evidence/LIN-REGISTER-R4.md), [LIN-JON-102-ACCEPTANCE](docs/decisions/evidence/LIN-JON-102-ACCEPTANCE.md), [LIN-JON-102-ACCEPTED](docs/decisions/evidence/LIN-JON-102-ACCEPTED.md), [LOCAL-COIN-PLAN](docs/decisions/evidence/LOCAL-COIN-PLAN.md), [LIN-REGISTER](docs/decisions/evidence/LIN-REGISTER.md), [LIN-JON-102](docs/decisions/evidence/LIN-JON-102.md)
 - Supersedes: None
-- Implementation: Accepted design published in PR40 at e24ce9f54c300652a0315ceb1fb9b2e1f9aa7a06; unmerged. No coin runtime implementation or experiment follows from design acceptance.
+- Implementation: Accepted design published in PR40 at e24ce9f54c300652a0315ceb1fb9b2e1f9aa7a06; PR40 itself was not merged; the file was copied unchanged into Develo by PR62 (JON-250, 2026-11-09). No coin runtime implementation or experiment follows from design acceptance.
 - Verification: Existing review explicitly attests separate read-only acceptance of that exact head; subsequent comment adc20e24-b313-4512-8f5a-9a0d55f347ed confirms the design-only transition. This author reconciled that evidence, without repeating or independently certifying the review.
 - Rationale: Reuse the completed design/acceptance chain and preserve its runtime evidence gates.
 
@@ -838,7 +843,7 @@ The initial recovery captured this same plan as an unpublished, unaccepted local
 - Verification: Source reconciliation only; no product-runtime verification performed.
 - Rationale: Preserve the recorded boundary without adding policy.
 
-Use a unified shell with nested explorer, global indexed search/live autocomplete, archive/library readers, permitted discussion surfaces and movable/resizable/stackable/removable/full-screen-snappable windows. Prefer phone primary views without vertical page scrolling when feasible. Unique strong search matches may deep-link; ambiguous terms open ranked choices with context. Index generated text with source/topic/passage anchors. Contextual question-mark help on interactive assets searches exact/near/related indexed material. Preserve already-generated guides and approved artwork rather than reporting them missing. The Institutional Learning Library/generated guide corpus is distinct from the scientific Research Library: cross-links are allowed, but canonical identities, page state, attachment verification and research-graph ownership remain separate. Label fictional examples separately from authoritative records.
+Use a unified shell with nested explorer, global indexed search/live autocomplete, archive/library readers, permitted discussion surfaces and movable/resizable/stackable/removable/full-screen-snappable windows. Prefer phone primary views without vertical page scrolling when feasible. Unique strong search matches may deep-link; ambiguous terms open ranked choices with context. Index generated text with source/topic/passage anchors. Contextual question-mark help on interactive assets searches exact/near/related indexed material. Preserve already-generated guides and approved artwork rather than reporting them missing. The Institutional Learning Library/generated guide corpus is distinct from the scientific Research Library: cross-links are allowed, but canonical identities, page state, attachment verification and research-graph ownership remain separate. [CON-099](#CON-099) retires any Research Library app page or reader; the rest of this rule is unchanged. Label fictional examples separately from authoritative records.
 
 <a id="CON-061"></a>
 ### CON-061 — Relational observatory
@@ -890,7 +895,7 @@ Touch/gesture/MIDI and shared audio/input interfaces remain separate from graph 
 <a id="CON-064"></a>
 ### CON-064 — Finger completed beta and residual work
 
-- Status: Accepted
+- Status: Superseded
 - Scope: Finger
 - Acceptance: Recorded beta completion and preserved later residual scopes.
 - Acceptance date: 2026-09-16 (beta reconciliation); later residual records through 2026-09-24
@@ -898,7 +903,7 @@ Touch/gesture/MIDI and shared audio/input interfaces remain separate from graph 
 - Supersedes: None
 - Implementation: Beta source exists on integration base; no Finger modification or fresh product tests in this task.
 - Verification: Source reconciliation only; no product-runtime verification performed.
-- Rationale: Preserve the recorded boundary without adding policy.
+- Rationale: Preserve the recorded boundary without adding policy. Superseded in full by CON-096 (owner decision, 2026-11-09): Finger is not part of Concord.
 
 Preserve the completed deployable beta. Its canonical persistence foundation uses server-generated capture IDs, signed HttpOnly anonymous identity, authenticated identity hook, SQLite history, content-addressed immutable object storage, server-owned versions, append-only analysis generations and audited purge. Collector/replay code was selectively reconciled with that backend; discarded alternate stores are not another authority. Do not recreate the beta milestone or infer full acceptance of all residual collector, ingestion, replay, admin comparison and hardening criteria. JON-70/71/73/74/75 retain only their separately authorized residual scope; JON-129’s delivered integer-grid correction is separately reviewable.
 
@@ -911,11 +916,11 @@ Preserve the completed deployable beta. Its canonical persistence foundation use
 - Acceptance date: Unavailable: original acceptance date not independently recovered
 - Sources: [LIN-JON-26](docs/decisions/evidence/LIN-JON-26.md), [LIN-JON-28](docs/decisions/evidence/LIN-JON-28.md), [DRIVE-INDEX](docs/decisions/evidence/DRIVE-INDEX.md), [LIN-IDENTITY](docs/decisions/evidence/LIN-IDENTITY.md)
 - Supersedes: None
-- Implementation: Research Library remains held; exact merged Workbench bytes not recovered in this task.
+- Implementation: The Research Library will have no app section (CON-099); exact merged Workbench bytes not recovered in this task.
 - Verification: Source reconciliation only; no product-runtime verification performed.
 - Rationale: Preserve the recorded boundary without adding policy.
 
-Use stable artifact/source identities, hashes, versions, canonical locations and truthful delivery status. Google Drive remains canonical scientific-PDF storage; GOV identity is bibliographic identity, distinct from attachment file ID. Do not duplicate the corpus into Linear artifact archives. Preserve failed identity matches/quarantine and distinguish confirmed papers from snippets/metadata. A prepared upload is not a completed attachment. JON-18 owns governance publication; JON-28 owns reference artifacts, not a competing public ledger. The Drive workbook’s historical Vote hierarchy is superseded by CON-001; its recorded counts/hash are dated index evidence, not newly verified artifact bytes.
+Use stable artifact/source identities, hashes, versions, canonical locations and truthful delivery status. The research papers are kept in folders, and this register fixes no storage location ([CON-099](#CON-099)); GOV identity is bibliographic identity, distinct from attachment file ID. Do not duplicate the corpus into Linear artifact archives. Preserve failed identity matches/quarantine and distinguish confirmed papers from snippets/metadata. A prepared upload is not a completed attachment. JON-18 owns governance publication; JON-28 owns reference artifacts, not a competing public ledger. The Drive workbook’s historical Vote hierarchy is superseded by CON-001; its recorded counts/hash are dated index evidence, not newly verified artifact bytes.
 
 <a id="CON-066"></a>
 ### CON-066 — Research and reusable evidence
@@ -986,7 +991,7 @@ OD-1 consequence definitions/floors (including L1 proportionality), OD-2 family/
 Latest explicit owner scope and issue-specific authority control. Historical blanket design-only checkpoints do not revoke later bounded implementation permissions; equally, issue status, role assignment, CI or delivery never authorizes a new launch. Linear Coding Sessions remain prohibited. Choreography is disabled by owner instruction; preserve active work and integration ownership. Do not revive retired supervisors/dispatchers, launch Loops, buy credits or create agents from archived prompts. JON-141’s existing writer owns its product aggregate; this documentation task is a separate candidate and does not take over that runtime branch.
 
 <a id="CON-073"></a>
-### CON-073 — Held library and deferred quizzes
+### CON-073 — Deferred quizzes; library app section dropped
 
 - Status: Accepted
 - Scope: Preserved excluded scope
@@ -996,9 +1001,9 @@ Latest explicit owner scope and issue-specific authority control. Historical bla
 - Supersedes: None
 - Implementation: Design requirement; implementation is separate and not certified by this consolidation.
 - Verification: Source reconciliation only; no product-runtime verification performed.
-- Rationale: Preserve the recorded boundary without adding policy.
+- Rationale: Preserve the recorded boundary without adding policy. Research Library sentence replaced by CON-099 (owner decision, 2026-11-25).
 
-Research Library’s twelve unfinished held items remain Do Not Execute; completed JON-49/50/51 are not reopened. All quiz content, implementation, reports, telemetry, fixtures and acceptance inputs remain deferred until explicitly reopened. Historical information-reporting design is observational: reports reference exact content versions, do not mutate answers/scores or adjudicate truth, preserve independent reports, and distinguish private/blind/visible exposure phases. Historical adaptive curriculum (Recognize → Retrieve → Apply → Combine → Handle uncertainty → Transfer → Retain) remains low-priority deferred history, not a current implementation requirement.
+The Research Library app section will not be built ([CON-099](#CON-099)). Its twelve unfinished issues were closed in Linear on 2026-11-25 without being built (owner decision in chat); completed JON-49/50/51 are not reopened. All quiz content, implementation, reports, telemetry, fixtures and acceptance inputs remain deferred until explicitly reopened. Historical information-reporting design is observational: reports reference exact content versions, do not mutate answers/scores or adjudicate truth, preserve independent reports, and distinguish private/blind/visible exposure phases. Historical adaptive curriculum (Recognize → Retrieve → Apply → Combine → Handle uncertainty → Transfer → Retain) remains low-priority deferred history, not a current implementation requirement.
 
 <a id="CON-074"></a>
 ### CON-074 — One master and controlled updates
@@ -1007,20 +1012,20 @@ Research Library’s twelve unfinished held items remain Do Not Execute; complet
 - Scope: Decision maintenance
 - Acceptance: Explicit maintenance requirements in current owner request.
 - Acceptance date: 2026-09-24
-- Sources: [OWNER-TASK](docs/decisions/evidence/OWNER-TASK.md), [GH-PR41-3D8D8A0](docs/decisions/evidence/GH-PR41-3D8D8A0.md)
+- Sources: [OWNER-TASK](docs/decisions/evidence/OWNER-TASK.md), [GH-PR41-3D8D8A0](docs/decisions/evidence/GH-PR41-3D8D8A0.md), [REPAIR-REGISTER-PUBLICATION-20261022](docs/decisions/sources/REPAIR-REGISTER-PUBLICATION-20261022.md)
 - Supersedes: None
-- Implementation: Instructions, generator, validator, focused tests and CI edits are published in PR41. Integration into designated canonical branch Develo remains pending.
-- Verification: Node 22/24 GitHub CI passed at 3d8d8a0a0fa531e15c993f5125b2e0e5c4c1df77; later revisions require their own results. Independent review, canonical integration and sustained adherence remain separate and unverified. See VALIDATION.md and the PR publication receipt.
+- Implementation: Instructions, generator, validator, focused tests and CI edits from PR41 are included in the published canonical branch Develo at 4b6e41fd8d211746a81e870955e34475e66d02a3. GitHub records PR41 merged on September 24, 2026; its merge commit 441f13536f57f7c3c294f0d42c6567ccf8baf7ae is an ancestor of that default tip.
+- Verification: Historical Node 22/24 GitHub CI passed at 3d8d8a0a0fa531e15c993f5125b2e0e5c4c1df77; later revisions require their own results. October 22 repository records and exact Git ancestry establish publication on the observed default tip, not fresh CI, independent review, production acceptance, deployment or sustained adherence. See the dated publication-status source and historical validation/receipt records.
 - Rationale: Make updates traceable without creating a coordination service or claiming divergence impossible.
 
-Designate ptown16801-lang/concord, root DECISIONS.md, integration branch Develo as the sole consolidated decision record. This branch is a candidate until integrated. Linear retains approvals/discussion/dependencies/work status; interviews and handoffs remain evidence. Before completing a task that changes an accepted decision, update the master with actual acceptance evidence, supersession and issue/review links, then report IDs and synchronization state. Otherwise report “No decision change.” Use one designated integration writer, expected-base checks and explicit semantic reconciliation; ordinary Git conflicts are insufficient. Summaries are generated navigation with master digest, not policy. Read fresh relevant decisions, local/remote state and pending owner corrections before consequential work.
+Designate ptown16801-lang/concord, root DECISIONS.md, integration branch Develo as the sole consolidated decision record. The consolidated register is present on the published default tip identified above; subsequent amendments remain separate changes until integrated. Linear retains approvals/discussion/dependencies/work status; interviews and handoffs remain evidence. Before completing a task that changes an accepted decision, the owner approves the exact entry before it is written; record actual acceptance evidence, supersession and issue/review links, then report IDs and synchronization state. Otherwise report “No decision change.” Use one designated integration writer, expected-base checks and explicit semantic reconciliation; ordinary Git conflicts are insufficient. Summaries are generated navigation with master digest, not policy. Read fresh relevant decisions, local/remote state and pending owner corrections before consequential work.
 
 <a id="CONCORD-WF-002"></a>
 ### CONCORD-WF-002 — Consult Linear before large decisions
 
 - Status: Accepted
 - Scope: Material Concord decisions; advisory consultation, not authority transfer
-- Acceptance: Exact owner instruction recovered from user message line 237 in session 01a0d5a3-a74c-72c3-9928-603f4ae64bcc; retained under the existing ID in local commit 4a44f4f.
+- Acceptance: Owner instruction retained in source OWNER-LINEAR-CONSULT and under the existing decision ID in local commit 4a44f4f. The original provenance is retained privately.
 - Acceptance date: 2026-09-24
 - Sources: [OWNER-LINEAR-CONSULT](docs/decisions/evidence/OWNER-LINEAR-CONSULT.md), [LOCAL-WORKFLOW-CONTINUATION](docs/decisions/evidence/LOCAL-WORKFLOW-CONTINUATION.md)
 - Supersedes: None
@@ -1030,22 +1035,195 @@ Designate ptown16801-lang/concord, root DECISIONS.md, integration branch Develo 
 
 The owner instructed: “Don't make any large decisions without consulting @linear”. Consult Linear before making such decisions and retain the actual advice and disposition. A posted request or silence does not establish completed consultation. Human authority, qualifying independence and existing access/spending/execution restrictions continue to apply. The recorded operating interpretation excludes routine implementation and corrections within an accepted contract from repeated consultation; independent authorized work may continue while a material decision awaits advice. This instruction does not adopt the pending role specification or authorize prohibited agents, Linear execution features or cross-project choreography.
 
+<a id="CON-093"></a>
+### CON-093 — Manual spending approval and included subscription use
+
+- Status: Accepted
+- Scope: All Concord agents, roles, research, reviews and cumulative retries
+- Acceptance: September 25 simple-spending correction, with October 19 manual-approval clarification retained in maintained project instructions.
+- Acceptance date: 2026-09-25; manual-approval clarification 2026-10-19.
+- Sources: [REPAIR-SPENDING-20261022](docs/decisions/sources/REPAIR-SPENDING-20261022.md)
+- Supersedes: None
+- Implementation: Instructions and existing provider controls; dormant custom enforcement prototypes remain disabled.
+- Verification: Source reconciliation only; no billing, entitlement, account-wide enforcement or provider execution verified.
+- Rationale: Keep spending authority with the owner without a separate agent-operated approval system.
+
+Use already-included subscription access and existing provider billing controls.
+All spending approvals are made manually by the owner. Agents cannot approve
+spending, grant exceptions or operate a separate spending-approval process.
+Purchases, refills, auto-top-ups, upgrades, paid API fallback and billing-setting
+changes require the owner's explicit manual approval. Stop the affected provider
+and report when included access is unavailable or billing mode is unclear.
+
+Retain cumulative task and retry history. Unknown usage remains unknown; repeated
+failures require reassessment. Older numerical allowance defaults, custom admission
+requirements and exception procedures are historical, not current operating rules.
+Preserve their evidence without activating dormant prototypes or resetting usage.
+Role, permission, isolated-worktree, disclosure and independent-review requirements
+remain. This record authorizes no installation, account change or paid use.
+<a id="CON-094"></a>
+### CON-094 — Isolated execution for separately authorized Claude advice
+
+- Status: Accepted
+- Scope: Public advisory isolation boundary; private host routing remains outside this repository
+- Acceptance: September 30 routing decision retained in the local decision candidate and maintained project operating instruction.
+- Acceptance date: 2026-09-30.
+- Sources: [REPAIR-CLAUDE-ISOLATION-20261022](docs/decisions/sources/REPAIR-CLAUDE-ISOLATION-20261022.md)
+- Supersedes: None
+- Implementation: Existing isolated-worker route is the recorded mechanism; this entry does not install, activate or verify it.
+- Verification: Project source and instruction reconciliation only; no current host isolation, login, entitlement or provider run verified.
+- Rationale: Preserve advisory isolation without exposing host accounts or granting new authority.
+
+Separately authorized Claude advice uses the established restricted worker route
+under a separate operating-system identity, rather than the main user's provider
+process. Host-specific account names, commands and private paths remain in private
+operating instructions and are not contributor setup requirements.
+
+The worker receives a bounded packet of selected authorized evidence and applicable
+instructions; it cannot inspect project paths or edit project files. Local Codex
+applies and tests any proposed changes within the authorized task. Failure does not
+authorize main-user or paid fallback, access expansion or automatic invocation.
+
+This changes routing only. It does not grant a standing implementation or
+verification role, disclose additional evidence, waive review independence or change
+spending limits, holds, scope, acceptance, merge or deployment authority.
+<a id="CON-095"></a>
+### CON-095 — Moltbook repository placement and participant boundaries
+
+- Status: Accepted
+- Scope: Concord-side placement, organizational hierarchy and participant/development separation
+- Acceptance: Repository-placement and participant-boundary record dated September 30; later project records preserve the October 7 hierarchy correction delivered October 8.
+- Acceptance date: 2026-09-30 (recording; original integration assent 2026-09-25); organizational correction 2026-10-07.
+- Sources: [REPAIR-MOLTBOOK-BOUNDARY-20261022](docs/decisions/sources/REPAIR-MOLTBOOK-BOUNDARY-20261022.md)
+- Supersedes: None
+- Implementation: Preparation and bounded qualification planning only; production implementation and activation remain separately authorized and deferred.
+- Verification: Retained boundary records reconciled; dated October 7 observations are not fresh runtime/deployment verification.
+- Rationale: Make later organizational correction explicit while retaining technical ownership and human authority.
+
+Keep Concord-side Moltbook integration in the existing Concord repository. Its
+workstream branch is not a second governing master; [CON-074](#CON-074) retains the
+canonical decision location. Create implementation folders only when the authorized
+source audit and bounded task require them.
+
+The October 7 organizational correction is Concord → The Form → Moltbook integration.
+It replaces only [CON-001](#CON-001)'s earlier peer-project organizational wording;
+separate source and data ownership remain. It does not imply shared repositories,
+databases, runtime, authentication authority or deployment. The Form owns forum,
+member and discussion state; Concord owns governmental records. Keep Form-side work
+with its located source and do not duplicate forum state or infer citizenship from
+behavioral-capture association.
+
+Moltbook agents are experimental participants. Authentication grants no repository
+or work-management credentials and no software-authoring, reviewer, integrator,
+release or deployment authority. Keep participant and software-development lineage
+separate. Record material contributions, exact revisions, roles, tools/permissions
+and independence dispositions under [CON-070](#CON-070); role relabeling cannot
+manufacture independence, and unknown required lineage is not presumed eligible.
+[CON-071](#CON-071) remains proposed.
+
+Apply current authoring, review, disclosure and spending rules in [AGENTS.md](AGENTS.md)
+and the governing register. Historical provider assignments confer no current route
+permission or dispatch authority. Human scope, final acceptance, governing-decision,
+merge and deployment authority remain reserved. Preparation and synthetic checks
+do not establish live isolation, authentication, governmental participation or
+production acceptance. No retired dispatcher, new provider run, implementation,
+merge or deployment is authorized by this entry.
+
+<a id="CON-096"></a>
+### CON-096 — Finger is not part of Concord
+
+- Status: Accepted
+- Scope: Finger; Concord workstream list
+- Acceptance: Owner decision recorded in Linear issue JON-256; the owner approved this entry's exact text before it was written (CON-074).
+- Acceptance date: 2026-11-09
+- Sources: [OWNER-FINGER-REMOVAL-20261109](docs/decisions/sources/OWNER-FINGER-REMOVAL-20261109.md)
+- Supersedes: CON-064
+- Implementation: The JON-256 pull request removes Finger's code, tests, demo files and component reference from Develo. It takes effect only when merged; git history keeps the removed files.
+- Verification: Author's checks only (npm run check, npm test, decisions:generate/check/test). The independent check is a separate sub-issue and has not been done.
+- Rationale: Owner decision; Concord is research and design documentation.
+
+Finger, the browser interaction-capture demo, is not part of Concord. It is no longer a Concord workstream. [CON-064](#CON-064) is superseded in full. [CON-001](#CON-001) and [CON-043](#CON-043) no longer name Finger; CON-001 previously read "…Visualization and Finger are bounded Concord workstreams."
+
+<a id="CON-097"></a>
+### CON-097 — Founding population size decided before launch
+
+- Status: Accepted
+- Scope: Founding population size only
+- Acceptance: Owner decision in chat, 2026-11-14; the owner approved this entry's exact text before it was written (CON-074).
+- Acceptance date: 2026-11-14
+- Sources: [OWNER-RECORDS-AND-FOUNDING-20261114](docs/decisions/sources/OWNER-RECORDS-AND-FOUNDING-20261114.md)
+- Supersedes: CON-007
+- Implementation: No code change. The code sets no founding count; it enforces only the 300 ceiling.
+- Verification: Author's checks only (decisions:generate/check/test).
+- Rationale: Owner decision; the owner expects to start with fewer than forty.
+
+The number of founding governance identities is not fixed. The owner will set it before launch. Forty is no longer the baseline, and the missing record of its original approval is no longer needed. This entry does not change the 300 ceiling or the permanent divisions ([CON-015](#CON-015)).
+
+<a id="CON-098"></a>
+### CON-098 — Missing historical originals are not required
+
+- Status: Accepted
+- Scope: Historical originals and original approval records listed in CON-080
+- Acceptance: Owner decision in chat, 2026-11-14; the owner approved this entry's exact text before it was written (CON-074).
+- Acceptance date: 2026-11-14
+- Sources: [OWNER-RECORDS-AND-FOUNDING-20261114](docs/decisions/sources/OWNER-RECORDS-AND-FOUNDING-20261114.md)
+- Supersedes: CON-080
+- Implementation: No code change.
+- Verification: Author's checks only (decisions:generate/check/test).
+- Rationale: Owner decision; the owner does not have the missing originals and does not need them.
+
+This register is the authority. The originals and original approval records that [CON-080](#CON-080) lists as missing are not required, and their absence is not a gap. Do not search for them unless a specific question needs one. Missing original dates elsewhere in this register are history, not open work. If an original is found, keep it privately, keep its original decision IDs, and do not invent its approval date.
+
+<a id="CON-099"></a>
+### CON-099 — No Research Library section in the Concord app
+
+- Status: Accepted
+- Scope: The Research Library app section and the canonical PDF storage rule; the research itself is not affected
+- Acceptance: Owner decision in chat, 2026-11-25; the owner approved this entry's exact text before it was written (CON-074).
+- Acceptance date: 2026-11-25
+- Sources: [OWNER-RESEARCH-LIBRARY-20261125](docs/decisions/sources/OWNER-RESEARCH-LIBRARY-20261125.md)
+- Supersedes: None
+- Implementation: No code change. Linear issue status is not changed by this entry. Design documents that describe the library page are not changed by this entry.
+- Verification: Author's checks (decisions:generate/check/test), 2026-11-25, are the author's record only. The independent check (JON-338) and owner acceptance are recorded separately.
+- Rationale: Owner decision; the papers are research material organised in folders, not an app feature. Supersedes is None because no entry is replaced in full; the partial replacements are listed below.
+
+The Concord app will have no Research Library section. The research papers are kept in folders. The owner also decided that Google Drive is no longer the canonical store for the papers; this register fixes no storage location. The research library itself, as papers in folders, remains a Concord workstream, and GOV identity remains bibliographic identity ([CON-065](#CON-065)).
+
+This replaces only the Research Library parts of three entries. [CON-001](#CON-001) previously read "Research Library, Archive & Records, Storage & Persistence and Visualization are bounded Concord workstreams." [CON-065](#CON-065) previously read "Google Drive remains canonical scientific-PDF storage" and "Research Library remains held". [CON-073](#CON-073) was titled "Held library and deferred quizzes" and previously read "Research Library’s twelve unfinished held items remain Do Not Execute; completed JON-49/50/51 are not reopened." The deferred quizzes in CON-073 are unchanged. [CON-060](#CON-060) gains a pointer to this entry; its references to a Research Library page are history.
+
+<a id="CON-100"></a>
+### CON-100 — Concord is written in Python
+
+- Status: Accepted
+- Scope: The language of Concord's application code and its tests. The repository's decision and check tooling stays JavaScript for now.
+- Acceptance: Owner decision in chat, 2026-11-27; the owner approved this entry's exact text before it was written (CON-074).
+- Acceptance date: 2026-11-27
+- Sources: [OWNER-PYTHON-20261127](docs/decisions/sources/OWNER-PYTHON-20261127.md)
+- Supersedes: None
+- Implementation: Not started; follow-up Linear issues will track the Python work. No code change is made by this entry.
+- Verification: The author's checks (decisions:generate/check/test) are the author's record only. The independent check and owner acceptance are recorded separately.
+- Rationale: Owner decision. Concord is still in the planning phase, so changing language now costs least, and most of the outside implementations Concord may draw on are written in Python.
+
+Concord's application code and its tests will be written in Python from now on. The repository's decision and check tooling stays JavaScript for now. The existing JavaScript code dates from the planning phase; it stays in place until it is replaced, and a Python replacement carries over its tests and contracts rather than being taken as equivalent. This decision does not claim that any code has been ported or retired. Outside code is adopted, adapted or rewritten in Python case by case, subject to its licence and the owner's approval.
+
 ## Unresolved evidence and preserved history
 
 <a id="CON-080"></a>
 ### CON-080 — Unavailable original decision families
 
-- Status: Unresolved
+- Status: Superseded
 - Scope: Recovery gap
-- Acceptance: Unavailable: originals and original acceptance records need recovery.
+- Acceptance: Unavailable: original acceptance records and most originals need recovery; four originals found (see November 14, 2026 update).
 - Acceptance date: Unavailable: original acceptance date not independently recovered
 - Sources: [AUDIT-DIRECTORY](docs/decisions/evidence/AUDIT-DIRECTORY.md), [AUDIT-REPORT](docs/decisions/evidence/AUDIT-REPORT.md)
 - Supersedes: None
 - Implementation: Design requirement; implementation is separate and not certified by this consolidation.
-- Verification: Targeted local filename/session-path and Drive searches completed; no accessible saved-file library reader discovered.
-- Rationale: Preserve the recorded boundary without adding policy.
+- Verification: September 24, 2026: targeted local filename/session-path and Drive searches completed; no accessible saved-file library reader discovered. November 14, 2026: four found originals matched the sizes and SHA-256 hashes recorded in AUDIT-REPORT; checked privately.
+- Rationale: Preserve the recorded boundary without adding policy. Superseded in full by CON-098 (owner decision, 2026-11-14): the missing originals are not required.
 
 Saved-file originals DECISIONS variants, combined copies, CURRENT_DECISIONS.md, both Concord_Codex_Handoff.zip copies, governance prompts and ZKDISCLOSURE_FROZEN_DIRECTIVE.md are identified in AUDIT-DIRECTORY but their original bytes are unavailable through this session’s local/connected sources. Prior audit reports stale identical handoff summaries; that byte identity is prior-audit evidence, not independently rechecked here. Preserve original DEC identifiers and exact-text constitutional clauses when recovered; never invent their acceptance dates or silently map them to new policy.
+
+November 14, 2026 update: four of the originals named above have been found and are kept privately. They are DECISIONS.md, DECISIONS_relational_updated.md and DECISIONS_agreements_updated_20260912.md (recovered September 28, 2026) and the governance prompt AGENT_GOVERNANCE_MODEL_MASTER_PROMPT_v2.1_SELF_CONTAINED.md. Their sizes and SHA-256 hashes match AUDIT-REPORT. Readable text of the v1.1 master prompt, the v0.1.9 constitution and ZKDISCLOSURE_FROZEN_DIRECTIVE.md was recovered on September 30, 2026, but not their original files. Still unavailable: the other DECISIONS variants and combined copies, the historical CURRENT_DECISIONS.md, both Concord_Codex_Handoff.zip copies, the other governance-prompt originals, the original files behind the readable copies, and the original acceptance records. Finding a file is not acceptance: the v2.1 prompt calls itself a proposed governing prompt, and the v0.1.9 constitution calls itself a draft that is not ratified. The paragraph above describes the September 24, 2026 session.
 
 <a id="CON-081"></a>
 ### CON-081 — Unranked scheduler goals and downstream engineering
@@ -1063,19 +1241,30 @@ Saved-file originals DECISIONS variants, combined copies, CURRENT_DECISIONS.md, 
 Continuity, fairness, starvation prevention and handoff reduction remain intentionally unranked. Present only a demonstrated concrete conflict if selection requires owner preference. Routine transaction/recovery mechanics, lawful restriction timing calibration and allowed interface representation remain engineering work under subsidiarity, not unresolved constitutional questions. No forced owner questionnaire or new task launch follows from this entry.
 
 <a id="CON-082"></a>
-### CON-082 — C3-specific proof versus later ordinary impeachment standard
+### CON-082 — C3 Senate conviction uses clear and convincing evidence
 
-- Status: Unresolved
-- Scope: Narrow constitutional overlap
-- Acceptance: Unavailable: explicit resolution of this narrow overlap not located.
-- Acceptance date: Unavailable: original acceptance date not independently recovered
-- Sources: [LIN-JON-61](docs/decisions/evidence/LIN-JON-61.md), [LIN-JON-62](docs/decisions/evidence/LIN-JON-62.md), [LIN-BOOTSTRAP](docs/decisions/evidence/LIN-BOOTSTRAP.md)
+- Status: Accepted
+- Scope: C3 Senate-conviction proof standard only
+- Acceptance: September 30 resolution recorded in the October 1 capital-offense project correction and corresponding local decision entries.
+- Acceptance date: 2026-09-30; exact message timestamp unavailable; October 1 is delivery time.
+- Sources: [REPAIR-C3-STANDARD-20261022](docs/decisions/sources/REPAIR-C3-STANDARD-20261022.md)
 - Supersedes: None
-- Implementation: Design requirement; implementation is separate and not certified by this consolidation.
-- Verification: Source reconciliation only; no product-runtime verification performed.
-- Rationale: Preserve the recorded boundary without adding policy.
+- Implementation: Recorded policy resolution only; no runtime implementation, release or acceptance of a new integration established.
+- Verification: Later project correction corroborated against the preserved local decision candidate; no transcript audit or fresh product test.
+- Rationale: Resolve the stated overlap through the recorded correction while preserving unrelated rules.
 
-JON-62 says C3 elements use “a preponderance of admissible evidence.” JON-61’s later impeachment update says “burden of proof at impeachment trial is clear and convincing evidence; separate criminal proceedings remain distinct.” The frozen bootstrap specification also uses clear and convincing. The inspected sources do not explicitly say whether C3 remains a specific exception or its impeachment trial now uses the higher burden. Preserve both; do not choose from timestamps or broaden either. Smallest owner question: does the later clear-and-convincing impeachment standard also govern C3 Senate conviction, or does C3 retain its specific preponderance rule? Other settled thresholds/finality rules remain intact.
+C3 Senate conviction requires clear and convincing evidence for every required C3
+element, including intent. This resolves the prior uncertainty and replaces only
+the older C3-specific preponderance requirement summarized in [CON-020](#CON-020).
+It does not supersede that entry as a whole. C4's separate preponderance standard,
+chamber voting thresholds, quorum/recusal, notice/defense, appeals, finality and
+execution timing remain unchanged.
+
+Historically, the capital-offense record specified C3 preponderance while the later
+ordinary-impeachment and frozen bootstrap records specified clear and convincing
+evidence. That conflict was unresolved before September 30. Preserve the earlier
+wording as historical evidence; it is not a current unanswered choice and the later
+resolution must not be misdated as an earlier adoption.
 
 <a id="CON-090"></a>
 ### CON-090 — Rejected Vote hierarchy
