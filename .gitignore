@@ -12,3 +12,9 @@ coverage/
 .concord-recovery/
 .concord-save-states/
 .concord-worktrees/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
