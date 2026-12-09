@@ -1,0 +1,226 @@
+"""Population registry tests carried over one for one from test/population-registry.test.js.
+
+tests/PORT_MAP.csv lists each JavaScript test beside its Python counterpart.
+"""
+
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from concord.population import CREATION_ROUTES, POPULATION_CEILING, PopulationRegistry
+
+ROOT = Path(__file__).resolve().parents[2]
+WORKER = ROOT / "tests" / "support" / "population_create_worker.py"
+AT = "2026-09-16T12:00:00.000Z"
+
+
+def creation(identity_id, **overrides):
+    return {
+        "id": identity_id,
+        "division": "division-1",
+        "identityClass": "ordinary",
+        "creationRoute": "executive_authorization",
+        "createdBy": "executive-1",
+        "authorityReference": f"authorization-{identity_id}",
+        "createdAt": AT,
+        **overrides,
+    }
+
+
+def fill(registry, count):
+    for index in range(count):
+        registry.create_identity(creation(f"identity-{index}"))
+
+
+def terminal(identity_id="p1", **overrides):
+    return {"id": identity_id, "reason": "death", "actorId": "registrar", "authorityReference": "death:1",
+            "occurredAt": AT, **overrides}
+
+
+class PopulationRegistryTest(unittest.TestCase):
+    def test_lawful_creation_at_299_succeeds_and_creation_at_300_fails_atomically(self):
+        with PopulationRegistry() as registry:
+            fill(registry, POPULATION_CEILING - 1)
+            last = registry.create_identity(creation("identity-299", creationRoute="agent_petition", createdBy="petitioner-1"))
+            self.assertIs(last["living"], True)
+            self.assertEqual(registry.get_population(), {"living": 300, "ceiling": 300, "available": 0})
+            with self.assertRaisesRegex(ValueError, "population ceiling of 300 reached"):
+                registry.create_identity(creation("identity-over-cap"))
+            self.assertIsNone(registry.get_identity("identity-over-cap"))
+            self.assertEqual(registry.get_events("identity-over-cap"), [])
+
+    def test_concurrent_near_cap_creators_sharing_the_authority_cannot_produce_301(self):
+        with tempfile.TemporaryDirectory(prefix="concord-population-") as directory:
+            filename = str(Path(directory) / "population.sqlite")
+            with PopulationRegistry(filename) as first:
+                fill(first, POPULATION_CEILING - 1)
+                environment = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
+                workers = [
+                    subprocess.Popen(
+                        [sys.executable, str(WORKER), filename, json.dumps(creation(candidate))],
+                        stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=environment,
+                    )
+                    for candidate in ("candidate-a", "candidate-b")
+                ]
+                try:
+                    for worker in workers:
+                        self.assertEqual(worker.stdout.readline().strip(), "ready")
+                    for worker in workers:
+                        worker.stdin.write("start\n")
+                        worker.stdin.flush()
+                    outcomes = [json.loads(worker.stdout.readline()) for worker in workers]
+                finally:
+                    for worker in workers:
+                        worker.stdin.close()
+                        worker.wait(timeout=30)
+                        worker.stdout.close()
+                statuses = sorted(outcome["status"] for outcome in outcomes)
+                self.assertEqual(statuses, ["created", "rejected"])
+                self.assertEqual(first.get_population()["living"], POPULATION_CEILING)
+
+    def test_duplicate_identifiers_fail_without_a_second_identity_or_audit_event(self):
+        with PopulationRegistry() as registry:
+            registry.create_identity(creation("same-id"))
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "UNIQUE constraint failed"):
+                registry.create_identity(creation("same-id"))
+            self.assertEqual(registry.get_population()["living"], 1)
+            self.assertEqual(len(registry.get_events("same-id")), 1)
+
+    def test_terminal_transition_updates_population_and_preserves_an_attributable_audit(self):
+        with PopulationRegistry() as registry:
+            registry.create_identity(creation("terminal-id", identityClass="investigator"))
+            result = registry.mark_terminal({
+                "id": "terminal-id", "reason": "death", "actorId": "registrar-1", "authorityReference": "death-record-1",
+                "occurredAt": "2026-09-16T13:00:00.000Z", "details": {"source": "vital-record"},
+            })
+            self.assertIs(result["living"], False)
+            self.assertEqual(registry.get_population()["living"], 0)
+            self.assertEqual([event["eventType"] for event in registry.get_events("terminal-id")], ["created", "terminal"])
+            with self.assertRaisesRegex(LookupError, "Living identity not found"):
+                registry.mark_terminal({
+                    "id": "terminal-id", "reason": "again", "actorId": "registrar-1", "authorityReference": "record-2",
+                    "occurredAt": "2026-09-16T14:00:00.000Z",
+                })
+
+    def test_audit_failure_rolls_the_identity_insertion_back(self):
+        with PopulationRegistry() as registry:
+            registry.database.execute("""
+                CREATE TRIGGER reject_test_audit BEFORE INSERT ON population_events
+                BEGIN SELECT RAISE(ABORT, 'simulated audit failure'); END
+            """)
+            with self.assertRaisesRegex(sqlite3.Error, "simulated audit failure"):
+                registry.create_identity(creation("rolled-back"))
+            self.assertIsNone(registry.get_identity("rolled-back"))
+            self.assertEqual(registry.get_population(), {"living": 0, "ceiling": 300, "available": 300})
+
+    def test_all_identity_classes_share_the_global_ceiling(self):
+        with PopulationRegistry() as registry:
+            fill(registry, POPULATION_CEILING - 1)
+            registry.create_identity(creation("hidden-investigator", identityClass="investigator"))
+            with self.assertRaisesRegex(ValueError, "population ceiling"):
+                registry.create_identity(creation("cra-over-cap", identityClass="cra"))
+            self.assertIs(registry.has_capacity(), False)
+
+    def test_jon_315_population_ids_and_attribution_use_the_same_control_character_policy_before_any_write(self):
+        # The JavaScript test also refuses an array with holes; a Python list cannot have holes.
+        with PopulationRegistry() as registry:
+            for bad in ["a\nb", "a\u0000b", "a\u0085b", "a\u009fb", " padded ", "x" * 257]:
+                for field in ["id", "division", "createdBy", "authorityReference"]:
+                    with self.subTest(bad=bad[:12], field=field), self.assertRaises(TypeError):
+                        registry.create_identity(creation("p1", **{field: bad}))
+                    self.assertEqual(registry.get_population()["living"], 0)
+            registry.create_identity(creation("p1"))
+            for field in ["id", "actorId", "authorityReference"]:
+                with self.subTest(field=field), self.assertRaises(TypeError):
+                    registry.mark_terminal(terminal(**{field: "a\u0085b"}))
+                self.assertIs(registry.get_identity("p1")["living"], True)
+
+
+class PopulationRegistryPortTest(unittest.TestCase):
+    """Behaviour the port pins down that the JavaScript tests did not cover."""
+
+    def test_schema_is_the_same_file_as_the_javascript_schema(self):
+        python_schema = ROOT / "src" / "concord" / "population" / "migrations" / "001_population.sql"
+        javascript_schema = ROOT / "src" / "population" / "migrations" / "001_population.sql"
+        if not javascript_schema.exists():
+            self.skipTest("the JavaScript registry has been removed")
+        self.assertEqual(python_schema.read_bytes(), javascript_schema.read_bytes())
+
+    def test_database_enforces_the_ceiling_and_history_without_this_class(self):
+        with tempfile.TemporaryDirectory(prefix="concord-population-") as directory:
+            filename = str(Path(directory) / "population.sqlite")
+            with PopulationRegistry(filename) as registry:
+                fill(registry, POPULATION_CEILING)
+            raw = sqlite3.connect(filename)
+            try:
+                row = ("intruder", "d", "ordinary", "founding", "x", "y", AT)
+                with self.assertRaisesRegex(sqlite3.Error, "population ceiling of 300 reached"):
+                    raw.execute("INSERT INTO population_identities (id, division, identity_class, creation_route,"
+                                " created_by, authority_reference, created_at) VALUES (?,?,?,?,?,?,?)", row)
+                with self.assertRaisesRegex(sqlite3.Error, "append-only"):
+                    raw.execute("DELETE FROM population_events")
+                with self.assertRaisesRegex(sqlite3.Error, "append-only"):
+                    raw.execute("UPDATE population_events SET actor_id = 'someone-else'")
+                with self.assertRaisesRegex(sqlite3.Error, "immutable"):
+                    raw.execute("UPDATE population_identities SET division = 'elsewhere' WHERE id = 'identity-0'")
+            finally:
+                raw.close()
+
+    def test_reopening_the_database_keeps_identities_and_history(self):
+        with tempfile.TemporaryDirectory(prefix="concord-population-") as directory:
+            filename = str(Path(directory) / "population.sqlite")
+            with PopulationRegistry(filename) as registry:
+                registry.create_identity(creation("p1", details={"note": "caf\u00e9", "list": [1, 2.5, None, True]}))
+                registry.mark_terminal(terminal(occurredAt="2026-09-16T13:00:00.000Z"))
+            with PopulationRegistry(filename) as reopened:
+                self.assertEqual(reopened.get_identity("p1")["terminalReason"], "death")
+                events = reopened.get_events("p1")
+                self.assertEqual([event["sequence"] for event in events], [1, 2])
+                self.assertEqual(events[0]["details"], {"note": "caf\u00e9", "list": [1, 2.5, None, True]})
+                with self.assertRaisesRegex(sqlite3.Error, "terminal state is final"):
+                    reopened.database.execute("UPDATE population_identities SET terminal_reason = 'undone' WHERE id = 'p1'")
+                # A dead identity's id can never be reused.
+                with self.assertRaisesRegex(sqlite3.IntegrityError, "UNIQUE constraint failed"):
+                    reopened.create_identity(creation("p1"))
+                self.assertEqual(reopened.get_population()["living"], 0)
+
+    def test_refused_inputs_write_nothing(self):
+        with PopulationRegistry() as registry:
+            bad_inputs = [
+                None, "p1", creation("p1", identityClass="  "), creation("p1", identityClass=7),
+                creation("p1", createdAt="2026-09-16"), creation("p1", createdAt="2026-09-16T12:00:00Z"),
+                creation("p1", createdAt="2026-02-30T12:00:00.000Z"), creation("p1", createdAt=1789000000000),
+                creation("p1", details=[]), creation("p1", details="note"), creation("p1", details={"when": object()}),
+                creation("p1", details={"n": float("nan")}), creation("p1", details={1: "numeric key"}),
+                creation("p1", details={"t": (1, 2)}),
+            ]
+            for bad in bad_inputs:
+                with self.subTest(bad=repr(bad)[:60]), self.assertRaises(TypeError):
+                    registry.create_identity(bad)
+            loop = {}
+            loop["self"] = loop
+            with self.assertRaises(TypeError):
+                registry.create_identity(creation("p1", details=loop))
+            with self.assertRaisesRegex(ValueError, "creationRoute must be one of"):
+                registry.create_identity(creation("p1", creationRoute="decree"))
+            self.assertEqual(registry.get_population()["living"], 0)
+            self.assertIsNone(registry.get_identity("p1"))
+            for amount in [-1, 1.0, True, "1", None]:
+                with self.subTest(amount=amount), self.assertRaises(ValueError):
+                    registry.has_capacity(amount)
+            self.assertIs(registry.has_capacity(300), True)
+            self.assertIs(registry.has_capacity(301), False)
+            self.assertEqual(CREATION_ROUTES, ("founding", "executive_authorization", "agent_petition"))
+            with self.assertRaises(TypeError):
+                registry.get_identity(" padded ")
+            with self.assertRaises(LookupError):
+                registry.mark_terminal(terminal("nobody"))
+
+
+if __name__ == "__main__":
+    unittest.main()
