@@ -464,6 +464,22 @@ class PopulationRegistryPortTest(unittest.TestCase):
             with self.assertRaises(LookupError):
                 registry.mark_terminal(terminal("nobody"))
 
+    def test_text_with_a_nul_character_is_refused(self):
+        # Node 22 reads such text back cut off at the NUL, so it is never stored.
+        with PopulationRegistry() as registry:
+            with self.assertRaisesRegex(TypeError, "NUL"):
+                registry.create_identity(creation("p1", identityClass="ordinary\x00investigator"))
+            self.assertIsNone(registry.get_identity("p1"))
+            self.assertEqual(registry.get_events("p1"), [])
+            registry.create_identity(creation("p1"))
+            with self.assertRaisesRegex(TypeError, "NUL"):
+                registry.mark_terminal(terminal("p1", reason="death\x00confirmed"))
+            self.assertIsNone(registry.get_identity("p1")["terminalAt"])
+            self.assertEqual(len(registry.get_events("p1")), 1)
+            registry.create_identity(creation("p2", details={"note": "a\x00b"}))
+            self.assertEqual(registry.get_events("p2")[0]["details"], {"note": "a\x00b"})
+
+
 
 if __name__ == "__main__":
     unittest.main()

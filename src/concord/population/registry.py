@@ -23,6 +23,9 @@ Deliberate differences from the JavaScript version:
 * ``has_capacity`` takes an ``int``; JavaScript also accepted ``1.0``.
 * Text holding half of a surrogate pair is refused. JavaScript accepted it
   and SQLite then stored a different character.
+* ``identityClass`` and ``reason`` holding a NUL character are refused.
+  JavaScript accepted them, and Node 22 then read the text back cut off at
+  the NUL (``ordinary`` for ``ordinary<NUL>investigator``).
 * The connection runs in SQLite's defensive mode, so journaling (and with it
   rollback) cannot be switched off through this connection.
 * A change whose audit event was not actually written is rolled back.
@@ -88,6 +91,8 @@ def _required_string(value: Any, name: str) -> str:
         raise TypeError(f"{name} must be a non-empty string")
     if not well_formed(value):
         raise TypeError(f"{name} must be valid Unicode")
+    if "\x00" in value:
+        raise TypeError(f"{name} must not contain a NUL character")
     return value
 
 
