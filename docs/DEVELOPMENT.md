@@ -32,3 +32,15 @@ Generated runtime data belongs in the ignored `var/` directory. Keep local secre
 Run `npm run check` and relevant Node tests for runtime changes; use `npm test` for changes spanning components. Documentation changes need link, source-version, and diff checks. Changes to decision tooling also require `npm run decisions:generate`, `npm run decisions:check`, and `npm run decisions:test`. The generated summary must agree with its source; do not edit it by hand.
 
 See [Contributing](../CONTRIBUTING.md) for review and the distinctions between tested, accepted, merged, and deployed work.
+
+## Python
+
+Application code is moving to Python ([CON-100](../DECISIONS.md#CON-100)). The Python package is `src/concord/` and its tests are in `tests/`; today it is an empty skeleton with no Concord behaviour. It needs Python 3.12 or newer and installs nothing: the tests use only the standard library.
+
+From the repository root:
+
+```sh
+PYTHONPATH=src python3 -m unittest discover -s tests -t . -v
+```
+
+CI runs the same command on Python 3.12. The JavaScript in `src/` and `test/` stays in place until a Python replacement carries over its tests; the npm checks above still apply to it.
