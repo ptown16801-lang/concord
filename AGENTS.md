@@ -90,3 +90,6 @@ Private host and provider instructions are maintained with their private operati
 records. They are not installation requirements for outside contributors. No
 repository instruction grants permission to publish private material or override
 the current owner's task constraints.
+
+## No workaround for a pending install — owner instruction, 2026-12-06
+When an approved install needs my action (e.g. a sudo password), wait for me. Never switch to another route (a different package, Docker, a bundled copy) because I haven't responded; ask first.
