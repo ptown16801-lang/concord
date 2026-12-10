@@ -1,6 +1,6 @@
 # Contributing
 
-Concord contains implemented components, accepted designs, and experimental work at different stages. Read the [project overview](docs/OVERVIEW.md), [development status](docs/PROJECT_STATUS.md), and relevant specification before changing behavior. Identify the branch or commit you are using.
+Concord contains implemented components, accepted designs, and experimental work at different stages. Read the [project overview](docs/OVERVIEW.md), the [documentation index](docs/README.md), which says where decisions, merges and branch state are recorded, and the relevant specification before changing behavior. Identify the branch or commit you are using.
 
 ## Set up and check a change
 

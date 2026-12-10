@@ -20,7 +20,7 @@ The [detailed experiment guide](research/coin-experiment/README.md) links the fu
 
 ## Scheduling and continuity
 
-The [scheduler evaluation harness](https://github.com/ptown16801-lang/concord/blob/e4b979dea42e606bc8ac0b64b458bb084d8ad3a6/test/scheduler/README.md) supports synthetic evaluation of bounded scheduling behavior. A comparison harness, a candidate algorithm, an approved allocation policy, and a deployed scheduler are separate things. No production scheduling technology is selected by this guide.
+The [scheduler evaluation harness](../test/scheduler/README.md) supports synthetic evaluation of bounded scheduling behavior. A comparison harness, a candidate algorithm, an approved allocation policy, and a deployed scheduler are separate things. No production scheduling technology is selected by this guide.
 
 ## Propagation and replay
 
@@ -32,4 +32,4 @@ The Research Library design separates bibliographic identity from attached files
 
 The [Generative Agents analysis](GENERATIVE_AGENTS_ANALYSIS.md) provides related literature analysis and proposed directions. External research, recommendations, replicated experiments, and Concord-specific results require separate evidence.
 
-See [development status](PROJECT_STATUS.md) before treating any research artifact as an integrated capability.
+Check the [changelog](../CHANGELOG.md) and the [pull request list](https://github.com/ptown16801-lang/concord/pulls) before treating any research artifact as an integrated capability.

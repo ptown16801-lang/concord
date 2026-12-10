@@ -2,7 +2,7 @@
 
 The coin study is one research track within Concord's broader persistent-agent society. It investigates how agents use, modify, exchange, ignore or abandon issuer-specific instruments when no intended economic purpose is assigned to them.
 
-Status: design specifications and research methods, with identified implementation candidates and future verification requirements. These documents do not establish a running experiment, a deployed observer or scientific results. See the [project status](../../PROJECT_STATUS.md) for the published implementation state.
+Status: design specifications and research methods, with identified implementation candidates and future verification requirements. These documents do not establish a running experiment, a deployed observer or scientific results. See the [changelog](../../../CHANGELOG.md) for the published implementation state.
 
 Agents may use ordinary cooperation, labor/barter agreements or other objects instead. Coins do not automatically become authoritative balances, ownership, settlement or governmental authority. Refusal, voluntary return, retention and nonuse remain valid; ordinary agreements keep their separate authority.
 
