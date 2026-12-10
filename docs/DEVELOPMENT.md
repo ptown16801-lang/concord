@@ -35,7 +35,7 @@ See [Contributing](../CONTRIBUTING.md) for review and the distinctions between t
 
 ## Python
 
-Application code is moving to Python ([CON-100](../DECISIONS.md#CON-100)). The Python package is `src/concord/` and its tests are in `tests/`. `tests/PORT_MAP.csv` lists each JavaScript test that has been carried over and the Python test that replaces it. It needs Python 3.12 or newer and installs nothing: the tests use only the standard library.
+Application code is moving to Python ([CON-100](../DECISIONS.md#CON-100)). The Python package is `src/concord/` and its tests are in `tests/`. `tests/PORT_MAP.csv` lists each JavaScript test in a file being ported, with the Python test that replaces it or a note that it is not yet ported. It needs Python 3.12 or newer and installs nothing: the tests use only the standard library.
 
 From the repository root:
 
