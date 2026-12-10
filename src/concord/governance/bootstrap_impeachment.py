@@ -36,7 +36,7 @@ Deliberate differences from the JavaScript version:
   population registry. JavaScript accepted it, but such text cannot be stored
   or sent as UTF-8.
 * Text holding a surrogate pair as two separate code points (which Python
-  allows and JSON parsing never produces) is refused as ``INVALID_JSON``.
+  allows, and JSON read from UTF-8 text never produces) is refused as ``INVALID_JSON``.
   JavaScript cannot tell it from the character itself.
 * ``plan_bootstrap_stage`` takes named arguments and refuses a name it does
   not know. JavaScript ignored unknown options.
