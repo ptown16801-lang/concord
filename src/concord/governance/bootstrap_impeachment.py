@@ -32,6 +32,16 @@ Deliberate differences from the JavaScript version:
 * If two different identities ever produced the same draw hash, JavaScript
   ordered them by its locale rules and this version by UTF-16 code units. That
   needs a SHA-256 collision.
+* An identifier holding half of a surrogate pair is refused, as in the
+  population registry. JavaScript accepted it, but such text cannot be stored
+  or sent as UTF-8.
+* Text holding a surrogate pair as two separate code points (which Python
+  allows and JSON parsing never produces) is refused as ``INVALID_JSON``.
+  JavaScript cannot tell it from the character itself.
+* ``plan_bootstrap_stage`` takes named arguments and refuses a name it does
+  not know. JavaScript ignored unknown options.
+* A source failure keeps its own reason only when that reason is text.
+  JavaScript also kept a one-item list holding a reason code.
 * Error wording is not part of the contract; error codes are.
 """
 
@@ -94,6 +104,10 @@ _CONCORD_CODES = frozenset(
         "KNOWN_TRIAL_CONFLICT",
     }
 )
+
+
+# A surrogate pair held as two code points instead of the one character it stands for.
+_SPLIT_PAIR = re.compile(f"[{chr(0xD800)}-{chr(0xDBFF)}][{chr(0xDC00)}-{chr(0xDFFF)}]")
 
 
 class _Missing:
@@ -209,6 +223,11 @@ def _positive_integer(value: Any) -> bool:
 def canonical(value: Any) -> str:
     """The one JSON text for a value: keys sorted, no spaces. Hashes are taken over it."""
 
+    def text(item: str) -> str:
+        if _SPLIT_PAIR.search(item):
+            fail("INVALID_JSON")
+        return javascript_string(item)
+
     def encode(item: Any, ancestors: tuple[int, ...]) -> str:
         if item is None:
             return "null"
@@ -217,7 +236,7 @@ def canonical(value: Any) -> str:
         if item is False:
             return "false"
         if isinstance(item, str):
-            return javascript_string(item)
+            return text(item)
         if isinstance(item, int):
             if not is_safe_integer(item):
                 fail("INVALID_JSON")
@@ -234,7 +253,7 @@ def canonical(value: Any) -> str:
         if not all(isinstance(key, str) for key in item):
             fail("INVALID_JSON")
         keys = sorted(item, key=utf16_sort_key)
-        return "{" + ",".join(f"{javascript_string(key)}:{encode(item[key], inside)}" for key in keys) + "}"
+        return "{" + ",".join(f"{text(key)}:{encode(item[key], inside)}" for key in keys) + "}"
 
     return encode(value, ())
 
@@ -930,7 +949,7 @@ def _plan(
                     canonical(result)
                 return result
 
-            validation = source_data("assignmentValidation", snapshot["assignmentValidation"], validate)
+            validation = source_data("assignmentValidation", _opt(snapshot, "assignmentValidation"), validate)
             check(
                 _truthy(validation)
                 and not _truthy(_get(validation, "then"))

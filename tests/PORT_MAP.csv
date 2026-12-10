@@ -37,6 +37,10 @@ test/bootstrap-impeachment.test.js,a sufficient vote cannot convict without a va
 test/bootstrap-impeachment.test.js,independent post-freeze review preserves the panel; conflict discovery alone cannot open review,,"not yet ported (needs the impeachment store, service or authorities)"
 test/bootstrap-impeachment.test.js,"durable eligibility rejects missing proceeding IDs, retains verified attribution and retries across restart",,"not yet ported (needs the impeachment store, service or authorities)"
 test/bootstrap-impeachment.test.js,participation requires valid identity and source provenance while allowing batch source events,tests/governance/test_bootstrap_impeachment.py::BootstrapImpeachmentCalculatorTest::test_participation_requires_valid_identity_and_source_provenance_while_allowing_batch_source_events,ported
+test/bootstrap-impeachment.test.js,F1 ACCUSATION capture discrepancy requires independent resolution across restart,,"not yet ported (needs the impeachment store, service or authorities)"
+test/bootstrap-impeachment.test.js,F1 ACCUSATION plan discrepancy requires independent resolution across restart,,"not yet ported (needs the impeachment store, service or authorities)"
+test/bootstrap-impeachment.test.js,F1 TRIAL capture discrepancy requires independent resolution across restart,,"not yet ported (needs the impeachment store, service or authorities)"
+test/bootstrap-impeachment.test.js,F1 TRIAL plan discrepancy requires independent resolution across restart,,"not yet ported (needs the impeachment store, service or authorities)"
 test/bootstrap-impeachment.test.js,"F1 resolution rejects unbound, incompetent, unattributable and unauthorized receipts",,"not yet ported (needs the impeachment store, service or authorities)"
 test/bootstrap-impeachment.test.js,F1 genuine trial WAITING still retries changed sources without a reviewer,,"not yet ported (needs the impeachment store, service or authorities)"
 test/bootstrap-impeachment.test.js,"P1 felony conviction between accusation and trial gives fresh attributable snapshots and a trial panel, not discrepancy review",,"not yet ported (needs the impeachment store, service or authorities)"

@@ -86,6 +86,9 @@ def snapshot(n=17):
     }
 
 
+OMIT = object()  # leave the argument out, as JavaScript's undefined
+
+
 def valid(identity_id, _stage=None):
     return {"valid": True, "sourceEventId": f"validation:{identity_id}"}
 
@@ -101,7 +104,8 @@ def plan(s, stage="ACCUSATION", **extra):
         "accused_source_event_id": "impeachment-event:case:case:1",
         "accusation_panel_source_event_id": "impeachment-event:case:case:3",
     }
-    return plan_bootstrap_stage(**{**arguments, **extra})
+    merged = {**arguments, **extra}
+    return plan_bootstrap_stage(**{name: value for name, value in merged.items() if value is not OMIT})
 
 
 def office(s, identity_id, institution="HOUSE", **extra):
@@ -186,6 +190,7 @@ class BootstrapImpeachmentCalculatorTest(unittest.TestCase):
             office(s, f"p{i}", ["DISTRICT", "CIRCUIT", "SUPREME_BOARD"][i % 3])
         result = plan(s)
         self.assertEqual(result["capacity"], 0)
+        self.assertIs(type(result["capacity"]), int)
         self.assertEqual(len(result["roster"]), 0)
         self.assertEqual(sum("SERVING_JUDICIARY" in e["reasonCodes"] for e in result["exclusions"]), 8)
         for o in s["office"]["offices"]:
@@ -257,6 +262,7 @@ class BootstrapImpeachmentCalculatorTest(unittest.TestCase):
         # Independently computed SHA-256 minima for each draw index, removing each winner.
         self.assertEqual(result["roster"], ["p4", "p8", "p5", "p6", "p7", "p1", "p3", "p2"])
         self.assertEqual([r["deviation"] for r in result["drawAudit"]], [0] * 8)
+        self.assertEqual({type(r["deviation"]) for r in result["drawAudit"]}, {int})
         self.assertEqual(result["algorithmVersion"], "bootstrap-stratified-v1")
 
     def test_s9_lawful_replacement_during_empanelment_records_reason_and_source_without_changing_target(self):
@@ -446,7 +452,8 @@ class BootstrapImpeachmentCalculatorTest(unittest.TestCase):
             del mapping[key]
 
         cases = [
-            ("accused", "MISSING_CASE_PROVENANCE", lambda s, extra: extra.update(accused_source_event_id=None)),
+            ("accused", "MISSING_CASE_PROVENANCE", lambda s, extra: extra.update(accused_source_event_id=OMIT)),
+            ("accused, null", "MISSING_CASE_PROVENANCE", lambda s, extra: extra.update(accused_source_event_id=None)),
             (
                 "serving judiciary",
                 "MISSING_OFFICE_PROVENANCE",
@@ -583,7 +590,11 @@ class BootstrapImpeachmentPortTest(unittest.TestCase):
         self.assertEqual(digest(value), JS_DIGEST)
         self.assertEqual(seed_commitment("fixed-seed"), JS_SEED_COMMITMENT)
         self.assertEqual(canonical(chr(0xD800)), '"\\ud800"')
-        self.assertEqual(canonical(chr(0xD83D) + chr(0xDE00)), canonical(chr(0x1F600)))
+        split = chr(0xD83D) + chr(0xDE00)  # one character held as two code points
+        for value in [split, {split: 1}, {chr(0x1F600): 1, split: 2}, ["a" + split]]:
+            with self.assertRaises(BootstrapImpeachmentError) as caught:
+                canonical(value)
+            self.assertEqual(caught.exception.code, "INVALID_JSON")
         self.assertEqual(ALGORITHM_VERSION, "bootstrap-stratified-v1")
         self.assertEqual(
             SOURCE_NAMES,
@@ -826,6 +837,71 @@ class BootstrapImpeachmentPortTest(unittest.TestCase):
             with self.subTest(case=index, kind=case["kind"]):
                 self.assertEqual(kind, case["kind"])
                 self.assertEqual(outcome, case["javascript"])
+
+    def test_declared_differences_fail_closed(self):
+        lone = "x" + chr(0xD800)
+        s = snapshot(8)
+        s["office"]["snapshotId"] = lone
+        result = plan(s)
+        self.assertEqual(result["reason"], "MISSING_SNAPSHOT")
+        self.assertEqual(
+            result["discrepancySources"], [{"authority": "office", "snapshotId": None, "snapshotIdStatus": "INVALID"}]
+        )
+        result = plan(snapshot(8), validate_assignment=lambda i, _s: {"valid": True, "sourceEventId": lone})
+        self.assertEqual(result["reason"], "INVALID_ASSIGNMENT_VALIDATION")
+        self.assertEqual(result["drawAudit"], [])
+        with self.assertRaises(BootstrapImpeachmentError) as caught:
+            seed_commitment(lone)
+        self.assertEqual(caught.exception.code, "INVALID_IDENTIFIER")
+        s = snapshot(8)
+        person(s, "p1")["note"] = chr(0xD83D) + chr(0xDE00)
+        self.assertEqual(plan(s)["reason"], "MALFORMED_SOURCE_SNAPSHOT")
+        with self.assertRaises(TypeError):
+            plan(snapshot(8), note=True)
+
+    def test_a_validator_that_changes_the_snapshot_cannot_crash_the_draw(self):
+        s = snapshot(8)
+
+        def validate(identity_id, _stage):
+            s.pop("assignmentValidation", None)
+            return valid(identity_id)
+
+        result = plan(s, validate_assignment=validate)
+        self.assertEqual(result["status"], "ACCUSATION_EMPANELED")
+        self.assertEqual(result["reasonCodeSnapshotId"], "assignment:1")
+
+    def test_control_characters_and_unlisted_codes_never_reach_a_panel(self):
+        for bad in ["a\nb", "a\x00b", "a\x7fb", "a\x85b"]:
+            for place, reason in [
+                (lambda s, bad=bad: person(s, "p1").update(identityId=bad), "INVALID_IDENTITY_ROW"),
+                (lambda s, bad=bad: person(s, "p1").update(divisionId=bad), "INVALID_DIVISION"),
+                (lambda s, bad=bad: s["eligibility"].update(rulesetVersion=bad), "MISSING_RULESET"),
+                (lambda s, bad=bad: s["conflicts"]["sourceEventIds"].append(bad), "MISSING_CONFLICT_PROVENANCE"),
+                (lambda s, bad=bad: s["rules"].update(snapshotId=bad), "MISSING_SNAPSHOT"),
+            ]:
+                with self.subTest(bad=repr(bad), reason=reason):
+                    s = snapshot(8)
+                    place(s)
+                    result = plan(s)
+                    self.assertEqual(result["reason"], reason)
+                    self.assertEqual(result["roster"], [])
+        s = snapshot(17)
+        s["eligibility"]["validReasonCodes"].append("LOCAL_RULE_7")
+        role(s, "p1").update(
+            accusation=False,
+            reasonCodes=["LOCAL_RULE_7"],
+            sourceEventIds={"accusation": "role:1"},
+            reasonSourceEventIds={"LOCAL_RULE_7": "rule-event:7"},
+        )
+        found = next(e for e in plan(s)["exclusions"] if e["identityId"] == "p1")
+        self.assertEqual(found["reasonCodes"], ["ROLE_INELIGIBLE", "LOCAL_RULE_7"])
+        s["eligibility"]["validReasonCodes"].remove("LOCAL_RULE_7")
+        self.assertEqual(plan(s)["reason"], "INVALID_ELIGIBILITY_REASON")
+        for free_text in ["new_vacancy", "NEW VACANCY", "1VACANCY", "X" * 65, "CODE\n"]:
+            with self.subTest(free_text=free_text):
+                s = snapshot(17)
+                s["assignmentValidation"]["validReasonCodes"].append(free_text)
+                self.assertEqual(plan(s)["reason"], "INVALID_REASON_CODE_LIST")
 
     def test_the_inputs_are_not_changed(self):
         s = adverse()
