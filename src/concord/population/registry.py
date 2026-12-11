@@ -59,10 +59,10 @@ import math
 import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
-from decimal import Decimal
 from pathlib import Path
 from typing import Any, Self
 
+from concord.javascript import is_index_key, javascript_number
 from concord.validation import (
     MAX_SAFE_INTEGER,
     attributable,
@@ -126,37 +126,6 @@ def _details_object(value: Any) -> dict:
     return value
 
 
-def _is_index_key(key: str) -> bool:
-    """True for keys JavaScript treats as array indexes: "0", "7", "42", not "07"."""
-    return (
-        len(key) <= 10
-        and key.isascii()
-        and key.isdigit()
-        and (key == "0" or key[0] != "0")
-        and int(key) < 2**32 - 1
-    )
-
-
-def _javascript_number(value: float) -> str:
-    """Write a decimal number the way JavaScript's ``String(number)`` does."""
-    if value == 0:
-        return "0"
-    sign = "-" if value < 0 else ""
-    _, digit_tuple, exponent = Decimal(float.__repr__(abs(value))).as_tuple()
-    digits = "".join(map(str, digit_tuple)).rstrip("0")
-    point = len(digit_tuple) + exponent  # the value is 0.<digits> x 10**point
-    count = len(digits)
-    if count <= point <= 21:
-        return sign + digits + "0" * (point - count)
-    if 0 < point <= 21:
-        return sign + digits[:point] + "." + digits[point:]
-    if -6 < point <= 0:
-        return sign + "0." + "0" * -point + digits
-    power = point - 1
-    mantissa = digits if count == 1 else digits[0] + "." + digits[1:]
-    return f"{sign}{mantissa}e{'+' if power > 0 else '-'}{abs(power)}"
-
-
 def _stringify(value: Any, seen: tuple[int, ...] = ()) -> str:
     """Write plain data as the exact text JavaScript's ``JSON.stringify`` produces.
 
@@ -175,7 +144,7 @@ def _stringify(value: Any, seen: tuple[int, ...] = ()) -> str:
     if isinstance(value, float):
         if not math.isfinite(value):
             raise TypeError("details numbers must be finite")
-        return _javascript_number(float(value))
+        return javascript_number(float(value))
     if isinstance(value, str):
         if not well_formed(value):
             raise TypeError("details text must be valid Unicode")
@@ -192,7 +161,7 @@ def _stringify(value: Any, seen: tuple[int, ...] = ()) -> str:
             if not isinstance(key, str):
                 raise TypeError("details keys must be text")
         # JavaScript lists index-like keys first, in numeric order, then the rest as added.
-        ordered = (*sorted(filter(_is_index_key, value), key=int), *(key for key in value if not _is_index_key(key)))
+        ordered = (*sorted(filter(is_index_key, value), key=int), *(key for key in value if not is_index_key(key)))
         return "{" + ",".join(f"{_stringify(key)}:{_stringify(value[key], seen)}" for key in ordered) + "}"
     raise TypeError(f"details cannot hold a {type(value).__name__}")
 
