@@ -1,0 +1,345 @@
+"""The bootstrap impeachment service, part 1 of 3, ported from
+``src/governance/impeachment-service.js``.
+
+A case is one journal stream, ``case:<caseId>``, in the impeachment store.
+``replay_impeachment`` rebuilds a case's state from its events.
+``BootstrapImpeachmentService.execute`` authenticates a command, then either
+reads the case (``READ``) or answers the command inside one store transaction:
+a repeated command gets its recorded answer, and every refusal leaves the
+journal unchanged.
+
+This part ports ``replayImpeachment`` for every event type, the service's
+constructor checks, ``OPEN`` and ``READ``, the checks every other command
+passes first (a case that exists, ``CASE_TERMINAL``, and the independent-review
+hold), and ``UNKNOWN_COMMAND``. Not yet ported: ``COMMIT_SEED``,
+``ENTER_STAGE``, source capture and resolving a source hold (part 2);
+``CLOSE_STAGE``, ballot and evidence receipts, ``POST_FREEZE_WAIT`` and
+post-freeze review (part 3). Such a command that passes the shared checks
+raises ``NotImplementedError`` inside the transaction, so nothing is written;
+a repeat of one the JavaScript already answered still gets the recorded
+answer. ``createCommandAuthenticator`` is not ported: it needs a signature
+library, which the owner has not chosen.
+
+Records keep the JavaScript field names (``caseId``, ``accusedSourceEventId``),
+and events are written as the JavaScript writes them, so either language can
+replay and extend a journal the other wrote.
+
+Deliberate differences from the JavaScript version:
+
+* ``authenticate`` is an ordinary function returning the principal, and
+  ``execute`` is not asynchronous. A function that returns an awaitable is
+  refused as ``UNAUTHORIZED``. The service runs none of the awaitable's code:
+  a coroutine that has not started is closed (so Python does not warn that it
+  was never awaited), and any other awaitable is left as it is.
+* A credential left out reaches ``authenticate`` as ``MISSING`` (JavaScript's
+  ``undefined``); an explicit ``None`` is ``null``.
+* The adapters are objects with methods named in Python style:
+  ``event_store.transact``, ``load`` and ``remember_source``;
+  ``sources.capture``, ``validate_assignment`` and
+  ``assignment_reason_codes``; ``ballots.close``; ``evidence.assess``;
+  ``review.assess``. A ``dict`` of functions is not an adapter. As in
+  JavaScript, the constructor does not check for ``load``; without it,
+  ``READ`` raises ``AttributeError`` (JavaScript: ``TypeError``).
+* The service called with no arguments at all reports
+  ``DURABLE_STORE_REQUIRED``; JavaScript raised ``TypeError`` when its options
+  object was left out.
+* ``replay_impeachment`` takes a ``list``; anything else raises ``TypeError``.
+  JavaScript reported ``CASE_NOT_FOUND`` for an object without ``length`` and
+  replayed text one character at a time.
+* A journal event whose ``stage`` converts to the text ``__proto__`` (the text
+  itself, or a list holding only it) is kept under that key. In JavaScript the
+  assignment can reach the inherited ``__proto__`` setter, which changes the
+  hidden prototype of ``panels`` or ``commitments`` instead, so the event need
+  not show in the replayed state.
+* ``panels`` and ``commitments`` keep their keys in the order the events added
+  them. JavaScript lists keys that look like array indexes (a stage of ``1`` or
+  ``"2"``) first, in numeric order. Only the order of iteration differs.
+* A field the JavaScript would set to ``undefined`` (``caseId`` when the first
+  event has none, say) is present with the value ``MISSING``.
+* Input is plain JSON data, as everywhere in the Python port (see
+  ``bootstrap_impeachment``). A command is copied with ``copy.deepcopy``, so a
+  ``READ`` holding a value JavaScript could not copy (a function, say) is
+  answered here; JavaScript refused it.
+* An ``int`` beyond 2**53 - 1 in a command or principal that writes is refused
+  as ``INVALID_JSON``, and ``replay_impeachment`` compares such ``int`` values
+  exactly (two of them can be two accusation participants). JavaScript held
+  each as a double, which can round it. Read JSON with
+  ``concord.javascript.parse_json`` to get the values JavaScript sees; the
+  store reads journals that way, so a stored journal replays as in JavaScript.
+* A command that writes goes through ``canonical`` in the store, so a field
+  nested more than 62 levels deep is refused as ``INVALID_JSON``; JavaScript
+  accepted about 3,000 levels. Beyond about 490 levels, copying the command
+  raises ``RecursionError`` before anything is read or written, for ``READ``
+  too.
+* An identifier holding half of a surrogate pair is refused as
+  ``INVALID_IDENTIFIER`` (a principal's ID as ``UNAUTHORIZED``), as everywhere
+  in the Python port; JavaScript accepted it.
+* Error wording is not part of the contract; error codes are.
+"""
+
+from __future__ import annotations
+
+import copy
+import inspect
+import math
+import types
+from collections.abc import Awaitable, Callable
+from typing import Any
+
+from concord.governance.bootstrap_impeachment import (
+    MISSING,
+    _get,
+    _includes,
+    _is_number,
+    _same,
+    _truthy,
+    fail,
+    require_id,
+)
+from concord.javascript import to_string
+from concord.validation import MAX_SAFE_INTEGER, attributable
+
+_TERMINAL = ("CHARGE_REJECTED", "ACQUITTED", "CONVICTED")
+# Commands whose own steps are later parts of the port.
+_NOT_YET_PORTED = ("COMMIT_SEED", "ENTER_STAGE", "CLOSE_STAGE", "POST_FREEZE_WAIT", "RESOLVE_REVIEW")
+
+
+# --- JavaScript value rules used by replay ------------------------------------
+
+
+def _text(value: Any) -> str:
+    """``String(value)`` as a template literal or property key computes it; ``MISSING`` is ``"undefined"``."""
+    return "undefined" if value is MISSING else to_string(value)
+
+
+def _safe_integer(value: Any) -> bool:
+    """``Number.isSafeInteger``: a whole number within 2**53 - 1, written as ``1`` or ``1.0``."""
+    if isinstance(value, bool) or not _is_number(value):
+        return False
+    if isinstance(value, float) and not (math.isfinite(value) and value.is_integer()):
+        return False
+    return abs(value) <= MAX_SAFE_INTEGER
+
+
+def _nullish(value: Any, default: Any) -> Any:
+    """``value ?? default``."""
+    return default if value is None or value is MISSING else value
+
+
+def _spread(value: Any) -> list:
+    """``[...value]``: the items of a list, or the characters of a text; anything else is not iterable."""
+    if isinstance(value, list):
+        return list(value)
+    if isinstance(value, str):
+        return list(value)
+    raise TypeError(f"{value!r} is not iterable")
+
+
+def _unique(values: list) -> list:
+    """``[...new Set(values)]``: first occurrences, numbers by value, lists and dicts by identity.
+
+    A set stores ``-0`` as ``0``, as JavaScript's does.
+    """
+
+    def key(value: Any) -> tuple:
+        if isinstance(value, bool):
+            return ("boolean", value)
+        if _is_number(value):
+            return ("nan",) if isinstance(value, float) and math.isnan(value) else ("number", value)
+        if isinstance(value, str):
+            return ("string", value)
+        if value is None or value is MISSING:
+            return ("null" if value is None else "undefined",)
+        return ("object", id(value))
+
+    seen: set = set()
+    kept = []
+    for value in values:
+        marker = key(value)
+        if marker not in seen:
+            seen.add(marker)
+            kept.append(0.0 if isinstance(value, float) and value == 0 else value)
+    return kept
+
+
+# --- replay -------------------------------------------------------------------
+
+
+def replay_impeachment(events: list) -> dict:
+    """The state of one case, rebuilt from its journal events in order."""
+    if not isinstance(events, list):
+        raise TypeError("events must be a list")
+    if not events:
+        fail("CASE_NOT_FOUND")
+    first = events[0]
+    state: dict = {
+        "caseId": _get(first, "caseId"),
+        "accusedId": _get(first, "accusedId"),
+        "status": "REPORTED",
+        "stage": "ACCUSATION",
+        "panels": {},
+        "commitments": {},
+        "accusationParticipants": [],
+        "version": len(events),
+        "decisions": [],
+    }
+
+    def cite(key: str, event: Any) -> None:
+        # Cite a journal event only when it is stamped; an absent reference makes the planner fail closed.
+        version = _get(event, "version")
+        if _safe_integer(version):
+            state[key] = f"impeachment-event:case:{_text(state['caseId'])}:{_text(version)}"
+
+    if _same(_get(first, "type"), "CASE_OPENED"):
+        cite("accusedSourceEventId", first)
+    for event in events:
+        kind = _get(event, "type")
+        if _same(kind, "SEED_COMMITTED"):
+            state["commitments"][_text(_get(event, "stage"))] = event
+        elif _same(kind, "STAGE_PLANNED"):
+            state["lastAttempt"] = event
+            status = _get(_get(event, "plan"), "status")
+            state["status"] = status
+            stage = _get(event, "stage")
+            if _same(status, f"{_text(stage)}_INPUT_DISCREPANCY_REVIEW"):
+                plan = _get(event, "plan")
+                state["discrepancy"] = _get(plan, "reason")
+                state["inputDiscrepancy"] = {
+                    "stage": stage,
+                    "reason": _get(plan, "reason"),
+                    "version": _get(event, "version"),
+                    "actorId": _get(event, "actorId"),
+                    "sources": _nullish(_get(plan, "discrepancySources"), []),
+                }
+            if _same(_get(_get(event, "plan"), "status"), f"{_text(stage)}_EMPANELED"):
+                plan = _get(event, "plan")
+                state["panels"][_text(stage)] = plan
+                if _same(stage, "ACCUSATION"):
+                    state["accusationParticipants"] = _unique(
+                        [*state["accusationParticipants"], *_spread(_get(plan, "roster"))]
+                    )
+                    cite("accusationPanelSourceEventId", event)
+        elif _same(kind, "INPUT_DISCREPANCY"):
+            stage = _get(event, "stage")
+            state["status"] = f"{_text(stage)}_INPUT_DISCREPANCY_REVIEW"
+            state["discrepancy"] = _get(event, "reason")
+            state["inputDiscrepancy"] = {
+                "stage": stage,
+                "reason": _get(event, "reason"),
+                "version": _get(event, "version"),
+                "actorId": _get(event, "actorId"),
+                "sources": _nullish(_get(event, "discrepancySources"), []),
+            }
+        elif _same(kind, "INPUT_DISCREPANCY_RESOLVED"):
+            stage = _get(event, "stage")
+            state["status"] = "REPORTED" if _same(stage, "ACCUSATION") else "CHARGED"
+            state.pop("inputDiscrepancy", None)
+            state.pop("discrepancy", None)
+            state["commitments"].pop(_text(stage), None)
+            if "lastAttempt" in state and _same(_get(state["lastAttempt"], "stage"), stage):
+                del state["lastAttempt"]
+        elif _same(kind, "STAGE_DECIDED"):
+            state["decisions"].append(event)
+            outcome = _get(event, "outcome")
+            state["status"] = outcome
+            if _same(outcome, "CHARGED"):
+                state["stage"] = "TRIAL"
+        elif _same(kind, "POST_FREEZE_WAIT"):
+            state["status"] = "POST_FREEZE_REVIEW"
+            state["review"] = _get(event, "sourceEventId")
+        elif _same(kind, "REVIEW_RESOLVED"):
+            state["status"] = f"{state['stage']}_EMPANELED"
+        elif not _same(kind, "CASE_OPENED"):
+            fail("UNKNOWN_EVENT")
+    return state
+
+
+# --- the service ----------------------------------------------------------------
+
+
+def _refuse_awaitable(value: Any) -> None:
+    """Refuse an awaitable principal without running any of its code.
+
+    The checks look only at the value's actual type, never at attributes the value supplies (``__class__``,
+    ``close``). Only a real coroutine that has not started is closed; closing it runs nothing. Any other awaitable
+    is left alone.
+    """
+    kind = type(value)
+    if kind is types.CoroutineType:
+        if inspect.getcoroutinestate(value) == inspect.CORO_CREATED:
+            value.close()
+        fail("UNAUTHORIZED")
+    generator_coroutine = kind is types.GeneratorType and bool(value.gi_code.co_flags & inspect.CO_ITERABLE_COROUTINE)
+    if generator_coroutine or issubclass(kind, Awaitable):
+        fail("UNAUTHORIZED")
+
+
+def _adapter(owner: Any, name: str) -> Any:
+    """``owner?.name``: the attribute, or ``MISSING`` when the owner or the attribute is absent."""
+    if owner is None or owner is MISSING:
+        return MISSING
+    return getattr(owner, name, MISSING)
+
+
+class BootstrapImpeachmentService:
+    """Providers are trusted synchronous adapters inside the shared SQLite transaction.
+
+    No provider defaults authorize, attest evidence, invent ordinary rules, or grant office powers.
+    """
+
+    def __init__(
+        self,
+        *,
+        event_store: Any = MISSING,
+        authenticate: Any = MISSING,
+        sources: Any = MISSING,
+        ballots: Any = MISSING,
+        evidence: Any = MISSING,
+        review: Any = MISSING,
+    ):
+        if not _truthy(_adapter(event_store, "transact")) or not _truthy(_adapter(event_store, "remember_source")):
+            fail("DURABLE_STORE_REQUIRED")
+        if not callable(authenticate):
+            fail("AUTHENTICATOR_REQUIRED")
+        if not _truthy(_adapter(sources, "capture")) or not _truthy(_adapter(sources, "validate_assignment")):
+            fail("AUTHORITATIVE_SOURCES_REQUIRED")
+        self._store = event_store
+        self._authenticate: Callable[[Any, Any], Any] = authenticate
+        self._sources = sources
+        self._ballots = ballots
+        self._evidence = evidence
+        self._review = review
+
+    def execute(self, command_input: Any, credential: Any = MISSING) -> dict:
+        """Authenticate one command and answer it; the result is the case state after it."""
+        command = copy.deepcopy(command_input)
+        case_id = require_id(_get(command, "caseId"))
+        require_id(_get(command, "commandId"))
+        principal = self._authenticate(copy.deepcopy(command), credential)
+        _refuse_awaitable(principal)
+        if not _truthy(principal) or not attributable(_get(principal, "id")):
+            fail("UNAUTHORIZED")
+        kind = _get(command, "type")
+        stream = f"case:{case_id}"
+        if _same(kind, "READ"):
+            return replay_impeachment(self._store.load(stream))
+
+        def reducer(events: list, database: Any) -> list:
+            if _same(kind, "OPEN"):
+                if events:
+                    fail("CASE_EXISTS")
+                require_id(_get(command, "accusedId"))
+                return [{"type": "CASE_OPENED", "caseId": command["caseId"], "accusedId": command["accusedId"]}]
+            state = replay_impeachment(events)
+            if _includes(list(_TERMINAL), state["status"]):
+                fail("CASE_TERMINAL")
+            if _truthy(state.get("inputDiscrepancy", MISSING)) and not _same(kind, "RESOLVE_REVIEW"):
+                fail("INDEPENDENT_REVIEW_REQUIRED")
+            if _includes(list(_NOT_YET_PORTED), kind):
+                raise NotImplementedError(
+                    f"{kind} is not yet ported to Python (CON-100); the JavaScript service answers it"
+                )
+            fail("UNKNOWN_COMMAND")
+
+        history = self._store.transact({**command, "stream": stream}, principal, reducer)
+        return replay_impeachment(history)
