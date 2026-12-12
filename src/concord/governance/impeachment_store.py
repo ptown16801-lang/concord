@@ -20,8 +20,16 @@ Deliberate differences from the JavaScript version:
   does, so journaling (and with it rollback) cannot be switched off through it.
 * A stored event or answer that is not text is refused when read. JavaScript
   converted it to text first.
+* A stream or scope name must be text. JavaScript also took a number, which
+  SQLite then matched against a different stored name than Python would
+  (``1`` found ``"1.0"``), and read an unusable value as "no rows".
+* A name holding half of a surrogate pair is refused as ``INVALID_IDENTIFIER``.
+  Node stores every such name as the same replacement character, so a stream
+  the JavaScript created that way cannot be read or replayed here.
+* ``close`` may be called twice. JavaScript raised an error the second time.
 * The limits of ``canonical`` apply to everything journaled (see
-  ``bootstrap_impeachment``).
+  ``bootstrap_impeachment``). A stream holding a JavaScript event nested more
+  than 64 levels deep can be read but not extended.
 * A wrong kind of argument raises ``TypeError``; a database refusal raises
   ``sqlite3.Error``. Error wording is not part of the contract; codes are.
 
@@ -53,7 +61,7 @@ from concord.governance.bootstrap_impeachment import (
     source_reference,
 )
 from concord.javascript import parse_json
-from concord.validation import attributable, is_safe_integer
+from concord.validation import attributable, is_safe_integer, well_formed
 
 _TABLES = ("impeachment_events", "impeachment_commands", "impeachment_sources")
 
@@ -115,6 +123,13 @@ def _field(record: Any, name: str) -> Any:
     return record.get(name, MISSING) if isinstance(record, dict) else MISSING
 
 
+def _name(value: Any, kind: str) -> None:
+    if not isinstance(value, str):
+        raise TypeError(f"{kind} must be text")
+    if not well_formed(value):
+        fail("INVALID_IDENTIFIER")
+
+
 def _is_number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
@@ -154,6 +169,7 @@ class ImpeachmentStore:
 
     def load(self, stream: Any) -> list:
         """Every event of one stream, oldest first."""
+        _name(stream, "stream")
         rows = self.database.execute(
             "SELECT body FROM impeachment_events WHERE stream=? ORDER BY version", (stream,)
         ).fetchall()
@@ -185,8 +201,8 @@ class ImpeachmentStore:
         command_id: str,
         request_digest: str,
     ) -> list:
-        self.database.execute("BEGIN IMMEDIATE")
         try:
+            self.database.execute("BEGIN IMMEDIATE")
             prior = self.database.execute(
                 "SELECT digest,response FROM impeachment_commands WHERE stream=? AND command_id=?",
                 (stream, command_id),
@@ -241,6 +257,7 @@ class ImpeachmentStore:
 
     def remember_source(self, scope: Any, source: Any, authority: Any = MISSING) -> None:
         """Record one source snapshot; refuse a rollback or changed content under a known version or ID."""
+        _name(scope, "scope")
         if authority is MISSING:
             authority = scope
 
@@ -281,4 +298,4 @@ def _truthy(value: Any) -> bool:
     """JavaScript truthiness for a snapshot ID: empty text, zero, ``None`` and missing are false."""
     if value is None or value is MISSING or value is False or value == "":
         return False
-    return not (_is_number(value) and (value == 0 or math.isnan(value)))
+    return not (_is_number(value) and (value == 0 or (isinstance(value, float) and math.isnan(value))))

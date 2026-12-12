@@ -249,6 +249,28 @@ class ImpeachmentStorePortTest(StoreCase):
         self.assertEqual(self.store.transact(command, CLERK, one("A"))[0]["type"], "A")
         self.assertEqual(len(self.store.load("s")), 1)
 
+    def test_declared_differences_fail_closed(self):
+        for bad in [1, 1.0, None, [], b"s"]:
+            with self.subTest(bad=bad):
+                with self.assertRaises(TypeError):
+                    self.store.load(bad)
+                with self.assertRaises(TypeError):
+                    self.store.remember_source(bad, {"snapshotId": "x:1", "version": 1})
+        lone = "s" + chr(0xD800)
+        self.assertEqual(self.code(lambda: self.store.load(lone)), "INVALID_IDENTIFIER")
+        self.assertEqual(
+            self.code(lambda: self.store.remember_source(lone, {"snapshotId": "x:1", "version": 1})),
+            "INVALID_IDENTIFIER",
+        )
+        command = {"stream": lone, "commandId": "c", "expectedVersion": 0}
+        self.assertEqual(self.code(lambda: self.store.transact(command, CLERK, one("A"))), "INVALID_IDENTIFIER")
+        with self.assertRaises(BootstrapImpeachmentError) as caught:
+            self.store.remember_source("scope", {"snapshotId": 10**309, "version": 1})
+        self.assertEqual(caught.exception.message, "INVALID_SNAPSHOT_ID")
+        self.assertEqual(self.rows("impeachment_sources"), [])
+        self.store.close()
+        self.store.close()
+
     def test_only_a_durable_file_is_accepted(self):
         self.assertEqual(self.code(lambda: ImpeachmentStore(":memory:")), "DURABLE_STORE_REQUIRED")
         for bad in ["", " x", None, 5, "a\nb"]:
