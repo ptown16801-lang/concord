@@ -96,6 +96,7 @@ from concord.governance.bootstrap_impeachment import (
 )
 from concord.governance.eligibility import EligibilityEventType, EligibilityRegistry
 from concord.governance.impeachment_store import ImpeachmentStore, _now
+from concord.javascript import to_string
 from concord.validation import (
     MAX_SAFE_INTEGER,
     attributable,
@@ -141,7 +142,7 @@ class DurableEligibility:
         registry = EligibilityRegistry(clock=clock)
         for event in self._store.load("eligibility"):
             replaying = True
-            replay_time = _get(event, "recordedAt")
+            replay_time = _replay_stamp(_get(event, "recordedAt"))
             registry.apply_batch(_get(event, "commands"))
         replaying = False
         return registry
@@ -212,6 +213,17 @@ def _is_awaitable(value: Any) -> bool:
 
 
 _EPOCH = "1970-01-01T00:00:00.000Z"
+
+
+def _replay_stamp(stamp: Any) -> Any:
+    """What JavaScript's ``new Date(stamp)`` sees, computed when the event is read, as there.
+
+    A list or object is converted to text at once, so one JavaScript cannot convert (an
+    object with a ``toString`` key) raises ``TypeError`` before its batch is looked at.
+    """
+    if isinstance(stamp, (dict, list)):
+        return to_string(stamp)
+    return stamp
 
 
 def _rows(cursor: sqlite3.Cursor, sql: str, parameters: tuple = ()) -> list:
@@ -403,7 +415,8 @@ def capture_registry_inputs(
     # The population and eligibility logs are fixed by their version; role metadata only by what it asserted.
     def authority_sources(role_facts: Any) -> dict:
         return {
-            "population": own("population"),
+            # A reference JavaScript leaves undefined stays missing here, so hashing it fails as there.
+            "population": MISSING if own("population") is None else own("population"),
             "eligibility": own("eligibility"),
             "roleMetadata": {**own("roleMetadata"), "digest": digest(role_facts)},
         }

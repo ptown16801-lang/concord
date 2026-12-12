@@ -522,6 +522,7 @@ class DurableEligibilityPortTest(DurableCase):
 
         def projection_after(body):
             self.store.close()
+            self.population.close()
             os.remove(self.filename)
             self.population = PopulationRegistry(self.filename)
             self.addCleanup(self.population.close)
@@ -548,6 +549,15 @@ class DurableEligibilityPortTest(DurableCase):
             self.assertEqual(caught.exception.code, "EMPTY_BATCH")
         with self.assertRaises(TypeError):
             projection_after("null")
+        # A stamp JavaScript cannot convert fails as soon as it is read, before its batch is looked at.
+        for commands in [[registration], MISSING]:
+            body = {"type": "ELIGIBILITY_COMMANDS", "recordedAt": {"toString": None}}
+            if commands is not MISSING:
+                body["commands"] = commands
+            with self.subTest(commands=commands), self.assertRaises(TypeError):
+                projection_after(canonical(body))
+        listed = canonical({"type": "ELIGIBILITY_COMMANDS", "commands": [registration], "recordedAt": [JAN_2]})
+        self.assertEqual(projection_after(listed).audit_log()[0]["recordedAt"], JAN_2)
 
     def test_a_credential_that_does_not_match_the_command_is_refused_by_the_authenticator(self):
         self.populate("p1")
@@ -906,6 +916,23 @@ class CaptureRegistryInputsTest(DurableCase):
         self.register("p1")
         with self.assertRaises(OverflowError):
             self.capture(self.roles(ids=["p1"]))
+
+    def test_a_population_reference_javascript_leaves_undefined_cannot_be_hashed(self):
+        raw = sqlite3.connect(self.filename)
+        raw.execute(
+            "INSERT INTO population_identities (id, division, identity_class, creation_route, created_by, authority_reference, created_at) VALUES ('p1', 'd1', 'ordinary', 'founding', 'owner', 'f:1', '2026-01-01T00:00:00.000Z')"
+        )
+        raw.execute(
+            "INSERT INTO population_events (sequence, identity_id, event_type, actor_id, authority_reference, occurred_at, details) VALUES (-1, 'p1', 'created', 'owner', 'f:1', '2026-01-01T00:00:00.000Z', '{}')"
+        )
+        raw.commit()
+        raw.close()
+        self.register("p1")
+        result = self.capture(self.roles(ids=["p1"]))
+        self.assertIs(result["population"]["authoritySources"]["population"], MISSING)
+        with self.assertRaises(BootstrapImpeachmentError) as caught:
+            digest(result["population"])
+        self.assertEqual(caught.exception.code, "INVALID_JSON")
 
     def test_a_row_factory_on_the_connection_does_not_change_the_result(self):
         self.prepare()
