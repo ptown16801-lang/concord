@@ -130,9 +130,10 @@ class EligibilityRegistry:
                 )
             last_time = effective_at
 
+        returned = copy.deepcopy(events)  # copy before committing: a failure here must leave nothing recorded
         self._states = states
         self._events.extend(events)
-        return copy.deepcopy(events)
+        return returned
 
     def audit_log(self, *, after_version: int = 0) -> list[dict]:
         if not is_safe_integer(after_version) or after_version < 0:

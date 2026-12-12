@@ -498,6 +498,24 @@ class DurableEligibilityPortTest(DurableCase):
         self.assertEqual(self.code(lambda: coroutine_users.apply(self.command([]))), "UNAUTHORIZED")
         self.assertEqual(len(self.store.load("eligibility")), 2)
 
+    def test_a_credential_left_out_reaches_the_authenticator_as_missing_not_null(self):
+        self.populate("p1")
+        seen = []
+
+        def spy(command, cred):
+            seen.append(cred)
+            return {"id": "clerk"}
+
+        durable = DurableEligibility(event_store=self.store, authenticate=spy)
+        command = self.command([{"type": "IDENTITY_REGISTERED", "identityId": "p1", "effectiveAt": JAN_1}])
+        durable.apply(command)
+        second = self.command(
+            [{"type": "ALLEGATION_RECORDED", "identityId": "p1", "allegationId": "a", "effectiveAt": JAN_2}]
+        )
+        durable.apply(second, None)
+        self.assertIs(seen[0], MISSING)
+        self.assertIsNone(seen[1])
+
     def test_a_credential_that_does_not_match_the_command_is_refused_by_the_authenticator(self):
         self.populate("p1")
         command = self.command([{"type": "IDENTITY_REGISTERED", "identityId": "p1", "effectiveAt": JAN_1}])

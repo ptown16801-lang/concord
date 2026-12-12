@@ -432,6 +432,32 @@ class EligibilityPortTest(unittest.TestCase):
         # The earlier state is still reconstructable.
         self.assertEqual(registry.state_at("ordinary-1", version=3)["openC4RestrictionIds"], ["c4-1"])
 
+    def test_deeply_nested_evidence_either_succeeds_or_leaves_nothing_recorded(self):
+        def nested(depth):
+            value = []
+            for _ in range(depth):
+                value = [value]
+            return value
+
+        for depth in [10, 100, 200, 300, 400, 450, 480, 490, 495, 500, 600]:
+            registry = EligibilityRegistry()
+            register(registry)
+            command = {
+                "type": T["C4_CREATION_EVENT_OPEN"],
+                "proceedingId": "c4",
+                "affectedIdentityIds": ["ordinary-1"],
+                "authentication": {"authorityId": "court", "evidence": nested(depth)},
+                "effectiveAt": at(1),
+            }
+            with self.subTest(depth=depth):
+                try:
+                    registry.apply(command)
+                except RecursionError:
+                    self.assertEqual(registry.version, 1)
+                    self.assertEqual(registry.can_cast_new_ballot("ordinary-1", at=at(2))["eligible"], True)
+                else:
+                    self.assertEqual(registry.version, 2)
+
     def test_versions_that_are_booleans_are_refused_everywhere(self):
         registry = EligibilityRegistry()
         register(registry)

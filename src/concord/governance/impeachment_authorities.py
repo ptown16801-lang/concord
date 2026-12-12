@@ -18,6 +18,11 @@ Deliberate differences from the JavaScript version:
   ``apply`` is not asynchronous. The signed-command authenticator and the
   service that awaits it are a later port. A function that returns an
   awaitable is refused as ``UNAUTHORIZED``.
+* A credential left out reaches ``authenticate`` as ``MISSING`` (JavaScript's
+  ``undefined``); an explicit ``None`` is ``null``.
+* A batch of about 120,000 commands or more is accepted here. In JavaScript
+  the same batch fails with ``RangeError`` (an argument list too long), so a
+  journal written by Python with such a batch cannot be replayed there.
 * ``effectiveAt`` must be text in the exact form ``YYYY-MM-DDTHH:MM:SS.mmmZ``
   (the form stored in the journal). JavaScript also accepted any text
   ``Date.parse`` could read and wrote it back in that form.
@@ -131,7 +136,7 @@ class DurableEligibility:
         replay_time = None
         return registry
 
-    def apply(self, command_input: Any, credential: Any = None) -> list:
+    def apply(self, command_input: Any, credential: Any = MISSING) -> list:
         command = copy.deepcopy(command_input)
         if _get(command, "type") != "ELIGIBILITY":
             fail("UNKNOWN_COMMAND")
