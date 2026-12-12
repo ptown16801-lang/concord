@@ -82,7 +82,8 @@ from __future__ import annotations
 import copy
 import inspect
 import math
-from collections.abc import Callable
+import types
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 from concord.governance.bootstrap_impeachment import (
@@ -259,13 +260,18 @@ def replay_impeachment(events: list) -> dict:
 def _refuse_awaitable(value: Any) -> None:
     """Refuse an awaitable principal without running any of its code.
 
-    Only a coroutine that has not started is closed; closing it runs nothing. Any other awaitable is left alone.
+    The checks look only at the value's actual type, never at attributes the value supplies (``__class__``,
+    ``close``). Only a real coroutine that has not started is closed; closing it runs nothing. Any other awaitable
+    is left alone.
     """
-    if not inspect.isawaitable(value):
-        return
-    if inspect.iscoroutine(value) and inspect.getcoroutinestate(value) == inspect.CORO_CREATED:
-        value.close()
-    fail("UNAUTHORIZED")
+    kind = type(value)
+    if kind is types.CoroutineType:
+        if inspect.getcoroutinestate(value) == inspect.CORO_CREATED:
+            value.close()
+        fail("UNAUTHORIZED")
+    generator_coroutine = kind is types.GeneratorType and bool(value.gi_code.co_flags & inspect.CO_ITERABLE_COROUTINE)
+    if generator_coroutine or issubclass(kind, Awaitable):
+        fail("UNAUTHORIZED")
 
 
 def _adapter(owner: Any, name: str) -> Any:

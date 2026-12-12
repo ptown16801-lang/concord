@@ -23,6 +23,7 @@ import math
 import os
 import sqlite3
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -558,10 +559,50 @@ class ImpeachmentServicePortTest(ServiceCase):
             finally:
                 touched.append("finally")
 
+        async def inner():
+            return {"id": "clerk"}
+
+        class PosingAsCoroutine:
+            """Claims to be an unstarted coroutine through attributes it supplies itself."""
+
+            def __init__(self):
+                self.inner = inner()
+
+            @property
+            def __class__(self):
+                return types.CoroutineType
+
+            def __await__(self):
+                return self.inner.__await__()
+
+            cr_running = cr_suspended = False
+            cr_frame = None
+
+            @property
+            def close(self):
+                touched.append("posing close")
+                raise RuntimeError("close property failed")
+
+        class ClassProperty:
+            def __await__(self):
+                yield
+
+            @property
+            def __class__(self):
+                touched.append("__class__")
+                raise RuntimeError("__class__ failed")
+
+        @types.coroutine
+        def generator_coroutine():
+            yield
+
+        posing = PosingAsCoroutine()
+        self.addCleanup(posing.inner.close)
+        generator = generator_coroutine()
         started = started_coroutine()
         started.send(None)
         self.addCleanup(started.close)
-        for value in [Unclosable(), CloseProperty(), NoClose(), started]:
+        for value in [Unclosable(), CloseProperty(), NoClose(), started, posing, ClassProperty(), generator]:
             with self.subTest(value=type(value).__name__):
                 refusing = BootstrapImpeachmentService(
                     event_store=f.store, authenticate=lambda c, cr, v=value: v, sources=f.sources
