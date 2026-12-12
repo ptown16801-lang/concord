@@ -29,6 +29,7 @@ from concord.governance.bootstrap_impeachment import (
     source_reference,
     trial_threshold,
 )
+from concord.validation import attributable
 
 
 def snapshot(n=17):
@@ -909,6 +910,251 @@ class BootstrapImpeachmentPortTest(unittest.TestCase):
         trial_plan(s)
         plan(s)
         self.assertEqual(s, before)
+
+
+FREE_TEXT = [
+    "Private note: prior plea discussed with counsel",
+    "Defendant saw the vote at the rally on Tuesday",
+    "new_vacancy",
+    "NEW VACANCY",
+    "NEW-VACANCY",
+    "1VACANCY",
+    "X" * 65,
+]
+
+
+def js_key(value):
+    """The property name JavaScript makes of a value used as a computed key."""
+    if isinstance(value, dict):
+        return "[object Object]"
+    if isinstance(value, list):
+        return ",".join(map(js_key, value))
+    return {None: "null", True: "true", False: "false"}.get(value, str(value))
+
+
+def review(result, reason):
+    return result["status"] == "ACCUSATION_INPUT_DISCREPANCY_REVIEW" and result["reason"] == reason
+
+
+class BootstrapImpeachmentCalculatorHalvesTest(unittest.TestCase):
+    """The calculator-only assertions of tests in ``test/bootstrap-impeachment.test.js`` whose other
+    assertions go through the impeachment service (``tests/PORT_MAP.csv`` marks them partly ported)."""
+
+    def test_jon_279_p2_an_assignment_validation_with_a_blank_or_untrimmed_source_event_goes_to_review(self):
+        s = snapshot(17)
+        first = plan(s)["roster"][0]
+        for source_event_id in ["   ", "\t", " vacancy:1 ", "", 7]:
+            for accepted in [False, True]:
+
+                def validate(identity_id, _stage, accepted=accepted, source_event_id=source_event_id):
+                    if identity_id == first:
+                        return {"valid": accepted, "reasonCode": "NEW_VACANCY", "sourceEventId": source_event_id}
+                    return valid(identity_id)
+
+                with self.subTest(source_event_id=source_event_id, accepted=accepted):
+                    result = plan(s, "ACCUSATION", validate_assignment=validate)
+                    self.assertTrue(review(result, "INVALID_ASSIGNMENT_VALIDATION"))
+                    self.assertEqual(result["roster"], [])
+                    self.assertEqual(result["drawAudit"], [])
+
+    def test_jon_279_p2_malformed_eligibility_reason_codes_go_to_review_never_into_frozen_reason_codes(self):
+        for code in [{"protected": "payload"}, ["FORMAL_PROCEEDING"], 42, None, True, "", "  ", " FORMAL_PROCEEDING "]:
+            # The reason is rejected on an ineligible role and on one it would not (yet) exclude.
+            for accusation in [False, True]:
+                s = snapshot(17)
+                role(s, "p1").update(
+                    accusation=accusation,
+                    reasonCodes=[code],
+                    sourceEventIds={"accusation": "role-decision:p1"},
+                    reasonSourceEventIds={js_key(code): "role-decision:p1"},
+                )
+                with self.subTest(code=code, accusation=accusation):
+                    result = plan(s)
+                    self.assertTrue(review(result, "INVALID_ELIGIBILITY_REASON"))
+                    self.assertEqual(result["roster"], [])
+                    self.assertEqual(result["exclusions"], [])
+        # A well-formed reason is still recorded with its source.
+        ok = snapshot(17)
+        role(ok, "p1").update(
+            accusation=False,
+            reasonCodes=["FORMAL_PROCEEDING"],
+            sourceEventIds={"accusation": "role-decision:p1"},
+            reasonSourceEventIds={"FORMAL_PROCEEDING": "proceeding:1"},
+        )
+        found = next(e for e in plan(ok)["exclusions"] if e["identityId"] == "p1")
+        self.assertEqual(
+            found["reasonSources"],
+            [
+                {"reasonCode": "ROLE_INELIGIBLE", "sourceEventId": "role-decision:p1"},
+                {"reasonCode": "FORMAL_PROCEEDING", "sourceEventId": "proceeding:1"},
+            ],
+        )
+
+    def test_jon_312_p3_a_replacement_with_a_blank_or_untrimmed_reason_code_goes_to_review(self):
+        s = snapshot(17)
+        first = plan(s)["roster"][0]
+        for reason_code in ["   ", " NEW_VACANCY ", "\t", "", 7, None]:
+
+            def validate(identity_id, _stage, reason_code=reason_code):
+                if identity_id == first:
+                    return {"valid": False, "reasonCode": reason_code, "sourceEventId": "vacancy:1"}
+                return valid(identity_id)
+
+            with self.subTest(reason_code=reason_code):
+                result = plan(s, "ACCUSATION", validate_assignment=validate)
+                self.assertTrue(review(result, "MISSING_REPLACEMENT_REASON"))
+                self.assertEqual(result["roster"], [])
+                self.assertEqual(result["drawAudit"], [])
+
+    def test_jon_261_p3_snapshot_ids_and_ruleset_versions_must_be_usable_strings(self):
+        defects = [
+            lambda s: s["office"].update(snapshotId=" x "),
+            lambda s: s["rules"].update(snapshotId="   "),
+            lambda s: s["office"].update(snapshotId="office\n"),
+            lambda s: s["eligibility"].update(rulesetVersion=" r1 "),
+            lambda s: s["eligibility"].update(rulesetVersion=5),
+            lambda s: s["eligibility"].update(rulesetVersion="  "),
+            lambda s: s["office"].update(snapshotId="x" * 5000),
+            lambda s: s["eligibility"].update(rulesetVersion="x" * 5000),
+        ]
+        for index, defect in enumerate(defects):
+            s = snapshot(17)
+            defect(s)
+            with self.subTest(defect=index):
+                result = plan(s)
+                self.assertEqual(result["status"], "ACCUSATION_INPUT_DISCREPANCY_REVIEW")
+                self.assertEqual(result["roster"], [])
+                self.assertNotIn("snapshotIds", result)
+
+    def test_jon_261_p3_identity_division_and_conflict_values_must_be_plain_identifiers(self):
+        def padded(s):
+            s["population"]["identities"][1]["identityId"] = " p1 "
+            s["eligibility"]["roleEligibility"][1]["identityId"] = " p1 "
+
+        for index, defect in enumerate(
+            [
+                padded,
+                lambda s: s["population"]["identities"][1].update(divisionId="   "),
+                lambda s: s["conflicts"].update(sourceEventIds=[" conflict-check:1 "]),
+            ]
+        ):
+            s = snapshot(17)
+            defect(s)
+            with self.subTest(defect=index):
+                self.assertEqual(plan(s)["status"], "ACCUSATION_INPUT_DISCREPANCY_REVIEW")
+
+    def test_jon_314_p2_an_eligibility_reason_code_passes_only_when_well_formed_and_listed(self):
+        def with_code(code, listed=None):
+            s = snapshot(17)
+            if listed is not None:
+                s["eligibility"]["validReasonCodes"] = listed
+            role(s, "p1").update(
+                accusation=False,
+                reasonCodes=[code],
+                sourceEventIds={"accusation": "role-decision:p1"},
+                reasonSourceEventIds={code: "eligibility-event:1"},
+            )
+            return s
+
+        # A code the authority lists passes, including one Concord has never seen.
+        for code, listed in [("FORMAL_PROCEEDING", None), ("INCOMPATIBLE_OFFICE", ["INCOMPATIBLE_OFFICE"])]:
+            with self.subTest(code=code):
+                result = plan(with_code(code, listed))
+                self.assertEqual(result["status"], "ACCUSATION_EMPANELED")
+                found = next(e for e in result["exclusions"] if e["identityId"] == "p1")
+                self.assertEqual(found["reasonCodes"], ["ROLE_INELIGIBLE", code])
+        # Unlisted for this snapshot, or free text even when the authority lists it: discrepancy review.
+        for code, listed in [
+            ("FORMAL_PROCEEDING", ["DECEASED"]),
+            ("INCOMPATIBLE_OFFICE", None),
+            *[(c, [c]) for c in FREE_TEXT],
+        ]:
+            with self.subTest(code=code, listed=listed):
+                result = plan(with_code(code, listed))
+                self.assertEqual(result["status"], "ACCUSATION_INPUT_DISCREPANCY_REVIEW")
+                self.assertEqual(result["exclusions"], [])
+                self.assertEqual(result["roster"], [])
+
+    def test_jon_314_p2_a_replacement_reason_passes_only_when_well_formed_and_listed(self):
+        first = plan(snapshot(17))["roster"][0]
+
+        def reject_first(reason_code):
+            def validate(identity_id, _stage):
+                if identity_id == first:
+                    return {"valid": False, "reasonCode": reason_code, "sourceEventId": "validation:replace"}
+                return valid(identity_id)
+
+            return validate
+
+        def with_list(listed=None):
+            s = snapshot(17)
+            if listed is not None:
+                s["assignmentValidation"]["validReasonCodes"] = listed
+            return s
+
+        for code, listed in [
+            ("NEW_VACANCY", None),
+            ("UNAVAILABLE", None),
+            ("TEMPORARILY_ABSENT", ["TEMPORARILY_ABSENT"]),
+        ]:
+            with self.subTest(code=code):
+                result = plan(with_list(listed), "ACCUSATION", validate_assignment=reject_first(code))
+                self.assertEqual(result["status"], "ACCUSATION_EMPANELED")
+                self.assertTrue(any(e["result"] == "REJECTED" and e["reasonCode"] == code for e in result["drawAudit"]))
+        for code, listed in [
+            ("TEMPORARILY_ABSENT", None),
+            ("NEW_VACANCY", ["UNAVAILABLE"]),
+            *[(c, [c]) for c in FREE_TEXT],
+        ]:
+            with self.subTest(code=code, listed=listed):
+                result = plan(with_list(listed), "ACCUSATION", validate_assignment=reject_first(code))
+                self.assertEqual(result["status"], "ACCUSATION_INPUT_DISCREPANCY_REVIEW")
+                self.assertEqual(result["drawAudit"], [])
+
+    def test_jon_314_p3_identifiers_with_control_characters_go_to_review_never_into_a_panel(self):
+        for bad in ["a\nb", "a\x00b", "a\x7fb", "a\tb", "a\rb"]:
+            for index, defect in enumerate(
+                [
+                    lambda s, bad=bad: s["office"].update(snapshotId=f"office{bad}"),
+                    lambda s, bad=bad: s["eligibility"].update(rulesetVersion=f"r{bad}"),
+                    lambda s, bad=bad: s["conflicts"].update(sourceEventIds=[f"conflict{bad}"]),
+                    lambda s, bad=bad: s["population"]["identities"][1].update(divisionId=f"d{bad}"),
+                ]
+            ):
+                s = snapshot(17)
+                defect(s)
+                with self.subTest(bad=bad, defect=index):
+                    result = plan(s)
+                    self.assertEqual(result["status"], "ACCUSATION_INPUT_DISCREPANCY_REVIEW")
+                    self.assertEqual(result["roster"], [])
+            result = plan(
+                snapshot(17),
+                "ACCUSATION",
+                validate_assignment=lambda i, _s, bad=bad: {"valid": True, "sourceEventId": f"validation{bad}"},
+            )
+            self.assertEqual(result["reason"], "INVALID_ASSIGNMENT_VALIDATION")
+
+    def test_jon_315_p3_shared_identifiers_reject_every_c0_del_and_c1_control_including_authority_names(self):
+        for point in [*range(32), *range(127, 160)]:
+            bad = f"a{chr(point)}b"
+            with self.subTest(point=point):
+                self.assertFalse(attributable(bad))
+                with self.assertRaises(BootstrapImpeachmentError) as caught:
+                    require_id(bad)
+                self.assertEqual(caught.exception.code, "INVALID_IDENTIFIER")
+        s = snapshot(17)
+        s["population"]["authoritySources"] = {"role\x85metadata": {"snapshotId": "role:1", "version": 1}}
+        result = plan(s)
+        self.assertTrue(review(result, "INVALID_AUTHORITY_NAME"))
+        self.assertEqual(result["discrepancySources"], [{"authority": "population", "snapshotId": "population:1"}])
+        result = plan(
+            snapshot(17), validate_assignment=lambda i, _s: {"valid": True, "sourceEventId": f"validation:{i}\x85event"}
+        )
+        self.assertTrue(review(result, "INVALID_ASSIGNMENT_VALIDATION"))
+        self.assertEqual(
+            result["discrepancySources"], [{"authority": "assignmentValidation", "snapshotId": "assignment:1"}]
+        )
+        self.assertEqual(result["roster"], [])
 
 
 JS_DIGEST = "96bc4e4773fe9afb72eb344a7fcacf00432b363a55deae5a9d094b2019ede2c9"

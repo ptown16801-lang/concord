@@ -23,7 +23,8 @@ Deliberate differences from the JavaScript version:
 * An ``int`` outside JavaScript's exact range (beyond 2**53 - 1) is refused as
   ``INVALID_JSON``. JavaScript could not hold such a number at all.
 * Data nested more than 64 levels deep is refused as ``INVALID_JSON``.
-  JavaScript failed with a stack error, at a depth that varied by machine.
+  JavaScript accepted nesting to about 3,000 levels, then failed with a stack
+  error at a depth that varies by machine.
 * A tuple, set or other non-JSON value is refused as ``INVALID_JSON``.
 * JavaScript's sparse-array check has no Python counterpart: a ``list`` cannot
   have holes.
