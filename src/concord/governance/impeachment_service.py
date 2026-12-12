@@ -28,43 +28,58 @@ Deliberate differences from the JavaScript version:
 
 * ``authenticate`` is an ordinary function returning the principal, and
   ``execute`` is not asynchronous. A function that returns an awaitable is
-  refused as ``UNAUTHORIZED``; the awaitable is closed, not run.
+  refused as ``UNAUTHORIZED``; the awaitable is closed if it can be, never
+  run.
 * A credential left out reaches ``authenticate`` as ``MISSING`` (JavaScript's
   ``undefined``); an explicit ``None`` is ``null``.
 * The adapters are objects with methods named in Python style:
   ``event_store.transact``, ``load`` and ``remember_source``;
   ``sources.capture``, ``validate_assignment`` and
   ``assignment_reason_codes``; ``ballots.close``; ``evidence.assess``;
-  ``review.assess``. A ``dict`` of functions is not an adapter.
+  ``review.assess``. A ``dict`` of functions is not an adapter. As in
+  JavaScript, the constructor does not check for ``load``; without it,
+  ``READ`` raises ``AttributeError`` (JavaScript: ``TypeError``).
 * The service called with no arguments at all reports
   ``DURABLE_STORE_REQUIRED``; JavaScript raised ``TypeError`` when its options
   object was left out.
 * ``replay_impeachment`` takes a ``list``; anything else raises ``TypeError``.
   JavaScript reported ``CASE_NOT_FOUND`` for an object without ``length`` and
   replayed text one character at a time.
-* A journal event whose ``stage`` is the text ``__proto__`` is kept under that
-  key. JavaScript changed the hidden prototype of ``panels`` or ``commitments``
-  instead, so the event did not show in the replayed state.
+* A journal event whose ``stage`` converts to the text ``__proto__`` (the text
+  itself, or a list holding only it) is kept under that key. JavaScript changed
+  the hidden prototype of ``panels`` or ``commitments`` instead, so the event
+  did not show in the replayed state.
+* ``panels`` and ``commitments`` keep their keys in the order the events added
+  them. JavaScript lists keys that look like array indexes (a stage of ``1`` or
+  ``"2"``) first, in numeric order. Only the order of iteration differs.
 * A field the JavaScript would set to ``undefined`` (``caseId`` when the first
   event has none, say) is present with the value ``MISSING``.
 * Input is plain JSON data, as everywhere in the Python port (see
   ``bootstrap_impeachment``). A command is copied with ``copy.deepcopy``, so a
   ``READ`` holding a value JavaScript could not copy (a function, say) is
   answered here; JavaScript refused it.
+* An ``int`` beyond 2**53 - 1 in a command or principal that writes is refused
+  as ``INVALID_JSON``, and ``replay_impeachment`` compares such ``int`` values
+  exactly (two of them can be two accusation participants). JavaScript held
+  each as a rounded number. Read JSON with ``concord.javascript.parse_json``
+  to get the values JavaScript sees; the store reads journals that way, so a
+  stored journal replays as in JavaScript.
 * A command that writes goes through ``canonical`` in the store, so a field
   nested more than 62 levels deep is refused as ``INVALID_JSON``; JavaScript
   accepted about 3,000 levels. Beyond about 490 levels, copying the command
   raises ``RecursionError`` before anything is read or written, for ``READ``
   too.
 * An identifier holding half of a surrogate pair is refused as
-  ``INVALID_IDENTIFIER``, as everywhere in the Python port; JavaScript
-  accepted it.
+  ``INVALID_IDENTIFIER`` (a principal's ID as ``UNAUTHORIZED``), as everywhere
+  in the Python port; JavaScript accepted it.
 * Error wording is not part of the contract; error codes are.
 """
 
 from __future__ import annotations
 
+import contextlib
 import copy
+import inspect
 import math
 from collections.abc import Callable
 from typing import Any
@@ -73,7 +88,6 @@ from concord.governance.bootstrap_impeachment import (
     MISSING,
     _get,
     _includes,
-    _is_awaitable,
     _is_number,
     _same,
     _truthy,
@@ -241,6 +255,18 @@ def replay_impeachment(events: list) -> dict:
 # --- the service ----------------------------------------------------------------
 
 
+def _refuse_awaitable(value: Any) -> None:
+    """An awaitable principal is refused; it is closed when it can be, and a failure to close does not change the code."""
+    if not inspect.isawaitable(value):
+        return
+    close = getattr(value, "close", None)
+    if callable(close):
+        # The refusal below is the answer either way.
+        with contextlib.suppress(Exception):
+            close()
+    fail("UNAUTHORIZED")
+
+
 def _adapter(owner: Any, name: str) -> Any:
     """``owner?.name``: the attribute, or ``MISSING`` when the owner or the attribute is absent."""
     if owner is None or owner is MISSING:
@@ -283,8 +309,7 @@ class BootstrapImpeachmentService:
         case_id = require_id(_get(command, "caseId"))
         require_id(_get(command, "commandId"))
         principal = self._authenticate(copy.deepcopy(command), credential)
-        if _is_awaitable(principal):
-            fail("UNAUTHORIZED")
+        _refuse_awaitable(principal)
         if not _truthy(principal) or not attributable(_get(principal, "id")):
             fail("UNAUTHORIZED")
         kind = _get(command, "type")

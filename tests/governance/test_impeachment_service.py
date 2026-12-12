@@ -17,6 +17,7 @@ parts of the port use.
 import copy
 import hashlib
 import hmac
+import json
 import math
 import os
 import sqlite3
@@ -192,6 +193,24 @@ class ServiceCase(unittest.TestCase):
     def assert_same_data(self, actual, expected):
         self.assertEqual(canonical(actual), canonical(expected))
 
+    def recorded_case(self, name, authenticate=None):
+        """A copy of one case file the JavaScript wrote, with a service on it."""
+        recorded = parse_json(FIXTURE.read_text())["cases"][name]
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        filename = os.path.join(folder.name, "authority.sqlite")
+        database = sqlite3.connect(filename)
+        database.executescript(recorded["dump"])
+        database.close()
+        store = ImpeachmentStore(filename)
+        self.addCleanup(lambda: store.close())
+        service = BootstrapImpeachmentService(
+            event_store=store,
+            authenticate=authenticate or (lambda command, credential: credential),
+            sources=SimpleNamespace(capture=lambda *a: fail("NOT_USED"), validate_assignment=valid),
+        )
+        return recorded, store, service, filename
+
 
 class ImpeachmentServiceTest(ServiceCase):
     def test_authenticated_commands_bind_payload_and_permission_replay_is_durable_and_changed_reuse_is_rejected(self):
@@ -257,6 +276,23 @@ class ImpeachmentServiceTest(ServiceCase):
         state = replay_impeachment([{"type": "CASE_OPENED", "caseId": "case", "accusedId": "accused"}])
         self.assertNotIn("accusedSourceEventId", state)
 
+    def test_missing_proof_malformed_ballots_and_post_freeze_replacement_cannot_invent_authority(self):
+        # The replacement assertion, against an accusation panel the JavaScript empaneled (snapshot(8), as in the
+        # JavaScript test); the post-freeze and ballot assertions need part 3.
+        clerk = command_authenticator({"clerk": {"key": KEY, "permissions": PERMISSIONS}})
+        recorded, store, service, _ = self.recorded_case("waiting", authenticate=clerk)
+        self.assertEqual(recorded["state"]["status"], "ACCUSATION_EMPANELED")
+        before = store.load("case:waiting")
+        command = {
+            "type": "REPLACE_PARTICIPANT",
+            "caseId": "waiting",
+            "commandId": "replace",
+            "expectedVersion": len(before),
+            "participantId": "p1",
+        }
+        self.assertEqual(self.code(lambda: service.execute(command, Fixture.credential(command))), "UNAUTHORIZED")
+        self.assertEqual(store.load("case:waiting"), before)
+
 
 def _planned(stage, status, version, **plan):
     return {
@@ -309,6 +345,11 @@ class ImpeachmentServicePortTest(ServiceCase):
         self.assertEqual(self.code(BootstrapImpeachmentService), "DURABLE_STORE_REQUIRED")
         # Ballots, evidence and review are optional until a command needs them.
         BootstrapImpeachmentService(**good)
+        # As in JavaScript, the constructor does not ask for load; READ then fails.
+        no_load = SimpleNamespace(transact=f.store.transact, remember_source=f.store.remember_source)
+        reading = BootstrapImpeachmentService(**{**good, "event_store": no_load})
+        with self.assertRaises(AttributeError):
+            reading.execute({"type": "READ", "caseId": "case", "commandId": "r"}, {})
 
     # --- OPEN and READ -------------------------------------------------------------------------------------
 
@@ -400,7 +441,20 @@ class ImpeachmentServicePortTest(ServiceCase):
         self.assertEqual(calls, [])
         with self.assertRaises(TypeError):
             service.execute(None, {"id": "clerk"})
-        for principal in [None, MISSING, False, 0, "", {}, {"id": ""}, {"id": " clerk"}, {"id": 7}, ["clerk"], "clerk"]:
+        for principal in [
+            None,
+            MISSING,
+            False,
+            0,
+            "",
+            {},
+            {"id": ""},
+            {"id": " clerk"},
+            {"id": 7},
+            ["clerk"],
+            "clerk",
+            {"id": "\ud800"},
+        ]:
             with self.subTest(principal=principal):
                 command = {"type": "OPEN", "caseId": "case", "commandId": "c", "expectedVersion": 0, "accusedId": "a"}
                 self.assertEqual(self.code(lambda p=principal, c=command: service.execute(c, p)), "UNAUTHORIZED")
@@ -442,7 +496,9 @@ class ImpeachmentServicePortTest(ServiceCase):
         # The request digest covers the whole principal the authenticator returned.
         prior = sqlite3.connect(f.filename)
         self.addCleanup(prior.close)
-        stored = prior.execute("SELECT digest FROM impeachment_commands").fetchone()[0]
+        stored = prior.execute(
+            "SELECT digest FROM impeachment_commands WHERE stream='case:case' AND command_id='c'"
+        ).fetchone()[0]
         self.assertEqual(
             stored,
             digest({"command": {**before, "stream": "case:case"}, "principal": {"id": "clerk", "roles": ["clerk"]}}),
@@ -470,6 +526,25 @@ class ImpeachmentServicePortTest(ServiceCase):
         command = {"type": "OPEN", "caseId": "case", "commandId": "c", "expectedVersion": 0, "accusedId": "a"}
         self.assertEqual(self.code(lambda: service.execute(command, {})), "UNAUTHORIZED")
         self.assertIsNone(made[0].cr_frame)  # closed, never run
+        self.assertEqual(f.store.load("case:case"), [])
+
+        class Unclosable:
+            def __await__(self):
+                yield
+
+            def close(self):
+                raise RuntimeError("close failed")
+
+        class NoClose:
+            def __await__(self):
+                yield
+
+        for value in [Unclosable(), NoClose()]:
+            with self.subTest(value=type(value).__name__):
+                refusing = BootstrapImpeachmentService(
+                    event_store=f.store, authenticate=lambda c, cr, v=value: v, sources=f.sources
+                )
+                self.assertEqual(self.code(lambda s=refusing: s.execute(command, {})), "UNAUTHORIZED")
         self.assertEqual(f.store.load("case:case"), [])
 
     def test_a_principal_without_permission_is_refused_by_the_stand_in(self):
@@ -560,6 +635,22 @@ class ImpeachmentServicePortTest(ServiceCase):
         self.assertEqual(self.code(lambda: f.run("NOT_A_COMMAND", extra=nested)), "UNKNOWN_COMMAND")
         self.assertEqual(self.code(lambda: f.run("NOT_A_COMMAND", extra=[nested])), "INVALID_JSON")
         self.assertEqual(len(f.store.load("case:case")), 1)
+
+    def test_large_integers_match_javascript_only_when_read_with_parse_json(self):
+        f = self.fixture()
+        text = (
+            '{"type":"OPEN","caseId":"case","commandId":"c","expectedVersion":0,'
+            '"accusedId":"accused","meta":9007199254740993}'
+        )
+        self.assertEqual(self.code(lambda: f.service.execute(json.loads(text), {})), "INVALID_JSON")
+        self.assertEqual(f.store.load("case:case"), [])
+        self.assertEqual(f.service.execute(parse_json(text), {})["version"], 1)
+        roster = (
+            '[{"type":"CASE_OPENED"},{"type":"STAGE_PLANNED","stage":"ACCUSATION",'
+            '"plan":{"status":"ACCUSATION_EMPANELED","roster":[9007199254740992,9007199254740993]}}]'
+        )
+        self.assertEqual(len(replay_impeachment(json.loads(roster))["accusationParticipants"]), 2)
+        self.assertEqual(len(replay_impeachment(parse_json(roster))["accusationParticipants"]), 1)
 
     # --- replay --------------------------------------------------------------------------------------------
 
@@ -679,6 +770,7 @@ class ImpeachmentServicePortTest(ServiceCase):
             (2.0, "2"),
             (["A", "B"], "A,B"),
             ("__proto__", "__proto__"),
+            (["__proto__"], "__proto__"),
         ]:
             with self.subTest(stage=stage):
                 event = {"type": "SEED_COMMITTED"}
@@ -687,6 +779,9 @@ class ImpeachmentServicePortTest(ServiceCase):
                 self.assertEqual(list(replay_impeachment([OPENED, event])["commitments"]), [key])
         planned = _planned(None, "null_EMPANELED", 2, roster=[])
         self.assertEqual(list(replay_impeachment([OPENED, planned])["panels"]), ["null"])
+        # Keys stay in the order the events added them (JavaScript lists index-like keys first, in numeric order).
+        two_then_one = [OPENED, {"type": "SEED_COMMITTED", "stage": 2}, {"type": "SEED_COMMITTED", "stage": 1}]
+        self.assertEqual(list(replay_impeachment(two_then_one)["commitments"]), ["2", "1"])
 
     def test_replay_deduplicates_accusation_participants_as_a_javascript_set(self):
         shared = {"id": 1}
@@ -741,23 +836,6 @@ class ImpeachmentServicePortTest(ServiceCase):
             self.assertEqual(state["panels"], {})
 
     # --- journals written by the JavaScript ----------------------------------------------------------------
-
-    def recorded_case(self, name):
-        recorded = parse_json(FIXTURE.read_text())["cases"][name]
-        folder = tempfile.TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        filename = os.path.join(folder.name, "authority.sqlite")
-        database = sqlite3.connect(filename)
-        database.executescript(recorded["dump"])
-        database.close()
-        store = ImpeachmentStore(filename)
-        self.addCleanup(lambda: store.close())
-        service = BootstrapImpeachmentService(
-            event_store=store,
-            authenticate=lambda command, credential: credential,
-            sources=SimpleNamespace(capture=lambda *a: fail("NOT_USED"), validate_assignment=valid),
-        )
-        return recorded, store, service, filename
 
     def test_every_javascript_case_journal_replays_and_answers_its_recorded_commands(self):
         names = list(parse_json(FIXTURE.read_text())["cases"])
