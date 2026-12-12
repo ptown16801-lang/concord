@@ -33,9 +33,9 @@ Deliberate differences from the JavaScript version:
   time cannot be replayed here.
 * A journaled ``recordedAt`` must be text in the same form. JavaScript also
   replayed a number or a loose date there; the store always writes the form.
-  A hand-written journal row with no ``commands`` or no ``recordedAt`` raises
-  ``KeyError`` or ``TypeError`` here where JavaScript gave ``EMPTY_BATCH`` or
-  ``INVALID_TIME``; both fail closed, and the store cannot write such a row.
+  A hand-written row with a ``null`` stamp replays at 1970-01-01, and one with
+  no stamp or no ``commands`` fails as in JavaScript; the store cannot write
+  such rows.
 * A journal the JavaScript wrote with a lone-surrogate identifier cannot be
   replayed (``INVALID_IDENTIFIER``), nor one with a time outside 0001 to 9999
   (``INVALID_TIME``): every later ``apply`` and capture on it fails closed.
@@ -66,8 +66,9 @@ Deliberate differences from the JavaScript version:
 * ``capture_registry_inputs`` called without ``role_metadata_version`` reports
   ``MISSING_ROLE_METADATA_VERSION``. JavaScript raised a ``TypeError`` when its
   options object was left out altogether.
-* A missing population table raises ``sqlite3.OperationalError``; JavaScript
-  raised its own SQLite error class.
+* A missing population table raises ``sqlite3.OperationalError``, and a
+  population row holding an integer beyond 2**53 - 1 raises ``OverflowError``;
+  JavaScript raised its own SQLite error and ``RangeError`` there.
 * Error wording is not part of the contract; error codes are.
 """
 
@@ -128,12 +129,21 @@ class DurableEligibility:
 
     def projection(self) -> EligibilityRegistry:
         """The registry rebuilt by replaying every journaled command batch, each at its recorded time."""
-        replay_time: str | None = None
-        registry = EligibilityRegistry(clock=lambda: datetime.now(UTC) if replay_time is None else replay_time)
+        replaying = False
+        replay_time: Any = MISSING
+
+        def clock() -> Any:
+            if not replaying:
+                return datetime.now(UTC)
+            # JavaScript reads the stamp with new Date(): null is 1970-01-01, a missing stamp is no date.
+            return _EPOCH if replay_time is None else replay_time
+
+        registry = EligibilityRegistry(clock=clock)
         for event in self._store.load("eligibility"):
-            replay_time = event["recordedAt"]
-            registry.apply_batch(event["commands"])
-        replay_time = None
+            replaying = True
+            replay_time = _get(event, "recordedAt")
+            registry.apply_batch(_get(event, "commands"))
+        replaying = False
         return registry
 
     def apply(self, command_input: Any, credential: Any = MISSING) -> list:
@@ -201,6 +211,19 @@ def _is_awaitable(value: Any) -> bool:
     return True
 
 
+_EPOCH = "1970-01-01T00:00:00.000Z"
+
+
+def _rows(cursor: sqlite3.Cursor, sql: str, parameters: tuple = ()) -> list:
+    """Read rows as node:sqlite does: an integer beyond JavaScript's exact range cannot be read."""
+    rows = cursor.execute(sql, parameters).fetchall()
+    for row in rows:
+        for value in row:
+            if isinstance(value, int) and not is_safe_integer(value):
+                raise OverflowError("an SQLite integer is beyond JavaScript's exact range")
+    return rows
+
+
 _FRANCHISE_EVENTS = {
     "DECEASED": "DEATH_RECORDED",
     "CAPITAL_TERMINATED": "CAPITAL_TERMINATION_RECORDED",
@@ -247,8 +270,8 @@ def capture_registry_inputs(
     # A plain cursor, so a row factory the caller set on the connection cannot change the shape of the rows.
     cursor = database.cursor()
     cursor.row_factory = None
-    rows = cursor.execute("SELECT id, division, terminal_at FROM population_identities ORDER BY id").fetchall()
-    population_version = cursor.execute("SELECT COALESCE(MAX(sequence),0) FROM population_events").fetchone()[0]
+    rows = _rows(cursor, "SELECT id, division, terminal_at FROM population_identities ORDER BY id")
+    population_version = _rows(cursor, "SELECT COALESCE(MAX(sequence),0) FROM population_events")[0][0]
     authority_versions = {
         "population": population_version,
         "eligibility": getattr(eligibility, "version", MISSING),
@@ -285,9 +308,9 @@ def capture_registry_inputs(
     tag = f"p{authority_versions['population']}.e{authority_versions['eligibility']}.r{authority_versions['roleMetadata']}"
     terminal = {
         identity_id: f"population-event:{sequence}"
-        for identity_id, sequence in cursor.execute(
-            "SELECT identity_id, sequence FROM population_events WHERE event_type='terminal'"
-        ).fetchall()
+        for identity_id, sequence in _rows(
+            cursor, "SELECT identity_id, sequence FROM population_events WHERE event_type='terminal'"
+        )
     }
     log = source_data("eligibility", own("eligibility"), eligibility.audit_log)
     by_id: dict = {}

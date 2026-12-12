@@ -30,7 +30,9 @@ Deliberate differences from the JavaScript version:
   first; Python keeps insertion order (equal values, and the journal text is
   sorted either way). Nesting beyond about 490 levels raises
   ``RecursionError`` before anything is committed; JavaScript allowed deeper.
-* Error wording is not part of the contract; error codes are.
+* Error wording is not part of the contract; error codes are. As in
+  JavaScript, a refusal whose message cannot be written (an object with a
+  ``toString`` key as the type or expected version) raises ``TypeError``.
 """
 
 from __future__ import annotations
@@ -42,6 +44,7 @@ from datetime import UTC, datetime
 from types import MappingProxyType
 from typing import Any
 
+from concord.javascript import to_string
 from concord.validation import (
     attributable,
     dense_array,
@@ -103,7 +106,7 @@ class EligibilityRegistry:
         if not is_safe_integer(expected_version) or expected_version != self.version:
             raise EligibilityTransitionError(
                 "VERSION_CONFLICT",
-                f"Expected version {expected_version}; current version is {self.version}",
+                f"Expected version {to_string(expected_version)}; current version is {self.version}",
             )
         if not dense_array(commands) or not commands:
             raise EligibilityTransitionError("EMPTY_BATCH", "At least one transition is required")
@@ -268,7 +271,7 @@ def _reduce_command(states: dict[str, dict], command: Any) -> list[dict]:
                 "convictionId": _require_id(command.get("convictionId"), "convictionId"),
             }
         ]
-    raise EligibilityTransitionError("UNKNOWN_TRANSITION", f"Unknown eligibility transition: {kind}")
+    raise EligibilityTransitionError("UNKNOWN_TRANSITION", f"Unknown eligibility transition: {to_string(kind)}")
 
 
 def _replay_event(states: dict[str, dict], event: dict) -> None:

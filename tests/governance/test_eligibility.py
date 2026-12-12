@@ -11,6 +11,7 @@ from concord.governance.eligibility import (
     EligibilityRegistry,
     EligibilityTransitionError,
 )
+from concord.javascript import to_string
 
 
 def at(minute):
@@ -457,6 +458,29 @@ class EligibilityPortTest(unittest.TestCase):
                     self.assertEqual(registry.can_cast_new_ballot("ordinary-1", at=at(2))["eligible"], True)
                 else:
                     self.assertEqual(registry.version, 2)
+
+    def test_a_message_javascript_cannot_write_is_a_type_error_as_in_javascript(self):
+        registry = EligibilityRegistry()
+        register(registry)
+        unwritable = {"toString": None}
+        with self.assertRaises(TypeError):
+            registry.apply({"type": unwritable, "identityId": "ordinary-1", "effectiveAt": at(1)})
+        with self.assertRaises(TypeError):
+            registry.apply_batch([], expected_version=unwritable)
+        with self.assertRaises(TypeError):
+            registry.apply({"type": [{"toString": 1}], "identityId": "ordinary-1", "effectiveAt": at(1)})
+        for writable in [{"valueOf": None}, {"a": 1}, [1, None, [2]], None, 1.5, True]:
+            with self.subTest(writable=writable):
+                self.assert_code(
+                    "UNKNOWN_TRANSITION",
+                    registry.apply,
+                    {"type": writable, "identityId": "ordinary-1", "effectiveAt": at(1)},
+                )
+        self.assertEqual(registry.version, 1)
+        self.assertEqual(
+            [to_string(v) for v in [None, True, 1, 1.5, -0.0, "x", [1, None, [2, {"a": 1}]], {"valueOf": 1}]],
+            ["null", "true", "1", "1.5", "0", "x", "1,,2,[object Object]", "[object Object]"],
+        )
 
     def test_versions_that_are_booleans_are_refused_everywhere(self):
         registry = EligibilityRegistry()

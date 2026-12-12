@@ -516,6 +516,39 @@ class DurableEligibilityPortTest(DurableCase):
         self.assertIs(seen[0], MISSING)
         self.assertIsNone(seen[1])
 
+    def test_hand_written_journal_rows_replay_as_javascript_reads_them(self):
+        self.populate("p1")
+        registration = {"type": "IDENTITY_REGISTERED", "identityId": "p1", "effectiveAt": JAN_1}
+
+        def projection_after(body):
+            self.store.close()
+            os.remove(self.filename)
+            self.population = PopulationRegistry(self.filename)
+            self.addCleanup(self.population.close)
+            self.populate("p1")
+            raw = sqlite3.connect(self.filename)
+            raw.execute(
+                "CREATE TABLE IF NOT EXISTS impeachment_events (stream TEXT NOT NULL, version INTEGER NOT NULL, body TEXT NOT NULL, PRIMARY KEY(stream,version))"
+            )
+            raw.execute("INSERT INTO impeachment_events VALUES ('eligibility', 1, ?)", (body,))
+            raw.commit()
+            raw.close()
+            self.store = ImpeachmentStore(self.filename)
+            return DurableEligibility(event_store=self.store, authenticate=authenticate).projection()
+
+        stamped_null = canonical({"type": "ELIGIBILITY_COMMANDS", "commands": [registration], "recordedAt": None})
+        self.assertEqual(projection_after(stamped_null).audit_log()[0]["recordedAt"], "1970-01-01T00:00:00.000Z")
+        unstamped = canonical({"type": "ELIGIBILITY_COMMANDS", "commands": [registration]})
+        with self.assertRaises(EligibilityTransitionError) as caught:
+            projection_after(unstamped)
+        self.assertEqual(caught.exception.code, "INVALID_TIME")
+        for body in [canonical({"type": "ELIGIBILITY_COMMANDS", "recordedAt": JAN_1}), "[1]", '"text"', "5"]:
+            with self.subTest(body=body), self.assertRaises(EligibilityTransitionError) as caught:
+                projection_after(body)
+            self.assertEqual(caught.exception.code, "EMPTY_BATCH")
+        with self.assertRaises(TypeError):
+            projection_after("null")
+
     def test_a_credential_that_does_not_match_the_command_is_refused_by_the_authenticator(self):
         self.populate("p1")
         command = self.command([{"type": "IDENTITY_REGISTERED", "identityId": "p1", "effectiveAt": JAN_1}])
@@ -864,6 +897,16 @@ class CaptureRegistryInputsTest(DurableCase):
                 database, EligibilityRegistry(), role_metadata=[], role_metadata_version=1, ruleset_version="r"
             )
 
+    def test_a_population_sequence_beyond_the_exact_range_cannot_be_read_as_in_javascript(self):
+        raw = sqlite3.connect(self.filename)
+        raw.execute("INSERT INTO sqlite_sequence(name, seq) VALUES ('population_events', 9007199254740991)")
+        raw.commit()
+        raw.close()
+        self.populate("p1")
+        self.register("p1")
+        with self.assertRaises(OverflowError):
+            self.capture(self.roles(ids=["p1"]))
+
     def test_a_row_factory_on_the_connection_does_not_change_the_result(self):
         self.prepare()
         plain = self.capture(self.roles())
@@ -1027,6 +1070,16 @@ class RegistryCaptureWithPlannerTest(DurableCase):
                 {"reasonCode": "PERMANENT_FELONY_BAR", "sourceEventId": "eligibility-event:19"},
             ],
         )
+
+    def test_a_willingness_change_after_a_shortage_lets_the_retry_empanel(self):
+        self.build(8, lambda m: m[1].update(willing=False, sourceEventIds={"willing": "membership-event:1"}))
+        first = self.planned()
+        self.assertEqual(first["status"], "WAITING_FOR_INDEPENDENT_PARTICIPANTS")
+        self.remember(self.captured())
+        self.metadata[1].update(willing=True, sourceEventIds={"willing": "membership-event:2"})
+        self.role_version = 2
+        self.remember(self.captured())  # the store accepts the new role version without a discrepancy
+        self.assertEqual(self.planned()["status"], "ACCUSATION_EMPANELED")
 
     def test_a_role_eligibility_change_between_stages_gets_a_new_eligibility_snapshot_and_a_sourced_exclusion(self):
         self.build(17)
