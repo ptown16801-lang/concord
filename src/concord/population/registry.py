@@ -62,9 +62,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Self
 
-from concord.javascript import is_index_key, javascript_number
+from concord.javascript import is_index_key, javascript_number, parse_whole_number
 from concord.validation import (
-    MAX_SAFE_INTEGER,
     attributable,
     blank,
     canonical_timestamp,
@@ -164,17 +163,6 @@ def _stringify(value: Any, seen: tuple[int, ...] = ()) -> str:
         ordered = (*sorted(filter(is_index_key, value), key=int), *(key for key in value if not is_index_key(key)))
         return "{" + ",".join(f"{_stringify(key)}:{_stringify(value[key], seen)}" for key in ordered) + "}"
     raise TypeError(f"details cannot hold a {type(value).__name__}")
-
-
-def _parse_whole_number(text: str) -> int | float:
-    """Read a stored whole number as JavaScript would: exactly, or as the nearest decimal."""
-    if text == "-0":
-        return -0.0
-    if len(text) <= 17:
-        number = int(text)
-        if -MAX_SAFE_INTEGER <= number <= MAX_SAFE_INTEGER:
-            return number
-    return float(text)
 
 
 def _map_identity(row: tuple | None) -> dict | None:
@@ -343,7 +331,7 @@ class PopulationRegistry:
                 "actorId": row[3],
                 "authorityReference": row[4],
                 "occurredAt": row[5],
-                "details": json.loads(row[6], parse_int=_parse_whole_number),
+                "details": json.loads(row[6], parse_int=parse_whole_number),
             }
             for row in rows
         ]

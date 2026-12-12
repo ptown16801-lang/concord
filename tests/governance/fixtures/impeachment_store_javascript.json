@@ -1,0 +1,225 @@
+{
+ "about": "A journal written by src/governance/impeachment-store.js (Node 24.21.0, repository commit f124c13): dump is the SQL text of the database file; answers are the commands sent with the responses transact returned; schema and sources are what the file then held.",
+ "dump": "BEGIN TRANSACTION;\nCREATE TABLE impeachment_commands (\n        stream TEXT NOT NULL, command_id TEXT NOT NULL, digest TEXT NOT NULL, response TEXT NOT NULL,\n        PRIMARY KEY(stream,command_id));\nINSERT INTO \"impeachment_commands\" VALUES('case:alpha','c1','9b4b63320a3f783d526d63f91ba2c7bfb9e628721bdca13ba32a0a21379ae8f3','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"alpha\",\"commandId\":\"c1\",\"recordedAt\":\"2026-12-12T04:01:31.950Z\",\"type\":\"CASE_OPENED\",\"version\":1}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:alpha','c2','9e65df39305b4f9f5c1bbe71ab743ada9e3bcf17988b0b93ea210941bf885130','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"alpha\",\"commandId\":\"c1\",\"recordedAt\":\"2026-12-12T04:01:31.950Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"commandId\":\"c2\",\"nested\":{\"10\":1,\"9\":2,\"a\":[true,false],\"z\":null},\"numbers\":[0,0,1.5,1e+21,1e-7,9007199254740991,123456789012345680000],\"recordedAt\":\"2026-12-12T04:01:31.955Z\",\"type\":\"NOTE\",\"version\":2},{\"actorId\":\"clerk\",\"commandId\":\"c2\",\"recordedAt\":\"2026-12-12T04:01:31.955Z\",\"text\":\"line\\nbreak \\\"quoted\\\"  back\",\"type\":\"SECOND\",\"version\":3}]');\nINSERT INTO \"impeachment_commands\" VALUES('eligibility','e1','5f24eb110a1f59c9293bc81a7e69c57798a6efca894996c910add507a5f51844','[{\"actorId\":\"clerk\",\"commandId\":\"e1\",\"commands\":[],\"recordedAt\":\"2026-12-12T04:01:31.959Z\",\"type\":\"ELIGIBILITY_BATCH\",\"version\":1}]');\nCREATE TABLE impeachment_events (\n        stream TEXT NOT NULL, version INTEGER NOT NULL, body TEXT NOT NULL,\n        PRIMARY KEY(stream,version));\nINSERT INTO \"impeachment_events\" VALUES('case:alpha',1,'{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"alpha\",\"commandId\":\"c1\",\"recordedAt\":\"2026-12-12T04:01:31.950Z\",\"type\":\"CASE_OPENED\",\"version\":1}');\nINSERT INTO \"impeachment_events\" VALUES('case:alpha',2,'{\"actorId\":\"clerk\",\"commandId\":\"c2\",\"nested\":{\"10\":1,\"9\":2,\"a\":[true,false],\"z\":null},\"numbers\":[0,0,1.5,1e+21,1e-7,9007199254740991,123456789012345680000],\"recordedAt\":\"2026-12-12T04:01:31.955Z\",\"type\":\"NOTE\",\"version\":2}');\nINSERT INTO \"impeachment_events\" VALUES('case:alpha',3,'{\"actorId\":\"clerk\",\"commandId\":\"c2\",\"recordedAt\":\"2026-12-12T04:01:31.955Z\",\"text\":\"line\\nbreak \\\"quoted\\\"  back\",\"type\":\"SECOND\",\"version\":3}');\nINSERT INTO \"impeachment_events\" VALUES('eligibility',1,'{\"actorId\":\"clerk\",\"commandId\":\"e1\",\"commands\":[],\"recordedAt\":\"2026-12-12T04:01:31.959Z\",\"type\":\"ELIGIBILITY_BATCH\",\"version\":1}');\nCREATE TABLE impeachment_sources (\n        scope TEXT NOT NULL, version INTEGER NOT NULL, snapshot_id TEXT NOT NULL, digest TEXT NOT NULL,\n        PRIMARY KEY(scope,version), UNIQUE(scope,snapshot_id));\nINSERT INTO \"impeachment_sources\" VALUES('case:alpha',1,'population:1','e14d9e084f7c058922bf8d1f5ca6cbe09a3954d3c6dc5db9aab80a72797cb7a5');\nINSERT INTO \"impeachment_sources\" VALUES('case:alpha',3,'population:3','7b886ef4595f73212e10c1b45b5e92f9c3b5672165cc4ae6c35714c3e7bb04d1');\nINSERT INTO \"impeachment_sources\" VALUES('rules',0,'rules:0','384bd8bb17e5f556ff7d5b8bf5dbd59eca2967f5f9cb2b0e297517b579d1a4fe');\nCREATE TRIGGER impeachment_events_no_update BEFORE UPDATE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_delete BEFORE DELETE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_replace BEFORE INSERT ON impeachment_events\n        WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_update BEFORE UPDATE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_delete BEFORE DELETE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_replace BEFORE INSERT ON impeachment_commands\n        WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_update BEFORE UPDATE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_delete BEFORE DELETE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_replace BEFORE INSERT ON impeachment_sources\n        WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_event_key BEFORE INSERT ON impeachment_events\n      WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE stream=NEW.stream AND version=NEW.version)\n      BEGIN SELECT RAISE(ABORT,'duplicate event'); END;\nCREATE TRIGGER impeachment_command_key BEFORE INSERT ON impeachment_commands\n      WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE stream=NEW.stream AND command_id=NEW.command_id)\n      BEGIN SELECT RAISE(ABORT,'duplicate command'); END;\nCREATE TRIGGER impeachment_source_key BEFORE INSERT ON impeachment_sources\n      WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE scope=NEW.scope AND (version=NEW.version OR snapshot_id=NEW.snapshot_id))\n      BEGIN SELECT RAISE(ABORT,'duplicate source'); END;\nCOMMIT;\n",
+ "answers": [
+  {
+   "command": {
+    "stream": "case:alpha",
+    "commandId": "c1",
+    "expectedVersion": 0,
+    "type": "OPEN",
+    "accusedId": "accused"
+   },
+   "principal": {
+    "id": "clerk",
+    "permissions": [
+     "OPEN"
+    ]
+   },
+   "response": [
+    {
+     "type": "CASE_OPENED",
+     "caseId": "alpha",
+     "accusedId": "accused",
+     "actorId": "clerk",
+     "commandId": "c1",
+     "recordedAt": "2026-12-12T04:01:31.950Z",
+     "version": 1
+    }
+   ]
+  },
+  {
+   "command": {
+    "stream": "case:alpha",
+    "commandId": "c2",
+    "expectedVersion": 1,
+    "note": "caf\u00e9 \ud83d\ude00 \uff5e"
+   },
+   "principal": {
+    "id": "clerk",
+    "permissions": [
+     "OPEN"
+    ]
+   },
+   "response": [
+    {
+     "accusedId": "accused",
+     "actorId": "clerk",
+     "caseId": "alpha",
+     "commandId": "c1",
+     "recordedAt": "2026-12-12T04:01:31.950Z",
+     "type": "CASE_OPENED",
+     "version": 1
+    },
+    {
+     "type": "NOTE",
+     "numbers": [
+      0,
+      0,
+      1.5,
+      1e+21,
+      1e-07,
+      9007199254740991,
+      123456789012345680000
+     ],
+     "nested": {
+      "9": 2,
+      "10": 1,
+      "z": null,
+      "a": [
+       true,
+       false
+      ]
+     },
+     "actorId": "clerk",
+     "commandId": "c2",
+     "recordedAt": "2026-12-12T04:01:31.955Z",
+     "version": 2
+    },
+    {
+     "type": "SECOND",
+     "text": "line\nbreak \"quoted\"  back",
+     "actorId": "clerk",
+     "commandId": "c2",
+     "recordedAt": "2026-12-12T04:01:31.955Z",
+     "version": 3
+    }
+   ]
+  },
+  {
+   "command": {
+    "stream": "eligibility",
+    "commandId": "e1",
+    "expectedVersion": 0
+   },
+   "principal": {
+    "id": "clerk",
+    "permissions": [
+     "OPEN"
+    ]
+   },
+   "response": [
+    {
+     "type": "ELIGIBILITY_BATCH",
+     "commands": [],
+     "actorId": "clerk",
+     "commandId": "e1",
+     "recordedAt": "2026-12-12T04:01:31.959Z",
+     "version": 1
+    }
+   ]
+  }
+ ],
+ "schema": [
+  {
+   "type": "trigger",
+   "name": "impeachment_command_key",
+   "tbl_name": "impeachment_commands",
+   "sql": "CREATE TRIGGER impeachment_command_key BEFORE INSERT ON impeachment_commands\n      WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE stream=NEW.stream AND command_id=NEW.command_id)\n      BEGIN SELECT RAISE(ABORT,'duplicate command'); END"
+  },
+  {
+   "type": "table",
+   "name": "impeachment_commands",
+   "tbl_name": "impeachment_commands",
+   "sql": "CREATE TABLE impeachment_commands (\n        stream TEXT NOT NULL, command_id TEXT NOT NULL, digest TEXT NOT NULL, response TEXT NOT NULL,\n        PRIMARY KEY(stream,command_id))"
+  },
+  {
+   "type": "trigger",
+   "name": "impeachment_commands_no_delete",
+   "tbl_name": "impeachment_commands",
+   "sql": "CREATE TRIGGER impeachment_commands_no_delete BEFORE DELETE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END"
+  },
+  {
+   "type": "trigger",
+   "name": "impeachment_commands_no_replace",
+   "tbl_name": "impeachment_commands",
+   "sql": "CREATE TRIGGER impeachment_commands_no_replace BEFORE INSERT ON impeachment_commands\n        WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END"
+  },
+  {
+   "type": "trigger",
+   "name": "impeachment_commands_no_update",
+   "tbl_name": "impeachment_commands",
+   "sql": "CREATE TRIGGER impeachment_commands_no_update BEFORE UPDATE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END"
+  },
+  {
+   "type": "trigger",
+   "name": "impeachment_event_key",
+   "tbl_name": "impeachment_events",
+   "sql": "CREATE TRIGGER impeachment_event_key BEFORE INSERT ON impeachment_events\n      WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE stream=NEW.stream AND version=NEW.version)\n      BEGIN SELECT RAISE(ABORT,'duplicate event'); END"
+  },
+  {
+   "type": "table",
+   "name": "impeachment_events",
+   "tbl_name": "impeachment_events",
+   "sql": "CREATE TABLE impeachment_events (\n        stream TEXT NOT NULL, version INTEGER NOT NULL, body TEXT NOT NULL,\n        PRIMARY KEY(stream,version))"
+  },
+  {
+   "type": "trigger",
+   "name": "impeachment_events_no_delete",
+   "tbl_name": "impeachment_events",
+   "sql": "CREATE TRIGGER impeachment_events_no_delete BEFORE DELETE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END"
+  },
+  {
+   "type": "trigger",
+   "name": "impeachment_events_no_replace",
+   "tbl_name": "impeachment_events",
+   "sql": "CREATE TRIGGER impeachment_events_no_replace BEFORE INSERT ON impeachment_events\n        WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END"
+  },
+  {
+   "type": "trigger",
+   "name": "impeachment_events_no_update",
+   "tbl_name": "impeachment_events",
+   "sql": "CREATE TRIGGER impeachment_events_no_update BEFORE UPDATE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END"
+  },
+  {
+   "type": "trigger",
+   "name": "impeachment_source_key",
+   "tbl_name": "impeachment_sources",
+   "sql": "CREATE TRIGGER impeachment_source_key BEFORE INSERT ON impeachment_sources\n      WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE scope=NEW.scope AND (version=NEW.version OR snapshot_id=NEW.snapshot_id))\n      BEGIN SELECT RAISE(ABORT,'duplicate source'); END"
+  },
+  {
+   "type": "table",
+   "name": "impeachment_sources",
+   "tbl_name": "impeachment_sources",
+   "sql": "CREATE TABLE impeachment_sources (\n        scope TEXT NOT NULL, version INTEGER NOT NULL, snapshot_id TEXT NOT NULL, digest TEXT NOT NULL,\n        PRIMARY KEY(scope,version), UNIQUE(scope,snapshot_id))"
+  },
+  {
+   "type": "trigger",
+   "name": "impeachment_sources_no_delete",
+   "tbl_name": "impeachment_sources",
+   "sql": "CREATE TRIGGER impeachment_sources_no_delete BEFORE DELETE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END"
+  },
+  {
+   "type": "trigger",
+   "name": "impeachment_sources_no_replace",
+   "tbl_name": "impeachment_sources",
+   "sql": "CREATE TRIGGER impeachment_sources_no_replace BEFORE INSERT ON impeachment_sources\n        WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END"
+  },
+  {
+   "type": "trigger",
+   "name": "impeachment_sources_no_update",
+   "tbl_name": "impeachment_sources",
+   "sql": "CREATE TRIGGER impeachment_sources_no_update BEFORE UPDATE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END"
+  }
+ ],
+ "sources": [
+  {
+   "scope": "case:alpha",
+   "version": 1,
+   "snapshot_id": "population:1",
+   "digest": "e14d9e084f7c058922bf8d1f5ca6cbe09a3954d3c6dc5db9aab80a72797cb7a5"
+  },
+  {
+   "scope": "case:alpha",
+   "version": 3,
+   "snapshot_id": "population:3",
+   "digest": "7b886ef4595f73212e10c1b45b5e92f9c3b5672165cc4ae6c35714c3e7bb04d1"
+  },
+  {
+   "scope": "rules",
+   "version": 0,
+   "snapshot_id": "rules:0",
+   "digest": "384bd8bb17e5f556ff7d5b8bf5dbd59eca2967f5f9cb2b0e297517b579d1a4fe"
+  }
+ ]
+}
