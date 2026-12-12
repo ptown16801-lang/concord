@@ -7,6 +7,7 @@ versions, so numbers, strings and key order must be written the same way.
 from __future__ import annotations
 
 import json
+import math
 import re
 from decimal import Decimal
 
@@ -70,3 +71,34 @@ def parse_json(text: str) -> object:
         raise ValueError(f"{name} is not JSON")
 
     return json.loads(text, parse_int=parse_whole_number, parse_constant=refuse)
+
+
+def to_string(value: object) -> str:
+    """JavaScript's ``String(value)`` for plain JSON data.
+
+    An object with its own ``toString`` key cannot be converted (no JSON value
+    is callable), so JavaScript throws ``TypeError``; so does this.
+    """
+    if value is None:
+        return "null"
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    if isinstance(value, str):
+        return value
+    if isinstance(value, int):
+        return int.__repr__(value)
+    if isinstance(value, float):
+        if math.isnan(value):
+            return "NaN"
+        if math.isinf(value):
+            return "Infinity" if value > 0 else "-Infinity"
+        return javascript_number(value)
+    if isinstance(value, list):
+        return ",".join("" if item is None else to_string(item) for item in value)
+    if isinstance(value, dict):
+        if "toString" in value:
+            raise TypeError("Cannot convert object to primitive value")
+        return "[object Object]"
+    return str(value)

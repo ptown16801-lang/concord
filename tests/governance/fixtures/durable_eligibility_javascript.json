@@ -1,0 +1,2396 @@
+{
+ "about": "A database written by src/governance/impeachment-authorities.js with the JavaScript population registry and impeachment store (Node 24.21.0, repository commit d196596): dump is its SQL text; commands are the eligibility commands sent, with the principal the authenticator returned and the response given; captured holds each registry-capture call with the result or refusal the JavaScript gave; states and log are the JavaScript projection of the journal. An input marked {\"absent\": true} was left out of the call.",
+ "dump": "BEGIN TRANSACTION;\nCREATE TABLE impeachment_commands (\n        stream TEXT NOT NULL, command_id TEXT NOT NULL, digest TEXT NOT NULL, response TEXT NOT NULL,\n        PRIMARY KEY(stream,command_id));\nINSERT INTO \"impeachment_commands\" VALUES('eligibility','batch-0','b775b0b98fdc485a8a2cf70dc87ccd82e1484d92d351c433683a8d152fffac69','[{\"actorId\":\"clerk\",\"commandId\":\"batch-0\",\"commands\":[{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p1\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p2\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p3\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p4\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p5\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p6\",\"type\":\"IDENTITY_REGISTERED\"}],\"recordedAt\":\"2026-12-12T04:45:44.927Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":1}]');\nINSERT INTO \"impeachment_commands\" VALUES('eligibility','batch-1','3c7ff4a744ea566909774572d0c94a575796bc2b69f84930feb9f429e52e2690','[{\"actorId\":\"clerk\",\"commandId\":\"batch-0\",\"commands\":[{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p1\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p2\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p3\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p4\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p5\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p6\",\"type\":\"IDENTITY_REGISTERED\"}],\"recordedAt\":\"2026-12-12T04:45:44.927Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":1},{\"actorId\":\"clerk\",\"commandId\":\"batch-1\",\"commands\":[{\"allegationId\":\"a-1\",\"effectiveAt\":\"2026-01-02T00:00:00.000Z\",\"identityId\":\"p2\",\"type\":\"ALLEGATION_RECORDED\"},{\"effectiveAt\":\"2026-01-02T00:00:00.000Z\",\"identityId\":\"p3\",\"proceedingId\":\"f-1\",\"type\":\"FORMAL_PROCEEDING_OPENED\"}],\"recordedAt\":\"2026-12-12T04:45:44.930Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":2}]');\nINSERT INTO \"impeachment_commands\" VALUES('eligibility','batch-2','23cac0405052311ed89641931e61d937c6a9b0df3af0b25d56f6e91539dbd9b3','[{\"actorId\":\"clerk\",\"commandId\":\"batch-0\",\"commands\":[{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p1\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p2\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p3\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p4\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p5\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p6\",\"type\":\"IDENTITY_REGISTERED\"}],\"recordedAt\":\"2026-12-12T04:45:44.927Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":1},{\"actorId\":\"clerk\",\"commandId\":\"batch-1\",\"commands\":[{\"allegationId\":\"a-1\",\"effectiveAt\":\"2026-01-02T00:00:00.000Z\",\"identityId\":\"p2\",\"type\":\"ALLEGATION_RECORDED\"},{\"effectiveAt\":\"2026-01-02T00:00:00.000Z\",\"identityId\":\"p3\",\"proceedingId\":\"f-1\",\"type\":\"FORMAL_PROCEEDING_OPENED\"}],\"recordedAt\":\"2026-12-12T04:45:44.930Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":2},{\"actorId\":\"court\",\"commandId\":\"batch-2\",\"commands\":[{\"affectedIdentityIds\":[\"p4\",\"p5\"],\"authentication\":{\"authorityId\":\"court\"},\"effectiveAt\":\"2026-01-03T00:00:00.000Z\",\"proceedingId\":\"c4-1\",\"type\":\"C4_CREATION_EVENT_OPEN\"}],\"recordedAt\":\"2026-12-12T04:45:44.933Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":3}]');\nINSERT INTO \"impeachment_commands\" VALUES('eligibility','batch-3','6e90744fefd67e71ab1a384d7a891335881a78ae15f5893403fccde8d30d7783','[{\"actorId\":\"clerk\",\"commandId\":\"batch-0\",\"commands\":[{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p1\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p2\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p3\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p4\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p5\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p6\",\"type\":\"IDENTITY_REGISTERED\"}],\"recordedAt\":\"2026-12-12T04:45:44.927Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":1},{\"actorId\":\"clerk\",\"commandId\":\"batch-1\",\"commands\":[{\"allegationId\":\"a-1\",\"effectiveAt\":\"2026-01-02T00:00:00.000Z\",\"identityId\":\"p2\",\"type\":\"ALLEGATION_RECORDED\"},{\"effectiveAt\":\"2026-01-02T00:00:00.000Z\",\"identityId\":\"p3\",\"proceedingId\":\"f-1\",\"type\":\"FORMAL_PROCEEDING_OPENED\"}],\"recordedAt\":\"2026-12-12T04:45:44.930Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":2},{\"actorId\":\"court\",\"commandId\":\"batch-2\",\"commands\":[{\"affectedIdentityIds\":[\"p4\",\"p5\"],\"authentication\":{\"authorityId\":\"court\"},\"effectiveAt\":\"2026-01-03T00:00:00.000Z\",\"proceedingId\":\"c4-1\",\"type\":\"C4_CREATION_EVENT_OPEN\"}],\"recordedAt\":\"2026-12-12T04:45:44.933Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":3},{\"actorId\":\"clerk\",\"commandId\":\"batch-3\",\"commands\":[{\"convictionId\":\"v-1\",\"effectiveAt\":\"2026-01-04T00:00:00.000Z\",\"identityId\":\"p1\",\"type\":\"FELONY_CONVICTION_ENTERED\"},{\"effectiveAt\":\"2026-01-04T00:00:00.000Z\",\"identityId\":\"p2\",\"proceedingId\":\"f-2\",\"type\":\"FORMAL_PROCEEDING_OPENED\"},{\"effectiveAt\":\"2026-01-04T00:00:00.000Z\",\"identityId\":\"p2\",\"proceedingId\":\"f-2\",\"type\":\"FORMAL_PROCEEDING_CLOSED\"}],\"recordedAt\":\"2026-12-12T04:45:44.936Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":4}]');\nINSERT INTO \"impeachment_commands\" VALUES('eligibility','batch-4','fd07b3fcd598e70c10270b15b41f6da7f9a46e3af8d2df04c201d7c36b100d78','[{\"actorId\":\"clerk\",\"commandId\":\"batch-0\",\"commands\":[{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p1\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p2\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p3\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p4\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p5\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p6\",\"type\":\"IDENTITY_REGISTERED\"}],\"recordedAt\":\"2026-12-12T04:45:44.927Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":1},{\"actorId\":\"clerk\",\"commandId\":\"batch-1\",\"commands\":[{\"allegationId\":\"a-1\",\"effectiveAt\":\"2026-01-02T00:00:00.000Z\",\"identityId\":\"p2\",\"type\":\"ALLEGATION_RECORDED\"},{\"effectiveAt\":\"2026-01-02T00:00:00.000Z\",\"identityId\":\"p3\",\"proceedingId\":\"f-1\",\"type\":\"FORMAL_PROCEEDING_OPENED\"}],\"recordedAt\":\"2026-12-12T04:45:44.930Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":2},{\"actorId\":\"court\",\"commandId\":\"batch-2\",\"commands\":[{\"affectedIdentityIds\":[\"p4\",\"p5\"],\"authentication\":{\"authorityId\":\"court\"},\"effectiveAt\":\"2026-01-03T00:00:00.000Z\",\"proceedingId\":\"c4-1\",\"type\":\"C4_CREATION_EVENT_OPEN\"}],\"recordedAt\":\"2026-12-12T04:45:44.933Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":3},{\"actorId\":\"clerk\",\"commandId\":\"batch-3\",\"commands\":[{\"convictionId\":\"v-1\",\"effectiveAt\":\"2026-01-04T00:00:00.000Z\",\"identityId\":\"p1\",\"type\":\"FELONY_CONVICTION_ENTERED\"},{\"effectiveAt\":\"2026-01-04T00:00:00.000Z\",\"identityId\":\"p2\",\"proceedingId\":\"f-2\",\"type\":\"FORMAL_PROCEEDING_OPENED\"},{\"effectiveAt\":\"2026-01-04T00:00:00.000Z\",\"identityId\":\"p2\",\"proceedingId\":\"f-2\",\"type\":\"FORMAL_PROCEEDING_CLOSED\"}],\"recordedAt\":\"2026-12-12T04:45:44.936Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":4},{\"actorId\":\"clerk\",\"commandId\":\"batch-4\",\"commands\":[{\"effectiveAt\":\"2026-01-05T00:00:00.000Z\",\"identityId\":\"p5\",\"proceedingId\":\"c4-1\",\"type\":\"C4_RESTRICTION_CLOSED\"},{\"effectiveAt\":\"2026-01-05T00:00:00.000Z\",\"identityId\":\"p6\",\"type\":\"DEATH_RECORDED\"}],\"recordedAt\":\"2026-12-12T04:45:44.937Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":5}]');\nCREATE TABLE impeachment_events (\n        stream TEXT NOT NULL, version INTEGER NOT NULL, body TEXT NOT NULL,\n        PRIMARY KEY(stream,version));\nINSERT INTO \"impeachment_events\" VALUES('eligibility',1,'{\"actorId\":\"clerk\",\"commandId\":\"batch-0\",\"commands\":[{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p1\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p2\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p3\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p4\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p5\",\"type\":\"IDENTITY_REGISTERED\"},{\"effectiveAt\":\"2026-01-01T00:00:00.000Z\",\"identityId\":\"p6\",\"type\":\"IDENTITY_REGISTERED\"}],\"recordedAt\":\"2026-12-12T04:45:44.927Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":1}');\nINSERT INTO \"impeachment_events\" VALUES('eligibility',2,'{\"actorId\":\"clerk\",\"commandId\":\"batch-1\",\"commands\":[{\"allegationId\":\"a-1\",\"effectiveAt\":\"2026-01-02T00:00:00.000Z\",\"identityId\":\"p2\",\"type\":\"ALLEGATION_RECORDED\"},{\"effectiveAt\":\"2026-01-02T00:00:00.000Z\",\"identityId\":\"p3\",\"proceedingId\":\"f-1\",\"type\":\"FORMAL_PROCEEDING_OPENED\"}],\"recordedAt\":\"2026-12-12T04:45:44.930Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":2}');\nINSERT INTO \"impeachment_events\" VALUES('eligibility',3,'{\"actorId\":\"court\",\"commandId\":\"batch-2\",\"commands\":[{\"affectedIdentityIds\":[\"p4\",\"p5\"],\"authentication\":{\"authorityId\":\"court\"},\"effectiveAt\":\"2026-01-03T00:00:00.000Z\",\"proceedingId\":\"c4-1\",\"type\":\"C4_CREATION_EVENT_OPEN\"}],\"recordedAt\":\"2026-12-12T04:45:44.933Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":3}');\nINSERT INTO \"impeachment_events\" VALUES('eligibility',4,'{\"actorId\":\"clerk\",\"commandId\":\"batch-3\",\"commands\":[{\"convictionId\":\"v-1\",\"effectiveAt\":\"2026-01-04T00:00:00.000Z\",\"identityId\":\"p1\",\"type\":\"FELONY_CONVICTION_ENTERED\"},{\"effectiveAt\":\"2026-01-04T00:00:00.000Z\",\"identityId\":\"p2\",\"proceedingId\":\"f-2\",\"type\":\"FORMAL_PROCEEDING_OPENED\"},{\"effectiveAt\":\"2026-01-04T00:00:00.000Z\",\"identityId\":\"p2\",\"proceedingId\":\"f-2\",\"type\":\"FORMAL_PROCEEDING_CLOSED\"}],\"recordedAt\":\"2026-12-12T04:45:44.936Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":4}');\nINSERT INTO \"impeachment_events\" VALUES('eligibility',5,'{\"actorId\":\"clerk\",\"commandId\":\"batch-4\",\"commands\":[{\"effectiveAt\":\"2026-01-05T00:00:00.000Z\",\"identityId\":\"p5\",\"proceedingId\":\"c4-1\",\"type\":\"C4_RESTRICTION_CLOSED\"},{\"effectiveAt\":\"2026-01-05T00:00:00.000Z\",\"identityId\":\"p6\",\"type\":\"DEATH_RECORDED\"}],\"recordedAt\":\"2026-12-12T04:45:44.937Z\",\"type\":\"ELIGIBILITY_COMMANDS\",\"version\":5}');\nCREATE TABLE impeachment_sources (\n        scope TEXT NOT NULL, version INTEGER NOT NULL, snapshot_id TEXT NOT NULL, digest TEXT NOT NULL,\n        PRIMARY KEY(scope,version), UNIQUE(scope,snapshot_id));\nCREATE TABLE population_events (\n  sequence INTEGER PRIMARY KEY AUTOINCREMENT,\n  identity_id TEXT NOT NULL REFERENCES population_identities(id),\n  event_type TEXT NOT NULL CHECK (event_type IN ('created', 'terminal')),\n  actor_id TEXT NOT NULL,\n  authority_reference TEXT NOT NULL,\n  occurred_at TEXT NOT NULL,\n  details TEXT NOT NULL,\n  UNIQUE (identity_id, event_type)\n);\nINSERT INTO \"population_events\" VALUES(1,'p1','created','owner','founding:1','2026-01-01T00:00:00.000Z','{}');\nINSERT INTO \"population_events\" VALUES(2,'p2','created','owner','founding:1','2026-01-01T00:00:00.000Z','{}');\nINSERT INTO \"population_events\" VALUES(3,'p3','created','owner','founding:1','2026-01-01T00:00:00.000Z','{}');\nINSERT INTO \"population_events\" VALUES(4,'p4','created','owner','founding:1','2026-01-01T00:00:00.000Z','{}');\nINSERT INTO \"population_events\" VALUES(5,'p5','created','owner','founding:1','2026-01-01T00:00:00.000Z','{}');\nINSERT INTO \"population_events\" VALUES(6,'p6','created','owner','founding:1','2026-01-01T00:00:00.000Z','{}');\nINSERT INTO \"population_events\" VALUES(7,'p6','terminal','owner','death:1','2026-01-05T00:00:00.000Z','{}');\nCREATE TABLE population_identities (\n  id TEXT PRIMARY KEY,\n  division TEXT NOT NULL,\n  identity_class TEXT NOT NULL,\n  creation_route TEXT NOT NULL CHECK (creation_route IN (\n    'founding', 'executive_authorization', 'agent_petition'\n  )),\n  created_by TEXT NOT NULL,\n  authority_reference TEXT NOT NULL,\n  created_at TEXT NOT NULL,\n  terminal_at TEXT,\n  terminal_reason TEXT,\n  terminal_by TEXT,\n  terminal_reference TEXT,\n  CHECK (\n    (terminal_at IS NULL AND terminal_reason IS NULL AND terminal_by IS NULL AND terminal_reference IS NULL)\n    OR\n    (terminal_at IS NOT NULL AND terminal_reason IS NOT NULL AND terminal_by IS NOT NULL AND terminal_reference IS NOT NULL)\n  )\n);\nINSERT INTO \"population_identities\" VALUES('p1','d1','ordinary','founding','owner','founding:1','2026-01-01T00:00:00.000Z',NULL,NULL,NULL,NULL);\nINSERT INTO \"population_identities\" VALUES('p2','d1','ordinary','founding','owner','founding:1','2026-01-01T00:00:00.000Z',NULL,NULL,NULL,NULL);\nINSERT INTO \"population_identities\" VALUES('p3','d1','ordinary','founding','owner','founding:1','2026-01-01T00:00:00.000Z',NULL,NULL,NULL,NULL);\nINSERT INTO \"population_identities\" VALUES('p4','d1','ordinary','founding','owner','founding:1','2026-01-01T00:00:00.000Z',NULL,NULL,NULL,NULL);\nINSERT INTO \"population_identities\" VALUES('p5','d1','ordinary','founding','owner','founding:1','2026-01-01T00:00:00.000Z',NULL,NULL,NULL,NULL);\nINSERT INTO \"population_identities\" VALUES('p6','d2','ordinary','founding','owner','founding:1','2026-01-01T00:00:00.000Z','2026-01-05T00:00:00.000Z','death','owner','death:1');\nCREATE TRIGGER population_living_cap_insert\nBEFORE INSERT ON population_identities\nWHEN (SELECT COUNT(*) FROM population_identities WHERE terminal_at IS NULL) >= 300\nBEGIN\n  SELECT RAISE(ABORT, 'population ceiling of 300 reached');\nEND;\nCREATE TRIGGER population_identity_immutable\nBEFORE UPDATE OF id, division, identity_class, creation_route, created_by,\n  authority_reference, created_at ON population_identities\nBEGIN\n  SELECT RAISE(ABORT, 'identity creation record is immutable');\nEND;\nCREATE TRIGGER population_no_terminal_rewrite\nBEFORE UPDATE OF terminal_at, terminal_reason, terminal_by, terminal_reference\nON population_identities\nWHEN OLD.terminal_at IS NOT NULL\nBEGIN\n  SELECT RAISE(ABORT, 'terminal state is final');\nEND;\nCREATE TRIGGER population_events_no_update\nBEFORE UPDATE ON population_events\nBEGIN\n  SELECT RAISE(ABORT, 'population events are append-only');\nEND;\nCREATE TRIGGER population_events_no_delete\nBEFORE DELETE ON population_events\nBEGIN\n  SELECT RAISE(ABORT, 'population events are append-only');\nEND;\nCREATE TRIGGER impeachment_events_no_update BEFORE UPDATE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_delete BEFORE DELETE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_replace BEFORE INSERT ON impeachment_events\n        WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_update BEFORE UPDATE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_delete BEFORE DELETE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_replace BEFORE INSERT ON impeachment_commands\n        WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_update BEFORE UPDATE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_delete BEFORE DELETE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_replace BEFORE INSERT ON impeachment_sources\n        WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_event_key BEFORE INSERT ON impeachment_events\n      WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE stream=NEW.stream AND version=NEW.version)\n      BEGIN SELECT RAISE(ABORT,'duplicate event'); END;\nCREATE TRIGGER impeachment_command_key BEFORE INSERT ON impeachment_commands\n      WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE stream=NEW.stream AND command_id=NEW.command_id)\n      BEGIN SELECT RAISE(ABORT,'duplicate command'); END;\nCREATE TRIGGER impeachment_source_key BEFORE INSERT ON impeachment_sources\n      WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE scope=NEW.scope AND (version=NEW.version OR snapshot_id=NEW.snapshot_id))\n      BEGIN SELECT RAISE(ABORT,'duplicate source'); END;\nDELETE FROM \"sqlite_sequence\";\nINSERT INTO \"sqlite_sequence\" VALUES('population_events',7);\nCOMMIT;\n",
+ "commands": [
+  {
+   "command": {
+    "type": "ELIGIBILITY",
+    "commandId": "batch-0",
+    "expectedVersion": 0,
+    "commands": [
+     {
+      "type": "IDENTITY_REGISTERED",
+      "identityId": "p1",
+      "effectiveAt": "2026-01-01T00:00:00.000Z"
+     },
+     {
+      "type": "IDENTITY_REGISTERED",
+      "identityId": "p2",
+      "effectiveAt": "2026-01-01T00:00:00.000Z"
+     },
+     {
+      "type": "IDENTITY_REGISTERED",
+      "identityId": "p3",
+      "effectiveAt": "2026-01-01T00:00:00.000Z"
+     },
+     {
+      "type": "IDENTITY_REGISTERED",
+      "identityId": "p4",
+      "effectiveAt": "2026-01-01T00:00:00.000Z"
+     },
+     {
+      "type": "IDENTITY_REGISTERED",
+      "identityId": "p5",
+      "effectiveAt": "2026-01-01T00:00:00.000Z"
+     },
+     {
+      "type": "IDENTITY_REGISTERED",
+      "identityId": "p6",
+      "effectiveAt": "2026-01-01T00:00:00.000Z"
+     }
+    ]
+   },
+   "principal": {
+    "id": "clerk"
+   },
+   "response": [
+    {
+     "type": "ELIGIBILITY_COMMANDS",
+     "commands": [
+      {
+       "type": "IDENTITY_REGISTERED",
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p1"
+      },
+      {
+       "type": "IDENTITY_REGISTERED",
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p2"
+      },
+      {
+       "type": "IDENTITY_REGISTERED",
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p3"
+      },
+      {
+       "type": "IDENTITY_REGISTERED",
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p4"
+      },
+      {
+       "type": "IDENTITY_REGISTERED",
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p5"
+      },
+      {
+       "type": "IDENTITY_REGISTERED",
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p6"
+      }
+     ],
+     "actorId": "clerk",
+     "commandId": "batch-0",
+     "recordedAt": "2026-12-12T04:45:44.927Z",
+     "version": 1
+    }
+   ]
+  },
+  {
+   "command": {
+    "type": "ELIGIBILITY",
+    "commandId": "batch-1",
+    "expectedVersion": 1,
+    "commands": [
+     {
+      "type": "ALLEGATION_RECORDED",
+      "identityId": "p2",
+      "allegationId": "a-1",
+      "effectiveAt": "2026-01-02T00:00:00.000Z"
+     },
+     {
+      "type": "FORMAL_PROCEEDING_OPENED",
+      "identityId": "p3",
+      "proceedingId": "f-1",
+      "effectiveAt": "2026-01-02T00:00:00.000Z"
+     }
+    ]
+   },
+   "principal": {
+    "id": "clerk"
+   },
+   "response": [
+    {
+     "actorId": "clerk",
+     "commandId": "batch-0",
+     "commands": [
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p1",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p2",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p3",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p4",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p5",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p6",
+       "type": "IDENTITY_REGISTERED"
+      }
+     ],
+     "recordedAt": "2026-12-12T04:45:44.927Z",
+     "type": "ELIGIBILITY_COMMANDS",
+     "version": 1
+    },
+    {
+     "type": "ELIGIBILITY_COMMANDS",
+     "commands": [
+      {
+       "type": "ALLEGATION_RECORDED",
+       "effectiveAt": "2026-01-02T00:00:00.000Z",
+       "identityId": "p2",
+       "allegationId": "a-1"
+      },
+      {
+       "type": "FORMAL_PROCEEDING_OPENED",
+       "effectiveAt": "2026-01-02T00:00:00.000Z",
+       "identityId": "p3",
+       "proceedingId": "f-1"
+      }
+     ],
+     "actorId": "clerk",
+     "commandId": "batch-1",
+     "recordedAt": "2026-12-12T04:45:44.930Z",
+     "version": 2
+    }
+   ]
+  },
+  {
+   "command": {
+    "type": "ELIGIBILITY",
+    "commandId": "batch-2",
+    "expectedVersion": 2,
+    "commands": [
+     {
+      "type": "C4_CREATION_EVENT_OPEN",
+      "affectedIdentityIds": [
+       "p4",
+       "p5"
+      ],
+      "proceedingId": "c4-1",
+      "effectiveAt": "2026-01-03T00:00:00.000Z",
+      "authentication": {
+       "authorityId": "forged"
+      }
+     }
+    ]
+   },
+   "principal": {
+    "id": "court"
+   },
+   "response": [
+    {
+     "actorId": "clerk",
+     "commandId": "batch-0",
+     "commands": [
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p1",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p2",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p3",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p4",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p5",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p6",
+       "type": "IDENTITY_REGISTERED"
+      }
+     ],
+     "recordedAt": "2026-12-12T04:45:44.927Z",
+     "type": "ELIGIBILITY_COMMANDS",
+     "version": 1
+    },
+    {
+     "actorId": "clerk",
+     "commandId": "batch-1",
+     "commands": [
+      {
+       "allegationId": "a-1",
+       "effectiveAt": "2026-01-02T00:00:00.000Z",
+       "identityId": "p2",
+       "type": "ALLEGATION_RECORDED"
+      },
+      {
+       "effectiveAt": "2026-01-02T00:00:00.000Z",
+       "identityId": "p3",
+       "proceedingId": "f-1",
+       "type": "FORMAL_PROCEEDING_OPENED"
+      }
+     ],
+     "recordedAt": "2026-12-12T04:45:44.930Z",
+     "type": "ELIGIBILITY_COMMANDS",
+     "version": 2
+    },
+    {
+     "type": "ELIGIBILITY_COMMANDS",
+     "commands": [
+      {
+       "type": "C4_CREATION_EVENT_OPEN",
+       "effectiveAt": "2026-01-03T00:00:00.000Z",
+       "affectedIdentityIds": [
+        "p4",
+        "p5"
+       ],
+       "proceedingId": "c4-1",
+       "authentication": {
+        "authorityId": "court"
+       }
+      }
+     ],
+     "actorId": "court",
+     "commandId": "batch-2",
+     "recordedAt": "2026-12-12T04:45:44.933Z",
+     "version": 3
+    }
+   ]
+  },
+  {
+   "command": {
+    "type": "ELIGIBILITY",
+    "commandId": "batch-3",
+    "expectedVersion": 3,
+    "commands": [
+     {
+      "type": "FELONY_CONVICTION_ENTERED",
+      "identityId": "p1",
+      "convictionId": "v-1",
+      "effectiveAt": "2026-01-04T00:00:00.000Z"
+     },
+     {
+      "type": "FORMAL_PROCEEDING_OPENED",
+      "identityId": "p2",
+      "proceedingId": "f-2",
+      "effectiveAt": "2026-01-04T00:00:00.000Z"
+     },
+     {
+      "type": "FORMAL_PROCEEDING_CLOSED",
+      "identityId": "p2",
+      "proceedingId": "f-2",
+      "effectiveAt": "2026-01-04T00:00:00.000Z"
+     }
+    ]
+   },
+   "principal": {
+    "id": "clerk"
+   },
+   "response": [
+    {
+     "actorId": "clerk",
+     "commandId": "batch-0",
+     "commands": [
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p1",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p2",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p3",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p4",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p5",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p6",
+       "type": "IDENTITY_REGISTERED"
+      }
+     ],
+     "recordedAt": "2026-12-12T04:45:44.927Z",
+     "type": "ELIGIBILITY_COMMANDS",
+     "version": 1
+    },
+    {
+     "actorId": "clerk",
+     "commandId": "batch-1",
+     "commands": [
+      {
+       "allegationId": "a-1",
+       "effectiveAt": "2026-01-02T00:00:00.000Z",
+       "identityId": "p2",
+       "type": "ALLEGATION_RECORDED"
+      },
+      {
+       "effectiveAt": "2026-01-02T00:00:00.000Z",
+       "identityId": "p3",
+       "proceedingId": "f-1",
+       "type": "FORMAL_PROCEEDING_OPENED"
+      }
+     ],
+     "recordedAt": "2026-12-12T04:45:44.930Z",
+     "type": "ELIGIBILITY_COMMANDS",
+     "version": 2
+    },
+    {
+     "actorId": "court",
+     "commandId": "batch-2",
+     "commands": [
+      {
+       "affectedIdentityIds": [
+        "p4",
+        "p5"
+       ],
+       "authentication": {
+        "authorityId": "court"
+       },
+       "effectiveAt": "2026-01-03T00:00:00.000Z",
+       "proceedingId": "c4-1",
+       "type": "C4_CREATION_EVENT_OPEN"
+      }
+     ],
+     "recordedAt": "2026-12-12T04:45:44.933Z",
+     "type": "ELIGIBILITY_COMMANDS",
+     "version": 3
+    },
+    {
+     "type": "ELIGIBILITY_COMMANDS",
+     "commands": [
+      {
+       "type": "FELONY_CONVICTION_ENTERED",
+       "effectiveAt": "2026-01-04T00:00:00.000Z",
+       "identityId": "p1",
+       "convictionId": "v-1"
+      },
+      {
+       "type": "FORMAL_PROCEEDING_OPENED",
+       "effectiveAt": "2026-01-04T00:00:00.000Z",
+       "identityId": "p2",
+       "proceedingId": "f-2"
+      },
+      {
+       "type": "FORMAL_PROCEEDING_CLOSED",
+       "effectiveAt": "2026-01-04T00:00:00.000Z",
+       "identityId": "p2",
+       "proceedingId": "f-2"
+      }
+     ],
+     "actorId": "clerk",
+     "commandId": "batch-3",
+     "recordedAt": "2026-12-12T04:45:44.936Z",
+     "version": 4
+    }
+   ]
+  },
+  {
+   "command": {
+    "type": "ELIGIBILITY",
+    "commandId": "batch-4",
+    "expectedVersion": 4,
+    "commands": [
+     {
+      "type": "C4_RESTRICTION_CLOSED",
+      "identityId": "p5",
+      "proceedingId": "c4-1",
+      "effectiveAt": "2026-01-05T00:00:00.000Z"
+     },
+     {
+      "type": "DEATH_RECORDED",
+      "identityId": "p6",
+      "effectiveAt": "2026-01-05T00:00:00.000Z"
+     }
+    ]
+   },
+   "principal": {
+    "id": "clerk"
+   },
+   "response": [
+    {
+     "actorId": "clerk",
+     "commandId": "batch-0",
+     "commands": [
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p1",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p2",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p3",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p4",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p5",
+       "type": "IDENTITY_REGISTERED"
+      },
+      {
+       "effectiveAt": "2026-01-01T00:00:00.000Z",
+       "identityId": "p6",
+       "type": "IDENTITY_REGISTERED"
+      }
+     ],
+     "recordedAt": "2026-12-12T04:45:44.927Z",
+     "type": "ELIGIBILITY_COMMANDS",
+     "version": 1
+    },
+    {
+     "actorId": "clerk",
+     "commandId": "batch-1",
+     "commands": [
+      {
+       "allegationId": "a-1",
+       "effectiveAt": "2026-01-02T00:00:00.000Z",
+       "identityId": "p2",
+       "type": "ALLEGATION_RECORDED"
+      },
+      {
+       "effectiveAt": "2026-01-02T00:00:00.000Z",
+       "identityId": "p3",
+       "proceedingId": "f-1",
+       "type": "FORMAL_PROCEEDING_OPENED"
+      }
+     ],
+     "recordedAt": "2026-12-12T04:45:44.930Z",
+     "type": "ELIGIBILITY_COMMANDS",
+     "version": 2
+    },
+    {
+     "actorId": "court",
+     "commandId": "batch-2",
+     "commands": [
+      {
+       "affectedIdentityIds": [
+        "p4",
+        "p5"
+       ],
+       "authentication": {
+        "authorityId": "court"
+       },
+       "effectiveAt": "2026-01-03T00:00:00.000Z",
+       "proceedingId": "c4-1",
+       "type": "C4_CREATION_EVENT_OPEN"
+      }
+     ],
+     "recordedAt": "2026-12-12T04:45:44.933Z",
+     "type": "ELIGIBILITY_COMMANDS",
+     "version": 3
+    },
+    {
+     "actorId": "clerk",
+     "commandId": "batch-3",
+     "commands": [
+      {
+       "convictionId": "v-1",
+       "effectiveAt": "2026-01-04T00:00:00.000Z",
+       "identityId": "p1",
+       "type": "FELONY_CONVICTION_ENTERED"
+      },
+      {
+       "effectiveAt": "2026-01-04T00:00:00.000Z",
+       "identityId": "p2",
+       "proceedingId": "f-2",
+       "type": "FORMAL_PROCEEDING_OPENED"
+      },
+      {
+       "effectiveAt": "2026-01-04T00:00:00.000Z",
+       "identityId": "p2",
+       "proceedingId": "f-2",
+       "type": "FORMAL_PROCEEDING_CLOSED"
+      }
+     ],
+     "recordedAt": "2026-12-12T04:45:44.936Z",
+     "type": "ELIGIBILITY_COMMANDS",
+     "version": 4
+    },
+    {
+     "type": "ELIGIBILITY_COMMANDS",
+     "commands": [
+      {
+       "type": "C4_RESTRICTION_CLOSED",
+       "effectiveAt": "2026-01-05T00:00:00.000Z",
+       "identityId": "p5",
+       "proceedingId": "c4-1"
+      },
+      {
+       "type": "DEATH_RECORDED",
+       "effectiveAt": "2026-01-05T00:00:00.000Z",
+       "identityId": "p6"
+      }
+     ],
+     "actorId": "clerk",
+     "commandId": "batch-4",
+     "recordedAt": "2026-12-12T04:45:44.937Z",
+     "version": 5
+    }
+   ]
+  }
+ ],
+ "captured": [
+  {
+   "name": "plain role metadata",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": 1,
+   "rulesetVersion": "r1",
+   "expected": {
+    "ok": {
+     "eligibility": {
+      "authoritySources": {
+       "eligibility": {
+        "snapshotId": "eligibility:14",
+        "version": 14
+       },
+       "population": {
+        "snapshotId": "population:7",
+        "version": 7
+       },
+       "roleMetadata": {
+        "digest": "c7707d50a231da6b3395979a9353080e21aa97a6de65ffde4d1df6adb5971a16",
+        "snapshotId": "roleMetadata:1",
+        "version": 1
+       }
+      },
+      "authorityVersions": {
+       "eligibility": 14,
+       "population": 7,
+       "roleMetadata": 1
+      },
+      "populationVersion": 22,
+      "roleEligibility": [
+       {
+        "accusation": false,
+        "identityId": "p1",
+        "reasonCodes": [
+         "PERMANENT_FELONY_BAR"
+        ],
+        "reasonSourceEventIds": {
+         "PERMANENT_FELONY_BAR": "eligibility-event:10"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:10",
+         "trial": "eligibility-event:10"
+        },
+        "trial": false
+       },
+       {
+        "accusation": true,
+        "identityId": "p2",
+        "reasonCodes": [],
+        "reasonSourceEventIds": {},
+        "sourceEventIds": {},
+        "trial": true
+       },
+       {
+        "accusation": false,
+        "identityId": "p3",
+        "reasonCodes": [
+         "FORMAL_PROCEEDING"
+        ],
+        "reasonSourceEventIds": {
+         "FORMAL_PROCEEDING": "eligibility-event:8"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:8",
+         "trial": "eligibility-event:8"
+        },
+        "trial": false
+       },
+       {
+        "accusation": false,
+        "identityId": "p4",
+        "reasonCodes": [
+         "C4_TEMPORARY_RESTRICTION"
+        ],
+        "reasonSourceEventIds": {
+         "C4_TEMPORARY_RESTRICTION": "eligibility-event:9"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:9",
+         "trial": "eligibility-event:9"
+        },
+        "trial": false
+       },
+       {
+        "accusation": true,
+        "identityId": "p5",
+        "reasonCodes": [],
+        "reasonSourceEventIds": {},
+        "sourceEventIds": {},
+        "trial": true
+       },
+       {
+        "accusation": false,
+        "identityId": "p6",
+        "reasonCodes": [
+         "DECEASED"
+        ],
+        "reasonSourceEventIds": {
+         "DECEASED": "eligibility-event:14"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:14",
+         "trial": "eligibility-event:14"
+        },
+        "trial": false
+       }
+      ],
+      "rulesetVersion": "r1",
+      "snapshotId": "eligibility:p7.e14.r1",
+      "validReasonCodes": [
+       "DECEASED",
+       "CAPITAL_TERMINATED",
+       "PERMANENT_FELONY_BAR",
+       "FORMAL_PROCEEDING",
+       "C4_TEMPORARY_RESTRICTION"
+      ],
+      "version": 22
+     },
+     "population": {
+      "authoritySources": {
+       "eligibility": {
+        "snapshotId": "eligibility:14",
+        "version": 14
+       },
+       "population": {
+        "snapshotId": "population:7",
+        "version": 7
+       },
+       "roleMetadata": {
+        "digest": "8e19a77d7b90d7128f1de47b1b802133b78d6884cf4181fb48494be749a8a2fd",
+        "snapshotId": "roleMetadata:1",
+        "version": 1
+       }
+      },
+      "authorityVersions": {
+       "eligibility": 14,
+       "population": 7,
+       "roleMetadata": 1
+      },
+      "identities": [
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": true,
+        "divisionId": "d1",
+        "identityId": "p1",
+        "jailed": false,
+        "sourceEventIds": {
+         "disenfranchised": "eligibility-event:10"
+        },
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p2",
+        "jailed": false,
+        "sourceEventIds": {},
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p3",
+        "jailed": false,
+        "sourceEventIds": {},
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p4",
+        "jailed": false,
+        "sourceEventIds": {},
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p5",
+        "jailed": false,
+        "sourceEventIds": {},
+        "willing": true
+       },
+       {
+        "alive": false,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d2",
+        "identityId": "p6",
+        "jailed": false,
+        "sourceEventIds": {
+         "alive": "population-event:7"
+        },
+        "willing": true
+       }
+      ],
+      "snapshotId": "population:p7.e14.r1",
+      "version": 22
+     }
+    }
+   }
+  },
+  {
+   "name": "cited role sources",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true,
+     "sourceEventIds": {
+      "citizen": "m:1",
+      "willing": "m:2",
+      "jailed": "m:3",
+      "accusation": "m:4",
+      "trial": "m:5"
+     }
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true,
+     "sourceEventIds": {
+      "citizen": "m:6",
+      "accusation": 7,
+      "trial": null
+     }
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true,
+     "sourceEventIds": null
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true,
+     "sourceEventIds": "text"
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": 3,
+   "rulesetVersion": "r2",
+   "expected": {
+    "ok": {
+     "eligibility": {
+      "authoritySources": {
+       "eligibility": {
+        "snapshotId": "eligibility:14",
+        "version": 14
+       },
+       "population": {
+        "snapshotId": "population:7",
+        "version": 7
+       },
+       "roleMetadata": {
+        "digest": "9c7ea6a34bc5936bf0a7e5a1f8e73fa9ddf7c536f11af0bf8aa62534ade74734",
+        "snapshotId": "roleMetadata:3",
+        "version": 3
+       }
+      },
+      "authorityVersions": {
+       "eligibility": 14,
+       "population": 7,
+       "roleMetadata": 3
+      },
+      "populationVersion": 24,
+      "roleEligibility": [
+       {
+        "accusation": false,
+        "identityId": "p1",
+        "reasonCodes": [
+         "PERMANENT_FELONY_BAR"
+        ],
+        "reasonSourceEventIds": {
+         "PERMANENT_FELONY_BAR": "eligibility-event:10"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:10",
+         "trial": "eligibility-event:10"
+        },
+        "trial": false
+       },
+       {
+        "accusation": true,
+        "identityId": "p2",
+        "reasonCodes": [],
+        "reasonSourceEventIds": {},
+        "sourceEventIds": {},
+        "trial": true
+       },
+       {
+        "accusation": false,
+        "identityId": "p3",
+        "reasonCodes": [
+         "FORMAL_PROCEEDING"
+        ],
+        "reasonSourceEventIds": {
+         "FORMAL_PROCEEDING": "eligibility-event:8"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:8",
+         "trial": "eligibility-event:8"
+        },
+        "trial": false
+       },
+       {
+        "accusation": false,
+        "identityId": "p4",
+        "reasonCodes": [
+         "C4_TEMPORARY_RESTRICTION"
+        ],
+        "reasonSourceEventIds": {
+         "C4_TEMPORARY_RESTRICTION": "eligibility-event:9"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:9",
+         "trial": "eligibility-event:9"
+        },
+        "trial": false
+       },
+       {
+        "accusation": true,
+        "identityId": "p5",
+        "reasonCodes": [],
+        "reasonSourceEventIds": {},
+        "sourceEventIds": {},
+        "trial": true
+       },
+       {
+        "accusation": false,
+        "identityId": "p6",
+        "reasonCodes": [
+         "DECEASED"
+        ],
+        "reasonSourceEventIds": {
+         "DECEASED": "eligibility-event:14"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:14",
+         "trial": "eligibility-event:14"
+        },
+        "trial": false
+       }
+      ],
+      "rulesetVersion": "r2",
+      "snapshotId": "eligibility:p7.e14.r3",
+      "validReasonCodes": [
+       "DECEASED",
+       "CAPITAL_TERMINATED",
+       "PERMANENT_FELONY_BAR",
+       "FORMAL_PROCEEDING",
+       "C4_TEMPORARY_RESTRICTION"
+      ],
+      "version": 24
+     },
+     "population": {
+      "authoritySources": {
+       "eligibility": {
+        "snapshotId": "eligibility:14",
+        "version": 14
+       },
+       "population": {
+        "snapshotId": "population:7",
+        "version": 7
+       },
+       "roleMetadata": {
+        "digest": "926a1cbc9131da2c08bdf3c7959a7109149f52b034985bfa921ac675fdcea91a",
+        "snapshotId": "roleMetadata:3",
+        "version": 3
+       }
+      },
+      "authorityVersions": {
+       "eligibility": 14,
+       "population": 7,
+       "roleMetadata": 3
+      },
+      "identities": [
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": true,
+        "divisionId": "d1",
+        "identityId": "p1",
+        "jailed": false,
+        "sourceEventIds": {
+         "citizen": "m:1",
+         "disenfranchised": "eligibility-event:10",
+         "jailed": "m:3",
+         "willing": "m:2"
+        },
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p2",
+        "jailed": false,
+        "sourceEventIds": {
+         "citizen": "m:6"
+        },
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p3",
+        "jailed": false,
+        "sourceEventIds": {},
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p4",
+        "jailed": false,
+        "sourceEventIds": {},
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p5",
+        "jailed": false,
+        "sourceEventIds": {},
+        "willing": true
+       },
+       {
+        "alive": false,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d2",
+        "identityId": "p6",
+        "jailed": false,
+        "sourceEventIds": {
+         "alive": "population-event:7"
+        },
+        "willing": true
+       }
+      ],
+      "snapshotId": "population:p7.e14.r3",
+      "version": 24
+     }
+    }
+   }
+  },
+  {
+   "name": "role flags false",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": false,
+     "trial": true,
+     "sourceEventIds": {
+      "accusation": "role:p2"
+     }
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": false
+    },
+    {
+     "identityId": "p4",
+     "citizen": false,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": false,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": 2,
+   "rulesetVersion": "r1",
+   "expected": {
+    "ok": {
+     "eligibility": {
+      "authoritySources": {
+       "eligibility": {
+        "snapshotId": "eligibility:14",
+        "version": 14
+       },
+       "population": {
+        "snapshotId": "population:7",
+        "version": 7
+       },
+       "roleMetadata": {
+        "digest": "245e5f0659d57180153e2b407f8da0e80714b02d2c5f13338a095b4ca37236fe",
+        "snapshotId": "roleMetadata:2",
+        "version": 2
+       }
+      },
+      "authorityVersions": {
+       "eligibility": 14,
+       "population": 7,
+       "roleMetadata": 2
+      },
+      "populationVersion": 23,
+      "roleEligibility": [
+       {
+        "accusation": false,
+        "identityId": "p1",
+        "reasonCodes": [
+         "PERMANENT_FELONY_BAR"
+        ],
+        "reasonSourceEventIds": {
+         "PERMANENT_FELONY_BAR": "eligibility-event:10"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:10",
+         "trial": "eligibility-event:10"
+        },
+        "trial": false
+       },
+       {
+        "accusation": false,
+        "identityId": "p2",
+        "reasonCodes": [],
+        "reasonSourceEventIds": {},
+        "sourceEventIds": {
+         "accusation": "role:p2"
+        },
+        "trial": true
+       },
+       {
+        "accusation": false,
+        "identityId": "p3",
+        "reasonCodes": [
+         "FORMAL_PROCEEDING"
+        ],
+        "reasonSourceEventIds": {
+         "FORMAL_PROCEEDING": "eligibility-event:8"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:8"
+        },
+        "trial": false
+       },
+       {
+        "accusation": false,
+        "identityId": "p4",
+        "reasonCodes": [
+         "C4_TEMPORARY_RESTRICTION"
+        ],
+        "reasonSourceEventIds": {
+         "C4_TEMPORARY_RESTRICTION": "eligibility-event:9"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:9",
+         "trial": "eligibility-event:9"
+        },
+        "trial": false
+       },
+       {
+        "accusation": true,
+        "identityId": "p5",
+        "reasonCodes": [],
+        "reasonSourceEventIds": {},
+        "sourceEventIds": {},
+        "trial": true
+       },
+       {
+        "accusation": false,
+        "identityId": "p6",
+        "reasonCodes": [
+         "DECEASED"
+        ],
+        "reasonSourceEventIds": {
+         "DECEASED": "eligibility-event:14"
+        },
+        "sourceEventIds": {
+         "accusation": "eligibility-event:14",
+         "trial": "eligibility-event:14"
+        },
+        "trial": false
+       }
+      ],
+      "rulesetVersion": "r1",
+      "snapshotId": "eligibility:p7.e14.r2",
+      "validReasonCodes": [
+       "DECEASED",
+       "CAPITAL_TERMINATED",
+       "PERMANENT_FELONY_BAR",
+       "FORMAL_PROCEEDING",
+       "C4_TEMPORARY_RESTRICTION"
+      ],
+      "version": 23
+     },
+     "population": {
+      "authoritySources": {
+       "eligibility": {
+        "snapshotId": "eligibility:14",
+        "version": 14
+       },
+       "population": {
+        "snapshotId": "population:7",
+        "version": 7
+       },
+       "roleMetadata": {
+        "digest": "3822e31a98e6e7c302ad2aa7485110fa046f8d3b998eddb3fbb0ec12a45e3a93",
+        "snapshotId": "roleMetadata:2",
+        "version": 2
+       }
+      },
+      "authorityVersions": {
+       "eligibility": 14,
+       "population": 7,
+       "roleMetadata": 2
+      },
+      "identities": [
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": true,
+        "divisionId": "d1",
+        "identityId": "p1",
+        "jailed": false,
+        "sourceEventIds": {
+         "disenfranchised": "eligibility-event:10"
+        },
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p2",
+        "jailed": false,
+        "sourceEventIds": {},
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p3",
+        "jailed": false,
+        "sourceEventIds": {},
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": false,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p4",
+        "jailed": false,
+        "sourceEventIds": {},
+        "willing": true
+       },
+       {
+        "alive": true,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d1",
+        "identityId": "p5",
+        "jailed": false,
+        "sourceEventIds": {},
+        "willing": false
+       },
+       {
+        "alive": false,
+        "citizen": true,
+        "disenfranchised": false,
+        "divisionId": "d2",
+        "identityId": "p6",
+        "jailed": false,
+        "sourceEventIds": {
+         "alive": "population-event:7"
+        },
+        "willing": true
+       }
+      ],
+      "snapshotId": "population:p7.e14.r2",
+      "version": 23
+     }
+    }
+   }
+  },
+  {
+   "name": "missing role version",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": {
+    "absent": true
+   },
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "MISSING_ROLE_METADATA_VERSION",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": null,
+      "snapshotIdStatus": "MISSING"
+     }
+    ]
+   }
+  },
+  {
+   "name": "negative role version",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": -1,
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "MISSING_ROLE_METADATA_VERSION",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": null,
+      "snapshotIdStatus": "MISSING"
+     }
+    ]
+   }
+  },
+  {
+   "name": "fractional role version",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": 1.5,
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "MISSING_ROLE_METADATA_VERSION",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": null,
+      "snapshotIdStatus": "MISSING"
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing ruleset",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": 1,
+   "rulesetVersion": {
+    "absent": true
+   },
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "MISSING_RULESET",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": "roleMetadata:1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "untrimmed ruleset",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": 1,
+   "rulesetVersion": " r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "MISSING_RULESET",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": "roleMetadata:1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "role metadata not a list",
+   "roleMetadata": {
+    "identityId": "p1"
+   },
+   "roleMetadataVersion": 1,
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "INCOMPLETE_ROLE_METADATA",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": "roleMetadata:1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "role metadata absent",
+   "roleMetadata": {
+    "absent": true
+   },
+   "roleMetadataVersion": 1,
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "INCOMPLETE_ROLE_METADATA",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": "roleMetadata:1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "row not an object",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    5
+   ],
+   "roleMetadataVersion": 1,
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "INVALID_ROLE_METADATA",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": "roleMetadata:1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "row without id",
+   "roleMetadata": [
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "citizen": true
+    }
+   ],
+   "roleMetadataVersion": 1,
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "INVALID_ROLE_METADATA",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": "roleMetadata:1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "duplicate row",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": 1,
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "DUPLICATE_ROLE_METADATA",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": "roleMetadata:1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "row missing",
+   "roleMetadata": [
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": 1,
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "INCOMPLETE_ROLE_METADATA",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": "roleMetadata:1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "row for unknown identity replaces one",
+   "roleMetadata": [
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "ghost",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": 1,
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "MISSING_ELIGIBILITY_IDENTITY",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": "roleMetadata:1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "flag not boolean",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": "no",
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": 1,
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "INCOMPLETE_ROLE_METADATA",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": "roleMetadata:1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "flag missing",
+   "roleMetadata": [
+    {
+     "identityId": "p1",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p2",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p3",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p4",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true
+    },
+    {
+     "identityId": "p5",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    },
+    {
+     "identityId": "p6",
+     "citizen": true,
+     "willing": true,
+     "jailed": false,
+     "accusation": true,
+     "trial": true
+    }
+   ],
+   "roleMetadataVersion": 1,
+   "rulesetVersion": "r1",
+   "expected": {
+    "error": "INPUT_DISCREPANCY",
+    "message": "INCOMPLETE_ROLE_METADATA",
+    "sources": [
+     {
+      "authority": "roleMetadata",
+      "snapshotId": "roleMetadata:1"
+     }
+    ]
+   }
+  }
+ ],
+ "states": {
+  "p1": {
+   "allegationCount": 0,
+   "at": null,
+   "eligible": false,
+   "identityId": "p1",
+   "living": true,
+   "openC4RestrictionIds": [],
+   "openFormalProceedingIds": [],
+   "permanentlyDisenfranchised": true,
+   "reason": "PERMANENT_FELONY_BAR",
+   "terminalStatus": null,
+   "version": 14
+  },
+  "p2": {
+   "allegationCount": 1,
+   "at": null,
+   "eligible": true,
+   "identityId": "p2",
+   "living": true,
+   "openC4RestrictionIds": [],
+   "openFormalProceedingIds": [],
+   "permanentlyDisenfranchised": false,
+   "reason": null,
+   "terminalStatus": null,
+   "version": 14
+  },
+  "p3": {
+   "allegationCount": 0,
+   "at": null,
+   "eligible": false,
+   "identityId": "p3",
+   "living": true,
+   "openC4RestrictionIds": [],
+   "openFormalProceedingIds": [
+    "f-1"
+   ],
+   "permanentlyDisenfranchised": false,
+   "reason": "FORMAL_PROCEEDING",
+   "terminalStatus": null,
+   "version": 14
+  },
+  "p4": {
+   "allegationCount": 0,
+   "at": null,
+   "eligible": false,
+   "identityId": "p4",
+   "living": true,
+   "openC4RestrictionIds": [
+    "c4-1"
+   ],
+   "openFormalProceedingIds": [],
+   "permanentlyDisenfranchised": false,
+   "reason": "C4_TEMPORARY_RESTRICTION",
+   "terminalStatus": null,
+   "version": 14
+  },
+  "p5": {
+   "allegationCount": 0,
+   "at": null,
+   "eligible": true,
+   "identityId": "p5",
+   "living": true,
+   "openC4RestrictionIds": [],
+   "openFormalProceedingIds": [],
+   "permanentlyDisenfranchised": false,
+   "reason": null,
+   "terminalStatus": null,
+   "version": 14
+  },
+  "p6": {
+   "allegationCount": 0,
+   "at": null,
+   "eligible": false,
+   "identityId": "p6",
+   "living": false,
+   "openC4RestrictionIds": [],
+   "openFormalProceedingIds": [],
+   "permanentlyDisenfranchised": false,
+   "reason": "DECEASED",
+   "terminalStatus": "DECEASED",
+   "version": 14
+  }
+ },
+ "log": [
+  {
+   "effectiveAt": "2026-01-01T00:00:00.000Z",
+   "identityId": "p1",
+   "recordedAt": "2026-12-12T04:45:44.927Z",
+   "type": "IDENTITY_REGISTERED",
+   "version": 1
+  },
+  {
+   "effectiveAt": "2026-01-01T00:00:00.000Z",
+   "identityId": "p2",
+   "recordedAt": "2026-12-12T04:45:44.927Z",
+   "type": "IDENTITY_REGISTERED",
+   "version": 2
+  },
+  {
+   "effectiveAt": "2026-01-01T00:00:00.000Z",
+   "identityId": "p3",
+   "recordedAt": "2026-12-12T04:45:44.927Z",
+   "type": "IDENTITY_REGISTERED",
+   "version": 3
+  },
+  {
+   "effectiveAt": "2026-01-01T00:00:00.000Z",
+   "identityId": "p4",
+   "recordedAt": "2026-12-12T04:45:44.927Z",
+   "type": "IDENTITY_REGISTERED",
+   "version": 4
+  },
+  {
+   "effectiveAt": "2026-01-01T00:00:00.000Z",
+   "identityId": "p5",
+   "recordedAt": "2026-12-12T04:45:44.927Z",
+   "type": "IDENTITY_REGISTERED",
+   "version": 5
+  },
+  {
+   "effectiveAt": "2026-01-01T00:00:00.000Z",
+   "identityId": "p6",
+   "recordedAt": "2026-12-12T04:45:44.927Z",
+   "type": "IDENTITY_REGISTERED",
+   "version": 6
+  },
+  {
+   "allegationId": "a-1",
+   "effectiveAt": "2026-01-02T00:00:00.000Z",
+   "identityId": "p2",
+   "recordedAt": "2026-12-12T04:45:44.930Z",
+   "type": "ALLEGATION_RECORDED",
+   "version": 7
+  },
+  {
+   "effectiveAt": "2026-01-02T00:00:00.000Z",
+   "identityId": "p3",
+   "proceedingId": "f-1",
+   "recordedAt": "2026-12-12T04:45:44.930Z",
+   "type": "FORMAL_PROCEEDING_OPENED",
+   "version": 8
+  },
+  {
+   "affectedIdentityIds": [
+    "p4",
+    "p5"
+   ],
+   "authentication": {
+    "authorityId": "court"
+   },
+   "effectiveAt": "2026-01-03T00:00:00.000Z",
+   "proceedingId": "c4-1",
+   "recordedAt": "2026-12-12T04:45:44.933Z",
+   "type": "C4_CREATION_EVENT_OPEN",
+   "version": 9
+  },
+  {
+   "convictionId": "v-1",
+   "effectiveAt": "2026-01-04T00:00:00.000Z",
+   "identityId": "p1",
+   "recordedAt": "2026-12-12T04:45:44.936Z",
+   "type": "FELONY_CONVICTION_ENTERED",
+   "version": 10
+  },
+  {
+   "effectiveAt": "2026-01-04T00:00:00.000Z",
+   "identityId": "p2",
+   "proceedingId": "f-2",
+   "recordedAt": "2026-12-12T04:45:44.936Z",
+   "type": "FORMAL_PROCEEDING_OPENED",
+   "version": 11
+  },
+  {
+   "effectiveAt": "2026-01-04T00:00:00.000Z",
+   "identityId": "p2",
+   "proceedingId": "f-2",
+   "recordedAt": "2026-12-12T04:45:44.936Z",
+   "type": "FORMAL_PROCEEDING_CLOSED",
+   "version": 12
+  },
+  {
+   "effectiveAt": "2026-01-05T00:00:00.000Z",
+   "identityId": "p5",
+   "proceedingId": "c4-1",
+   "recordedAt": "2026-12-12T04:45:44.937Z",
+   "type": "C4_RESTRICTION_CLOSED",
+   "version": 13
+  },
+  {
+   "effectiveAt": "2026-01-05T00:00:00.000Z",
+   "identityId": "p6",
+   "recordedAt": "2026-12-12T04:45:44.937Z",
+   "type": "DEATH_RECORDED",
+   "version": 14
+  }
+ ],
+ "version": 14
+}
