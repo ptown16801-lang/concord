@@ -268,8 +268,22 @@ class ImpeachmentStorePortTest(StoreCase):
             self.store.remember_source("scope", {"snapshotId": 10**309, "version": 1})
         self.assertEqual(caught.exception.message, "INVALID_SNAPSHOT_ID")
         self.assertEqual(self.rows("impeachment_sources"), [])
+        with self.assertRaises(BootstrapImpeachmentError) as caught:
+            self.store.remember_source("scope", {"snapshotId": "x" + chr(0xD800), "version": 1})
+        self.assertEqual(caught.exception.message, "INVALID_SNAPSHOT_ID")
+        self.assertEqual(self.rows("impeachment_sources"), [])
         self.store.close()
         self.store.close()
+
+    def test_a_transaction_the_caller_opened_is_left_alone(self):
+        self.store.database.execute("BEGIN")
+        self.store.remember_source("scope", {"snapshotId": "x:1", "version": 1})
+        with self.assertRaises(sqlite3.OperationalError):
+            self.store.transact({"stream": "s", "commandId": "c", "expectedVersion": 0}, CLERK, one("A"))
+        self.assertTrue(self.store.database.in_transaction)
+        self.store.database.execute("COMMIT")
+        self.assertEqual(len(self.rows("impeachment_sources")), 1)
+        self.assertEqual(self.store.load("s"), [])
 
     def test_only_a_durable_file_is_accepted(self):
         self.assertEqual(self.code(lambda: ImpeachmentStore(":memory:")), "DURABLE_STORE_REQUIRED")

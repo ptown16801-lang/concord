@@ -26,10 +26,14 @@ Deliberate differences from the JavaScript version:
 * A name holding half of a surrogate pair is refused as ``INVALID_IDENTIFIER``.
   Node stores every such name as the same replacement character, so a stream
   the JavaScript created that way cannot be read or replayed here.
+* A snapshot ID holding half of a surrogate pair is refused as a discrepancy,
+  ``INVALID_SNAPSHOT_ID``, and nothing is stored. JavaScript stored it under
+  the replacement character.
 * ``close`` may be called twice. JavaScript raised an error the second time.
 * The limits of ``canonical`` apply to everything journaled (see
   ``bootstrap_impeachment``). A stream holding a JavaScript event nested more
-  than 64 levels deep can be read but not extended.
+  than 62 levels deep can be read but not extended (the recorded answer adds
+  two levels around each event's fields).
 * A wrong kind of argument raises ``TypeError``; a database refusal raises
   ``sqlite3.Error``. Error wording is not part of the contract; codes are.
 
@@ -201,6 +205,8 @@ class ImpeachmentStore:
         command_id: str,
         request_digest: str,
     ) -> list:
+        # A transaction the caller opened on this connection is not ours to undo.
+        callers_own = self.database.in_transaction
         try:
             self.database.execute("BEGIN IMMEDIATE")
             prior = self.database.execute(
@@ -249,6 +255,8 @@ class ImpeachmentStore:
             # A failed statement can already have ended the transaction; rolling back
             # twice must not hide the original error. If an interrupt lands before the
             # rollback, the next transact undoes the leftover first.
+            if callers_own:
+                raise
             self._unfinished = True
             if self.database.in_transaction:
                 self.database.execute("ROLLBACK")
