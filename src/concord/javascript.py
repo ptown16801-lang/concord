@@ -10,6 +10,8 @@ import json
 import re
 from decimal import Decimal
 
+from concord.validation import MAX_SAFE_INTEGER
+
 _SURROGATE = re.compile(f"[{chr(0xD800)}-{chr(0xDFFF)}]")
 
 
@@ -48,3 +50,23 @@ def javascript_string(value: str) -> str:
     joined = str.encode(value, "utf-16-le", "surrogatepass").decode("utf-16-le", "surrogatepass")
     text = json.dumps(joined, ensure_ascii=False)
     return _SURROGATE.sub(lambda found: f"\\u{ord(found.group()):04x}", text)
+
+
+def parse_whole_number(text: str) -> int | float:
+    """Read a stored whole number as JavaScript would: exactly, or as the nearest decimal."""
+    if text == "-0":
+        return -0.0
+    if len(text) <= 17:
+        number = int(text)
+        if -MAX_SAFE_INTEGER <= number <= MAX_SAFE_INTEGER:
+            return number
+    return float(text)
+
+
+def parse_json(text: str) -> object:
+    """Read JSON text as JavaScript's ``JSON.parse`` would: no NaN or Infinity, numbers as JavaScript holds them."""
+
+    def refuse(name: str) -> object:
+        raise ValueError(f"{name} is not JSON")
+
+    return json.loads(text, parse_int=parse_whole_number, parse_constant=refuse)
