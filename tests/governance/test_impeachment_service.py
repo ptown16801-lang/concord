@@ -14,6 +14,7 @@ the snapshot sources, ballots and evidence adapters, and the helpers the later
 parts of the port use.
 """
 
+import asyncio
 import copy
 import hashlib
 import hmac
@@ -78,7 +79,7 @@ def command_authenticator(principals):
             expected = _signature(authority[0], command)
         except BootstrapImpeachmentError:
             fail("UNAUTHORIZED")
-        if not isinstance(signature, str) or not hmac.compare_digest(signature, expected):
+        if not isinstance(signature, str) or not signature.isascii() or not hmac.compare_digest(signature, expected):
             fail("UNAUTHORIZED")
         return {"id": name}
 
@@ -511,7 +512,7 @@ class ImpeachmentServicePortTest(ServiceCase):
         with self.assertRaisesRegex(RuntimeError, "crashed"):
             crashing.execute({"type": "READ", "caseId": "case", "commandId": "c"}, {})
 
-    def test_an_awaitable_principal_is_refused_and_closed(self):
+    def test_an_awaitable_principal_is_refused_without_running_it(self):
         async def principal():
             return {"id": "clerk"}
 
@@ -528,23 +529,45 @@ class ImpeachmentServicePortTest(ServiceCase):
         self.assertIsNone(made[0].cr_frame)  # closed, never run
         self.assertEqual(f.store.load("case:case"), [])
 
+        # Any other awaitable is refused without being touched: not closed, not run.
+        touched = []
+
         class Unclosable:
             def __await__(self):
                 yield
 
             def close(self):
-                raise RuntimeError("close failed")
+                touched.append("close")
+
+        class CloseProperty:
+            def __await__(self):
+                yield
+
+            @property
+            def close(self):
+                touched.append("close property")
+                raise RuntimeError("close property failed")
 
         class NoClose:
             def __await__(self):
                 yield
 
-        for value in [Unclosable(), NoClose()]:
+        async def started_coroutine():
+            try:
+                await asyncio.sleep(0)
+            finally:
+                touched.append("finally")
+
+        started = started_coroutine()
+        started.send(None)
+        self.addCleanup(started.close)
+        for value in [Unclosable(), CloseProperty(), NoClose(), started]:
             with self.subTest(value=type(value).__name__):
                 refusing = BootstrapImpeachmentService(
                     event_store=f.store, authenticate=lambda c, cr, v=value: v, sources=f.sources
                 )
                 self.assertEqual(self.code(lambda s=refusing: s.execute(command, {})), "UNAUTHORIZED")
+        self.assertEqual(touched, [])
         self.assertEqual(f.store.load("case:case"), [])
 
     def test_a_principal_without_permission_is_refused_by_the_stand_in(self):
@@ -554,6 +577,16 @@ class ImpeachmentServicePortTest(ServiceCase):
         command = f.command("OPEN", accusedId="accused")
         credential = {"principalId": "reader", "signature": _signature(KEY, command)}
         self.assertEqual(self.code(lambda: service.execute(command, credential)), "UNAUTHORIZED")
+        # A permitted command with a malformed signature is refused, not an error.
+        clerk = BootstrapImpeachmentService(
+            event_store=f.store,
+            authenticate=command_authenticator({"clerk": {"key": KEY, "permissions": PERMISSIONS}}),
+            sources=f.sources,
+        )
+        for signature in ["\u00e9", "", None, 7, "fake"]:
+            with self.subTest(signature=signature):
+                odd = {"principalId": "clerk", "signature": signature}
+                self.assertEqual(self.code(lambda o=odd: clerk.execute(command, o)), "UNAUTHORIZED")
         self.assertEqual(f.store.load("case:case"), [])
 
     # --- the checks every other command passes first ------------------------------------------------------

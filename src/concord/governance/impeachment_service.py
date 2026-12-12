@@ -28,8 +28,9 @@ Deliberate differences from the JavaScript version:
 
 * ``authenticate`` is an ordinary function returning the principal, and
   ``execute`` is not asynchronous. A function that returns an awaitable is
-  refused as ``UNAUTHORIZED``; the awaitable is closed if it can be, never
-  run.
+  refused as ``UNAUTHORIZED``. The service runs none of the awaitable's code:
+  a coroutine that has not started is closed (so Python does not warn that it
+  was never awaited), and any other awaitable is left as it is.
 * A credential left out reaches ``authenticate`` as ``MISSING`` (JavaScript's
   ``undefined``); an explicit ``None`` is ``null``.
 * The adapters are objects with methods named in Python style:
@@ -46,9 +47,10 @@ Deliberate differences from the JavaScript version:
   JavaScript reported ``CASE_NOT_FOUND`` for an object without ``length`` and
   replayed text one character at a time.
 * A journal event whose ``stage`` converts to the text ``__proto__`` (the text
-  itself, or a list holding only it) is kept under that key. JavaScript changed
-  the hidden prototype of ``panels`` or ``commitments`` instead, so the event
-  did not show in the replayed state.
+  itself, or a list holding only it) is kept under that key. In JavaScript the
+  assignment can reach the inherited ``__proto__`` setter, which changes the
+  hidden prototype of ``panels`` or ``commitments`` instead, so the event need
+  not show in the replayed state.
 * ``panels`` and ``commitments`` keep their keys in the order the events added
   them. JavaScript lists keys that look like array indexes (a stage of ``1`` or
   ``"2"``) first, in numeric order. Only the order of iteration differs.
@@ -61,9 +63,9 @@ Deliberate differences from the JavaScript version:
 * An ``int`` beyond 2**53 - 1 in a command or principal that writes is refused
   as ``INVALID_JSON``, and ``replay_impeachment`` compares such ``int`` values
   exactly (two of them can be two accusation participants). JavaScript held
-  each as a rounded number. Read JSON with ``concord.javascript.parse_json``
-  to get the values JavaScript sees; the store reads journals that way, so a
-  stored journal replays as in JavaScript.
+  each as a double, which can round it. Read JSON with
+  ``concord.javascript.parse_json`` to get the values JavaScript sees; the
+  store reads journals that way, so a stored journal replays as in JavaScript.
 * A command that writes goes through ``canonical`` in the store, so a field
   nested more than 62 levels deep is refused as ``INVALID_JSON``; JavaScript
   accepted about 3,000 levels. Beyond about 490 levels, copying the command
@@ -77,7 +79,6 @@ Deliberate differences from the JavaScript version:
 
 from __future__ import annotations
 
-import contextlib
 import copy
 import inspect
 import math
@@ -256,14 +257,14 @@ def replay_impeachment(events: list) -> dict:
 
 
 def _refuse_awaitable(value: Any) -> None:
-    """An awaitable principal is refused; it is closed when it can be, and a failure to close does not change the code."""
+    """Refuse an awaitable principal without running any of its code.
+
+    Only a coroutine that has not started is closed; closing it runs nothing. Any other awaitable is left alone.
+    """
     if not inspect.isawaitable(value):
         return
-    close = getattr(value, "close", None)
-    if callable(close):
-        # The refusal below is the answer either way.
-        with contextlib.suppress(Exception):
-            close()
+    if inspect.iscoroutine(value) and inspect.getcoroutinestate(value) == inspect.CORO_CREATED:
+        value.close()
     fail("UNAUTHORIZED")
 
 
