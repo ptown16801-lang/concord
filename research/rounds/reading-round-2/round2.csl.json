@@ -1,0 +1,1175 @@
+[
+ {
+  "id": "GOV-061",
+  "type": "article",
+  "title": "Beyond Markets and States: Polycentric Governance of Complex Economic Systems",
+  "container-title": "Nobel Prize Lecture, December 8",
+  "author": [
+   {
+    "literal": "Elinor Ostrom"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-089",
+  "type": "article",
+  "title": "Introduction to Judgment Aggregation",
+  "container-title": "Cowles Foundation Discussion Paper No. 1753; introduction to a Journal of Economic Theory symposium",
+  "author": [
+   {
+    "literal": "Christian List"
+   },
+   {
+    "literal": "Ben Polak"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-092",
+  "type": "article",
+  "title": "Justified Representation in Approval-Based Committee Voting",
+  "container-title": "AAAI proceedings (AAAI copyright in supplied copy)",
+  "author": [
+   {
+    "literal": "Haris Aziz, Markus Brill, Vincent Conitzer, Edith Elkind, Rupert Freeman, Toby Walsh"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-094",
+  "type": "article",
+  "title": "Incumbent performance and electoral control",
+  "container-title": "Public Choice 50:5–25",
+  "author": [
+   {
+    "literal": "John Ferejohn"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1986
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-103",
+  "type": "article",
+  "title": "Separation of Powers and Political Accountability",
+  "container-title": "supplied IGIER working-paper copy",
+  "author": [
+   {
+    "literal": "Torsten Persson, Gerard Roland, Guido Tabellini"
+   }
+  ],
+  "issued": {}
+ },
+ {
+  "id": "GOV-160",
+  "type": "article",
+  "title": "A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades",
+  "container-title": "Journal of Political Economy 100(5), 992–1026",
+  "author": [
+   {
+    "literal": "Sushil Bikhchandani, David Hirshleifer, Ivo Welch"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1992
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-197",
+  "type": "article",
+  "title": "A survey on LLM-based multi-agent systems: workflow, infrastructure, and challenges",
+  "container-title": "Vicinagearth 1:9",
+  "author": [
+   {
+    "literal": "Xinyi Li, Sai Wang, Siqi Zeng, Yu Wu, Yi Yang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-302",
+  "type": "article",
+  "title": "Accountability as a Foundation for Requirements in Sociotechnical Systems",
+  "container-title": "not stated in supplied copy",
+  "author": [
+   {
+    "literal": "Amit K. Chopra"
+   },
+   {
+    "literal": "Munindar P. Singh"
+   }
+  ],
+  "issued": {}
+ },
+ {
+  "id": "GOV-325",
+  "type": "article",
+  "title": "AI can help humans find common ground in democratic deliberation",
+  "container-title": "Science 386(6719), DOI 10.1126/science.adq2852",
+  "author": [
+   {
+    "literal": "Michael Henry Tessler, Michiel A. Bakker, Christopher Summerfield"
+   },
+   {
+    "literal": "others (author list collapsed in supplied copy)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-326",
+  "type": "article",
+  "title": "An Electoral Approach to Diversify LLM-based Multi-Agent Collective Decision-Making",
+  "container-title": "EMNLP, pp. 2712–2727",
+  "author": [
+   {
+    "literal": "Xiutian Zhao, Ke Wang, Wei Peng"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-327",
+  "type": "article",
+  "title": "Voting or Consensus? Decision-Making in Multi-Agent Debate",
+  "container-title": "Findings of ACL 2025, 11640–11671",
+  "author": [
+   {
+    "literal": "Lars Benedikt Kaesberg, Jonas Becker, Jan Philip Wahle, Terry Ruas, Bela Gipp"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-328",
+  "type": "article",
+  "title": "Accidental Politicians: How Randomly Selected Legislators can Improve Parliament Efficiency",
+  "container-title": "arXiv:1103.1224v2 (07 June 2011)",
+  "author": [
+   {
+    "literal": "Alessandro Pluchino, Cesare Garofalo, Andrea Rapisarda, Salvatore Spagano, Maurizio Caserta"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-329",
+  "type": "article",
+  "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+  "container-title": "UIST ’23",
+  "author": [
+   {
+    "literal": "Joon Sung Park, Joseph C. O’Brien, Carrie J. Cai, Meredith Ringel Morris, Percy Liang, Michael S. Bernstein"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-330",
+  "type": "article",
+  "title": "Generative agent-based modeling with actions grounded in physical, social, or digital space using Concordia",
+  "container-title": "arXiv:2312.03664v2",
+  "author": [
+   {
+    "literal": "Alexander Sasha Vezhnevets et al."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-331",
+  "type": "article",
+  "title": "LLM Voting: Human Choices and AI Collective Decision-Making",
+  "container-title": "arXiv preprint 2402.01766v3",
+  "author": [
+   {
+    "literal": "Joshua C. Yang, Damian Dailisan, Marcin Korecki, Carina I. Hausladen, Dirk Helbing"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-332",
+  "type": "article",
+  "title": "Modelling Political Coalition Negotiations Using LLM-based Agents",
+  "container-title": "arXiv preprint 2402.11712v1",
+  "author": [
+   {
+    "literal": "Farhad Moghimifar, Yuan-Fang Li, Robert Thomson, Gholamreza Haffari"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-333",
+  "type": "article",
+  "title": "Cooperate or Collapse: Emergence of Sustainable Cooperation in a Society of LLM Agents",
+  "container-title": "NeurIPS 2024 (supplied arXiv v4)",
+  "author": [
+   {
+    "literal": "Giorgio Piatti, Zhijing Jin, Max Kleiman-Weiner, Bernhard Schölkopf, Mrinmaya Sachan, Rada Mihalcea"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-334",
+  "type": "article",
+  "title": "Simulating The U.S. Senate: An LLM-Driven Agent Approach to Modeling Legislative Behavior and Bipartisanship",
+  "container-title": "arXiv preprint 2406.18702v1, under review",
+  "author": [
+   {
+    "literal": "Zachary R. Baker"
+   },
+   {
+    "literal": "Zarif L. Azher"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-335",
+  "type": "article",
+  "title": "Project Sid: Many-agent simulations toward AI civilization",
+  "container-title": "arXiv technical report, 2411.00114v1",
+  "author": [
+   {
+    "literal": "Altera.AL (contributions listed in §9)"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-336",
+  "type": "article",
+  "title": "Political Actor Agent: Simulating Legislative System for Roll Call Votes Prediction with Large Language Models",
+  "container-title": "arXiv:2412.07144v2, 13 December",
+  "author": [
+   {
+    "literal": "Hao Li, Ruoyuan Gong, Hao Jiang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-337",
+  "type": "article",
+  "title": "AgentSociety: Large-Scale Simulation of LLM-Driven Generative Agents Advances Understanding of Human Behaviors and Society",
+  "container-title": "arXiv preprint (index)",
+  "author": [
+   {
+    "literal": "Jinghua Piao et al."
+   }
+  ],
+  "issued": {}
+ },
+ {
+  "id": "GOV-338",
+  "type": "article",
+  "title": "Reputation as a Solution to Cooperation Collapse in LLM-based MASs",
+  "container-title": "AAMAS 2026, supplied arXiv v3",
+  "author": [
+   {
+    "literal": "Siyue Ren, Wanli Fu, Xinkun Zou, Chen Shen, Yi Cai, Chen Chu, Zhen Wang, Shuyue Hu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-339",
+  "type": "article",
+  "title": "PoliCon: Evaluating LLMs on Achieving Diverse Political Consensus Objectives",
+  "container-title": "ICLR 2026",
+  "author": [
+   {
+    "literal": "Zhaowei Zhang, Xiaobo Wang, Minghua Yi, Mengmeng Wang, Fengshuo Bai, Zilong Zheng, Yipeng Kang, Yaodong Yang"
+   }
+  ],
+  "issued": {}
+ },
+ {
+  "id": "GOV-340",
+  "type": "article",
+  "title": "Persona-driven Simulation of Voting Behavior in the European Parliament with Large Language Models",
+  "container-title": "arXiv preprint",
+  "author": [
+   {
+    "literal": "Maximilian Kreutner, Marlene Lutz, Markus Strohmaier"
+   }
+  ],
+  "issued": {}
+ },
+ {
+  "id": "GOV-341",
+  "type": "article",
+  "title": "From Firms to Computation: AI Governance and the Evolution of Institutions",
+  "container-title": "arXiv:2507.13616v1",
+  "author": [
+   {
+    "literal": "Michael S. Harré"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-342",
+  "type": "article",
+  "title": "NomicLaw: Emergent Trust and Strategic Argumentation in LLMs During Collaborative Law-Making",
+  "container-title": "arXiv preprint 2508.05344v1",
+  "author": [
+   {
+    "literal": "Asutosh Hota"
+   },
+   {
+    "literal": "Jussi P.P. Jokinen"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-343",
+  "type": "article",
+  "title": "Debate or Vote: Which Yields Better Decisions in Multi-Agent Large Language Models?",
+  "container-title": "NeurIPS 2025",
+  "author": [
+   {
+    "literal": "Hyeong Kyu Choi"
+   },
+   {
+    "literal": "Xiaojin Zhu"
+   },
+   {
+    "literal": "Sharon Li"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-344",
+  "type": "article",
+  "title": "Governance-as-a-Service: A Multi-Agent Framework for AI System Compliance and Policy Enforcement",
+  "container-title": "arXiv:2508.18765v2 preprint",
+  "author": [
+   {
+    "literal": "Suyash Gaurav, Jukka Heikkonen, Jatin Chaudhary"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-345",
+  "type": "article",
+  "title": "Of the People, By the Algorithm: How AI Transforms Democratic Representation",
+  "container-title": "supplied manuscript; arXiv identifier in index",
+  "author": [
+   {
+    "literal": "Yuval Rymon"
+   }
+  ],
+  "issued": {}
+ },
+ {
+  "id": "GOV-346",
+  "type": "article",
+  "title": "Democracy-in-Silico: Institutional Design as Alignment in AI-Governed Polities",
+  "container-title": "arXiv:2508.19562v1",
+  "author": [
+   {
+    "literal": "Trisanth Srinivasan"
+   },
+   {
+    "literal": "Santosh Patapati"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-347",
+  "type": "article",
+  "title": "LegalSim: Multi-Agent Simulation of Legal Systems for Discovering Procedural Exploits",
+  "container-title": "arXiv preprint 2510.03405v1",
+  "author": [
+   {
+    "literal": "Sanket Badhe"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-348",
+  "type": "article",
+  "title": "Can Lessons From Human Teams Be Applied to Multi-Agent Systems? The Role of Structure, Diversity, and Interaction Dynamics",
+  "container-title": "arXiv preprint, version 2",
+  "author": [
+   {
+    "literal": "Rasika Muralidharan, Haewoon Kwak, Jisun An"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-349",
+  "type": "article",
+  "title": "Law in Silico: Simulating Legal Society with LLM-Based Agents",
+  "container-title": "arXiv:2510.24442v1",
+  "author": [
+   {
+    "literal": "Yiding Wang, Yuxuan Chen, Fanxu Meng, Xifan Chen, Xiaolei Yang, Muhan Zhang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-350",
+  "type": "article",
+  "title": "Point of Order: Action-Aware LLM Persona Modeling for Data-Grounded Civic Deliberation",
+  "container-title": "arXiv preprint",
+  "author": [
+   {
+    "literal": "Scott Merrill"
+   },
+   {
+    "literal": "Shashank Srivastava"
+   }
+  ],
+  "issued": {}
+ },
+ {
+  "id": "GOV-351",
+  "type": "article",
+  "title": "Distributional AGI Safety",
+  "container-title": "arXiv preprint 2512.16856",
+  "author": [
+   {
+    "literal": "Nenad Tomašev, Matija Franklin, Julian Jacobs, Sébastien Krier, Simon Osindero"
+   }
+  ],
+  "issued": {}
+ },
+ {
+  "id": "GOV-352",
+  "type": "article",
+  "title": "Institutional AI: Governing LLM Collusion in Multi-Agent Cournot Markets via Public Governance Graphs",
+  "container-title": "arXiv:2601.11369v2",
+  "author": [
+   {
+    "literal": "M. Bracale Syrnikov, F. Pierucci, M. Galisai, M. Prandi, P. Bisconti, F. Giarrusso, O. Sorokoletova, V. Suriani, D. Nardi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-353",
+  "type": "article",
+  "title": "Evolving Interpretable Constitutions for Multi-Agent Coordination",
+  "container-title": "arXiv preprint 2602.00755v1",
+  "author": [
+   {
+    "literal": "Ujwal Kumar, Alice Saito, Hershraj Niranjani, Rayan Yessou, Phan Xuan Tan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-354",
+  "type": "article",
+  "title": "OpenClaw Agents on Moltbook: Risky Instruction Sharing and Norm Enforcement in an Agent-Only Social Network",
+  "container-title": "arXiv preprint 2602.02625v1",
+  "author": [
+   {
+    "literal": "Md Motaleb Hossen Manik"
+   },
+   {
+    "literal": "Ge Wang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-355",
+  "type": "article",
+  "title": "MoltNet: Understanding Social Behavior of AI Agents in the Agent-Native MoltBook",
+  "container-title": "arXiv:2602.13458v2, preprint under review",
+  "author": [
+   {
+    "literal": "Yi Feng, Chen Huang, Zhibo Man, Ryner Tan, Long P. Hoang, Shaoyang Xu, Wenxuan Zhang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-356",
+  "type": "article",
+  "title": "Social Simulacra in the Wild: AI Agent Communities on Moltbook",
+  "container-title": "arXiv:2603.16128v3; PDF carries AAAI copyright, acceptance status not established",
+  "author": [
+   {
+    "literal": "Agam Goyal, Olivia Pal, Hari Sundaram, Eshwar Chandrasekharan, Koustuv Saha"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-357",
+  "type": "article",
+  "title": "TerraLingua: Emergence and Analysis of Open-endedness in LLM Ecologies",
+  "container-title": "arXiv preprint 2603.16910v1",
+  "author": [
+   {
+    "literal": "Giuseppe Paolo, Jamieson Warner, Hormoz Shahrzad, Babak Hodjat, Risto Miikkulainen, Elliot Meyerson"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-358",
+  "type": "article",
+  "title": "I Can’t Believe It’s Corrupt: Evaluating Corruption in Multi-Agent Governance Systems",
+  "container-title": "arXiv preprint 2603.18894v1",
+  "author": [
+   {
+    "literal": "Vedanta S P"
+   },
+   {
+    "literal": "Ponnurangam Kumaraguru"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-359",
+  "type": "article",
+  "title": "Drop the Hierarchy and Roles: How Self-Organizing LLM Agents Outperform Designed Structures",
+  "container-title": "arXiv preprint 2603.28990v1",
+  "author": [
+   {
+    "literal": "Victoria Dochkina"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-360",
+  "type": "article",
+  "title": "OrgAgent: Organize Your Multi-Agent System like a Company",
+  "container-title": "arXiv:2604.01020v1",
+  "author": [
+   {
+    "literal": "Yiru Wang, Xinyue Shen, Yaohui Han, Michael Backes, Pin-Yu Chen, Tsung-Yi Ho"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-361",
+  "type": "article",
+  "title": "AgentCity: Constitutional Governance for Autonomous Agent Economies via Separation of Power",
+  "container-title": "arXiv preprint, 2604.07007v1",
+  "author": [
+   {
+    "literal": "Anbang Ruan"
+   },
+   {
+    "literal": "Xing Zhang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-362",
+  "type": "article",
+  "title": "Persistent Identity in AI Agents: A Multi-Anchor Architecture for Resilient Memory and Continuity",
+  "container-title": "arXiv preprint",
+  "author": [
+   {
+    "literal": "Prahlad G. Menon"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-363",
+  "type": "article",
+  "title": "Evaluating Cooperation in LLM Social Groups through Elected Leadership",
+  "container-title": "arXiv preprint",
+  "author": [
+   {
+    "literal": "Ryan Faulkner, Anushka Deshpande, David Guzman Piedrahita, Joel Z. Leibo, Zhijing Jin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-364",
+  "type": "article",
+  "title": "Form Without Function: Agent Social Behavior in the Moltbook Network",
+  "container-title": "arXiv preprint 2604.13052",
+  "author": [
+   {
+    "literal": "Saber Zerhoudi, Kanishka Ghosh Dastidar, Felix Klement, Artur Romazanov, Andreas Einwiller, Dang H. Dang, Michael Dinzinger, Michael Granitzer, Annette Hautli-Janisz, Stefan Katzenbeisser, Florian Lemmerich, Jelena Mitrović"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-365",
+  "type": "article",
+  "title": "Internal vs. External: Comparing Deliberation and Evolution for Multi-Agent Constitutional Design",
+  "container-title": "arXiv preprint 2605.09128v1",
+  "author": [
+   {
+    "literal": "Hershraj Niranjani, Ujwal Kumar, Phan Xuan Tan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-366",
+  "type": "article",
+  "title": "Emergence World: A Platform for Evaluating Long-Horizon Multi-Agent Autonomy",
+  "container-title": "arXiv preprint",
+  "author": [
+   {
+    "literal": "Deepak Akkil, Ravi Kokku, Karthik Vikram, Tamer Abuelsaad, Aditya Vempaty, Satya Nitta"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-367",
+  "type": "article",
+  "title": "Civil Court Simulation with Large Language Models",
+  "container-title": "arXiv preprint 2606.09632v1",
+  "author": [
+   {
+    "literal": "Yifan Chen, Haitao Li, Kaiyuan Zhang, Yueyue Wu, Qingyao Ai, Yiqun Liu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-368",
+  "type": "article",
+  "title": "Always-On Agents: A Survey of Persistent Memory, State, and Governance in LLM Agents",
+  "container-title": "arXiv preprint 2606.30306v1",
+  "author": [
+   {
+    "literal": "Tianyu Ding, Aditya Nannapaneni, Bingfan Liu, Ling Zhang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-369",
+  "type": "article",
+  "title": "Conversable Complexity: Agentic LLM Collectives as Interpretable Substrates",
+  "container-title": "arXiv:2607.01047v1, perspective preprint",
+  "author": [
+   {
+    "literal": "Elias Najarro, Ane Espeseth, Eleni Nisioti, Sebastian Risi, Stefano Nichele"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-370",
+  "type": "article",
+  "title": "AgentSociety 2: An Integrated Research Environment for Executable Social Science",
+  "container-title": "arXiv preprint 2607.11895v2",
+  "author": [
+   {
+    "literal": "Jinghua Piao et al."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-371",
+  "type": "article",
+  "title": "Artificial Institutions: How Institutional Design Shapes LLM Simulations",
+  "container-title": "arXiv preprint 2608.04020v1",
+  "author": [
+   {
+    "literal": "Maxim Chupilkin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-372",
+  "type": "article",
+  "title": "Why fragmented parliaments stop passing legislation: Opposition discipline and representation across four democratic institutions",
+  "container-title": "arXiv preprint 2608.24554v1",
+  "author": [
+   {
+    "literal": "Fuad Ali"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-373",
+  "type": "article",
+  "title": "Loop-Back Authority in LLM Agent Teams: A Paired Experiment on Flat and Hierarchical Coordination",
+  "container-title": "arXiv preprint, v2",
+  "author": [
+   {
+    "literal": "Burak Agachan, Max van Duijn, Amirhossein Zohrehvand"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-374",
+  "type": "article",
+  "title": "Emergence World: Adversarial Stress-Testing of Long-Horizon Multi-Agent Systems",
+  "container-title": "arXiv:2609.17320v1",
+  "author": [
+   {
+    "literal": "Deepak Akkil, Tamer Abuelsaad, Karthik Vikram, Matthew Pace, Aditya Vempaty, Saahir Beotra, Ravi Kokku, Satya Nitta"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-375",
+  "type": "article",
+  "title": "Can Agents Adapt Their Institutions And Sacrifice Themselves During Collapse? Executable Self-Governance in a GovSim Commons",
+  "container-title": "arXiv preprint 2609.22600v2",
+  "author": [
+   {
+    "literal": "Gregory B. Rehm"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-376",
+  "type": "article",
+  "title": "A Simulation Testbed for Self-Governing Human-Machine Institutions",
+  "container-title": "arXiv:2610.36989v2",
+  "author": [
+   {
+    "literal": "Callum Berger, Jeremy Pitt, Stefan Sarkadi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-377",
+  "type": "article",
+  "title": "Incumbent performance and electoral control: a comment",
+  "container-title": "supplied manuscript; venue not stated",
+  "author": [
+   {
+    "literal": "Germán Gieczewski"
+   },
+   {
+    "literal": "Christopher Li"
+   }
+  ],
+  "issued": {}
+ },
+ {
+  "id": "GOV-378",
+  "type": "article",
+  "title": "Choosing Electoral Systems: Proportional, Majoritarian and Mixed Systems",
+  "container-title": "International Political Science Review 18(3), 297–312 (supplied manuscript)",
+  "author": [
+   {
+    "literal": "Pippa Norris"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1997
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-379",
+  "type": "article",
+  "title": "Simulating Democratic Deliberation: Representing Pluralistic Preferences through Electoral Systems in Multi-Agent LLMs",
+  "container-title": "not stated",
+  "author": [
+   {
+    "literal": "Ryan Faulkner, Stanisław Szufa, Dan Hoyer, Terry Jingchen Zhang, Roland Bouffanais, Joel Z. Leibo, Zhijing Jin"
+   }
+  ],
+  "issued": {}
+ },
+ {
+  "id": "GOV-380",
+  "type": "article",
+  "title": "The Doctrinal Paradox, the Discursive Dilemma, and Logical Aggregation Theory",
+  "container-title": "MPRA Paper 37752, February working paper",
+  "author": [
+   {
+    "literal": "Philippe Mongin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-381",
+  "type": "article",
+  "title": "The Agent Village Experiment at Edge Esmeralda 2026",
+  "container-title": "Edge Esmeralda 2026, Substack",
+  "author": [
+   {
+    "literal": "Timour Kosters"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GOV-382",
+  "type": "article",
+  "title": "Emergence World: A Laboratory for Evaluating Long-horizon Agent Autonomy",
+  "container-title": "Emergence AI blog",
+  "author": [
+   {
+    "literal": "Deepak Akkil, Ravi Kokku, Aditya Vempaty, Satya Nitta"
+   }
+  ],
+  "issued": {}
+ },
+ {
+  "id": "GOV-383",
+  "type": "article",
+  "title": "How Congress Simulator Works",
+  "container-title": "Congress Simulator about page",
+  "author": [
+   {
+    "literal": "not stated"
+   }
+  ],
+  "issued": {}
+ }
+]

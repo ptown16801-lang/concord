@@ -1,0 +1,10 @@
+{"flag_id":"VP-F01","status":"open","severity":"high","kind":"other","target":"omission","section":"whole file","file":"pilot/GOV-337-terra.md","issue":"The coverage log says extraction truncation prevented a complete read and essential outcome figures were not viewed. The VP rubric requires whole-document coverage and essential figures to be checked; complete the omitted portions and inspect the relevant outcome figures before treating this Terra copy as a full pilot comparison."}
+{"flag_id":"VP-F02","status":"open","severity":"medium","kind":"factual","target":"passage","file":"pilot/GOV-337-terra.md","quote":"In a hundreds-agent inflammatory-message simulation, repeated sharers were suspended under node intervention; edge intervention permanently removed connections. The paper reports node intervention reduced propagation and emotional intensity more than edge intervention (section 7.3).","issue":"This sentence gives only the §7.3 population description. Figure 14 identifies 100 agents for the inflammatory-message experiment, so the report should record the conflict between the figure and §7.3 as the Sol note does."}
+{"flag_id":"VP-F03","status":"verified","claim_id":"GOV-337-C56"}
+{"flag_id":"VP-F04","status":"verified","claim_id":"GOV-337-C57"}
+{"flag_id":"VP-F05","status":"verified","claim_id":"GOV-337-C70"}
+{"flag_id":"VP-F06","status":"verified","claim_id":"GOV-337-C71"}
+{"flag_id":"VP-F07","status":"verified","claim_id":"GOV-343-C02"}
+{"flag_id":"VP-F08","status":"verified","claim_id":"GOV-343-C04"}
+{"flag_id":"VP-F09","status":"verified","claim_id":"GOV-361-C34"}
+{"flag_id":"VP-F10","status":"verified","claim_id":"GOV-361-C47"}
