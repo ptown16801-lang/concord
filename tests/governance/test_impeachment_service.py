@@ -1480,6 +1480,14 @@ class ImpeachmentServicePortTest(ServiceCase):
             with self.subTest(case=name):
                 self.rerun_javascript_case(name, cases[name])
 
+    @staticmethod
+    def rows(database):
+        """Every row of the three journal tables."""
+        return [
+            database.execute(f"SELECT * FROM {table} ORDER BY rowid").fetchall()
+            for table in ("impeachment_events", "impeachment_commands", "impeachment_sources")
+        ]
+
     def rerun_javascript_case(self, name, recorded):
         theirs = self.recorded_case(name)[3]
         folder = tempfile.TemporaryDirectory()
@@ -1525,8 +1533,11 @@ class ImpeachmentServicePortTest(ServiceCase):
                     )
                     self.assertEqual(digest(replay_impeachment(history)), entry["stateDigest"])
                 elif "code" in entry:
+                    # A refused command writes nothing, not even a remembered source.
+                    before = self.rows(ours.database)
                     refused = entry["code"]
                     self.assertEqual(self.code(lambda c=command, p=principal: service.execute(c, p)), refused)
+                    self.assertEqual(self.rows(ours.database), before, f"{name}: {command['commandId']}")
                 else:
                     self.assertEqual(digest(service.execute(command, principal)), entry["stateDigest"])
             self.assertEqual(expected_calls, [], f"{name}: {command['commandId']} made fewer adapter calls")

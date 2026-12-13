@@ -918,6 +918,182 @@ class RegistrySourceTest(ServiceCase):
             ],
         )
 
+    def test_p2_registry_adapter_cites_real_population_and_eligibility_events_and_passes_role_authority_events_through(
+        self,
+    ):
+        f = self.registry(20)
+        row = {p["identityId"]: p for p in f.metadata}
+        f.run("OPEN", accusedId="accused")
+
+        def proceeding(kind, identity_id, proceeding_id):
+            return {
+                "type": f"FORMAL_PROCEEDING_{kind}",
+                "identityId": identity_id,
+                "proceedingId": proceeding_id,
+                "effectiveAt": FEB_1,
+            }
+
+        def terminal(identity_id, number):
+            f.population.mark_terminal(
+                {
+                    "id": identity_id,
+                    "reason": "death",
+                    "actorId": "owner",
+                    "authorityReference": f"death:{number}",
+                    "occurredAt": FEB_1,
+                }
+            )
+
+        # p1: a later proceeding has closed, so the open one is not the latest opening. p10: the open proceeding was
+        # closed once and reopened.
+        f.eligibility(
+            [
+                proceeding("OPENED", "p1", "proceeding:1"),
+                proceeding("OPENED", "p1", "proceeding:0"),
+                proceeding("CLOSED", "p1", "proceeding:0"),
+            ]
+        )
+        f.eligibility(
+            [
+                {
+                    "type": "C4_CREATION_EVENT_OPEN",
+                    "affectedIdentityIds": ["p2", "p3"],
+                    "proceedingId": "c4:1",
+                    "effectiveAt": FEB_1,
+                }
+            ]
+        )
+        f.eligibility([{"type": "DEATH_RECORDED", "identityId": "p4", "effectiveAt": FEB_1}])
+        terminal("p4", 1)
+        f.eligibility(
+            [
+                {
+                    "type": "FELONY_CONVICTION_ENTERED",
+                    "identityId": "p7",
+                    "convictionId": "conviction:7",
+                    "effectiveAt": FEB_1,
+                }
+            ]
+        )
+        # p12: convicted, then deceased; its terminal row is the latest population event, p4's is not.
+        f.eligibility(
+            [
+                {
+                    "type": "FELONY_CONVICTION_ENTERED",
+                    "identityId": "p12",
+                    "convictionId": "conviction:12",
+                    "effectiveAt": FEB_1,
+                },
+                {"type": "DEATH_RECORDED", "identityId": "p12", "effectiveAt": FEB_1},
+            ]
+        )
+        terminal("p12", 2)
+        f.eligibility(
+            [
+                proceeding("OPENED", "p10", "proceeding:10"),
+                proceeding("CLOSED", "p10", "proceeding:10"),
+                proceeding("OPENED", "p10", "proceeding:10"),
+            ]
+        )
+        self.assertEqual(
+            [
+                [e["version"], e["type"], e.get("identityId", e.get("affectedIdentityIds")), e.get("proceedingId")]
+                for e in f.projection().audit_log(after_version=21)
+            ],
+            [
+                [22, "FORMAL_PROCEEDING_OPENED", "p1", "proceeding:1"],
+                [23, "FORMAL_PROCEEDING_OPENED", "p1", "proceeding:0"],
+                [24, "FORMAL_PROCEEDING_CLOSED", "p1", "proceeding:0"],
+                [25, "C4_CREATION_EVENT_OPEN", ["p2", "p3"], "c4:1"],
+                [26, "DEATH_RECORDED", "p4", None],
+                [27, "FELONY_CONVICTION_ENTERED", "p7", None],
+                [28, "FELONY_CONVICTION_ENTERED", "p12", None],
+                [29, "DEATH_RECORDED", "p12", None],
+                [30, "FORMAL_PROCEEDING_OPENED", "p10", "proceeding:10"],
+                [31, "FORMAL_PROCEEDING_CLOSED", "p10", "proceeding:10"],
+                [32, "FORMAL_PROCEEDING_OPENED", "p10", "proceeding:10"],
+            ],
+        )
+        row["p5"].update(jailed=True, sourceEventIds={"jailed": "custody:5"})
+        row["p6"].update(citizen=False, sourceEventIds={"citizen": "membership:6"})
+        row["p8"].update(willing=False, sourceEventIds={"willing": "membership:8"})
+        row["p9"].update(accusation=False, sourceEventIds={"accusation": "role-decision:9"})
+        row["p10"].update(accusation=False, sourceEventIds={"accusation": "role-decision:10"})
+        state = f.empanel("accusation")
+        self.assertEqual(state["status"], "ACCUSATION_EMPANELED", state.get("discrepancy"))
+        panel = state["panels"]["ACCUSATION"]
+
+        def event(number):
+            return f"eligibility-event:{number}"
+
+        def source(code, event_id):
+            return {"reasonCode": code, "sourceEventId": event_id}
+
+        self.assertEqual(
+            reason_sources(panel, "p1"), [source("ROLE_INELIGIBLE", event(22)), source("FORMAL_PROCEEDING", event(22))]
+        )
+        for identity_id in ["p2", "p3"]:
+            self.assertEqual(
+                reason_sources(panel, identity_id),
+                [source("ROLE_INELIGIBLE", event(25)), source("C4_TEMPORARY_RESTRICTION", event(25))],
+            )
+        self.assertEqual(
+            reason_sources(panel, "p4"),
+            [
+                source("NOT_LIVING", "population-event:22"),
+                source("ROLE_INELIGIBLE", event(26)),
+                source("DECEASED", event(26)),
+            ],
+        )
+        self.assertEqual(reason_sources(panel, "p5"), [source("JAILED", "custody:5")])
+        self.assertEqual(reason_sources(panel, "p6"), [source("NOT_CIVILIAN_OR_MEMBER", "membership:6")])
+        self.assertEqual(
+            reason_sources(panel, "p7"),
+            [
+                source("DISENFRANCHISED", event(27)),
+                source("ROLE_INELIGIBLE", event(27)),
+                source("PERMANENT_FELONY_BAR", event(27)),
+            ],
+        )
+        # The conviction stays the source of disenfranchisement after death becomes the franchise reason.
+        self.assertEqual(
+            reason_sources(panel, "p12"),
+            [
+                source("NOT_LIVING", "population-event:23"),
+                source("DISENFRANCHISED", event(28)),
+                source("ROLE_INELIGIBLE", event(29)),
+                source("DECEASED", event(29)),
+            ],
+        )
+        self.assertEqual(reason_sources(panel, "p8"), [source("UNWILLING", "membership:8")])
+        self.assertEqual(reason_sources(panel, "p9"), [source("ROLE_INELIGIBLE", "role-decision:9")])
+        self.assertEqual(
+            reason_sources(panel, "p10"),
+            [source("ROLE_INELIGIBLE", "role-decision:10"), source("FORMAL_PROCEEDING", event(32))],
+        )
+        # The cited events exist in their authorities; an unaffected identity gets no source at all.
+        self.assertEqual(
+            [[e["sequence"], e["eventType"]] for e in f.population.get_events("p4")], [[5, "created"], [22, "terminal"]]
+        )
+        self.assertEqual(
+            [[e["sequence"], e["eventType"]] for e in f.population.get_events("p12")],
+            [[13, "created"], [23, "terminal"]],
+        )
+        identities = {p["identityId"]: p for p in f.last["population"]["identities"]}
+        self.assertEqual(identities["p4"]["sourceEventIds"], {"alive": "population-event:22"})
+        self.assertEqual(identities["p11"]["sourceEventIds"], {})
+        self.assertEqual(
+            next(r for r in f.last["eligibility"]["roleEligibility"] if r["identityId"] == "p11"),
+            {
+                "identityId": "p11",
+                "accusation": True,
+                "trial": True,
+                "reasonCodes": [],
+                "sourceEventIds": {},
+                "reasonSourceEventIds": {},
+            },
+        )
+
     def test_p1_willingness_change_after_a_shortage_wait_lets_the_retry_empanel_without_a_reviewer(self):
         def unwilling(metadata):
             metadata[1].update(willing=False, sourceEventIds={"willing": "membership-event:1"})
@@ -1205,6 +1381,32 @@ def deep(levels, inner="x"):
 
 
 class Awaitable:
+    closed: list = []
+
+    def __await__(self):
+        yield
+
+    def close(self):
+        Awaitable.closed.append(self)
+
+
+class AwaitableDict(dict):
+    """Awaitable, with the fields of a plain answer."""
+
+    def __await__(self):
+        yield
+
+    def close(self):
+        Awaitable.closed.append(self)
+
+
+class Hostile:
+    """An object whose attribute lookups fail: only its type may be looked at."""
+
+    @property
+    def __class__(self):
+        raise RuntimeError("looked at")
+
     def __await__(self):
         yield
 
@@ -1300,6 +1502,11 @@ class SourceCapturePortTest(ServiceCase):
                 ),
             ),
             (lambda state, database: Awaitable(), ("MALFORMED_SOURCE_SNAPSHOT", missing)),
+            (
+                lambda state, database: AwaitableDict(snapshot()["assignmentValidation"]),
+                ("MALFORMED_SOURCE_SNAPSHOT", missing),
+            ),
+            (lambda state, database: Hostile(), ("MALFORMED_SOURCE_SNAPSHOT", missing)),
             (5, ("MALFORMED_SOURCE_SNAPSHOT", missing)),
             (lambda state, database: fails(), ("MALFORMED_SOURCE_SNAPSHOT", missing)),
         ]:
@@ -1314,6 +1521,80 @@ class SourceCapturePortTest(ServiceCase):
                     warnings.simplefilter("error")
                     self.assertEqual(self.held(f), expected)
                     gc.collect()
+                self.assertEqual(len(f.store.load("case:case")), 2)
+        self.assertEqual(Awaitable.closed, [])
+
+    def test_an_answer_that_is_not_plain_json_is_refused_as_javascript_refuses_a_class_instance(self):
+        # JavaScript's canonical refuses an object that is not a plain object or array; so does the service, looking
+        # only at actual types and calling nothing on the answer.
+        class Plain(dict):
+            pass
+
+        office = snapshot()["office"]
+        own = [{"authority": "office", "snapshotId": "office:1"}]
+        capture = [{"authority": "compositionCapture", "snapshotId": "capture:1"}]
+        for change, expected in [
+            (
+                lambda s: s.update(office=Plain(office)),
+                [{"authority": "office", "snapshotId": None, "snapshotIdStatus": "MISSING"}],
+            ),
+            (lambda s: s["office"].update(unused=[Plain()]), own),
+            (lambda s: s["office"].update(unused={"x": Hostile()}), own),
+            (lambda s: s["office"].update(unused=(1, 2)), own),
+            (
+                lambda s: s["office"].update(snapshotId=Hostile()),
+                [{"authority": "office", "snapshotId": None, "snapshotIdStatus": "INVALID"}],
+            ),
+            (lambda s: s.update(snapshotId="capture:1", auxiliary=Plain()), capture),
+            (lambda s: s.update(snapshotId="capture:1", auxiliary=[Hostile()]), capture),
+            (
+                lambda s: s.update(snapshotId=Hostile(), auxiliary=AwaitableDict()),
+                [{"authority": "compositionCapture", "snapshotId": None, "snapshotIdStatus": "INVALID"}],
+            ),
+        ]:
+            with self.subTest(expected=expected):
+                f = self.fixture()
+                change(f.s)
+                f.sources.capture = lambda state, database, f=f: dict(f.s)
+                f.run("OPEN", accusedId="accused")
+                self.assertEqual(self.held(f), ("MALFORMED_SOURCE_SNAPSHOT", expected))
+                self.assertEqual(len(f.store.load("case:case")), 2)
+
+        # An assignment validation must be plain data too; a promise is no answer.
+        async def coroutine():
+            return valid("p1")
+
+        codes = [{"authority": "assignmentValidation", "snapshotId": "assignment:1"}]
+        for answer, expected in [
+            (lambda i: Plain(valid(i)), ("MALFORMED_SOURCE_SNAPSHOT", codes)),
+            (lambda i: {**valid(i), "unused": [Plain()]}, ("MALFORMED_SOURCE_SNAPSHOT", codes)),
+            (lambda i: AwaitableDict(valid(i)), ("MALFORMED_SOURCE_SNAPSHOT", codes)),
+            (lambda i: Awaitable(), ("MALFORMED_SOURCE_SNAPSHOT", codes)),
+            (lambda i: Hostile(), ("MALFORMED_SOURCE_SNAPSHOT", codes)),
+            (lambda i: {**valid(i), "then": Hostile()}, ("INVALID_ASSIGNMENT_VALIDATION", codes)),
+            (lambda i: coroutine(), ("INVALID_ASSIGNMENT_VALIDATION", codes)),
+        ]:
+            with self.subTest(answer=answer):
+                f = self.fixture()
+                f.sources.validate_assignment = validator(answer)
+                f.run("OPEN", accusedId="accused")
+                f.run("COMMIT_SEED", seedCommitment=seed_commitment("seed"))
+                with warnings.catch_warnings():
+                    warnings.simplefilter("error")
+                    self.assertEqual(self.held(f, "ENTER_STAGE", seed="seed"), expected)
+                    gc.collect()
+                self.assertEqual(f.run("READ")["panels"], {})
+        self.assertEqual(Awaitable.closed, [])
+        # A review receipt holding data that is not plain JSON is refused.
+        for extra in [{"unused": Plain()}, {"unused": [Hostile()]}, {"then": Hostile()}]:
+            with self.subTest(extra=list(extra)):
+                f = self.fixture(review=review_of(lambda state, extra=extra: {**discrepancy_receipt(state), **extra}))
+                f.run("OPEN", accusedId="accused")
+                f.s["office"]["offices"] = None
+                f.empanel()
+                before = f.store.load("case:case")
+                self.assertEqual(self.code(lambda f=f: f.run("RESOLVE_REVIEW")), "INDEPENDENT_REVIEW_REQUIRED")
+                self.assertEqual(f.store.load("case:case"), before)
 
     def test_a_capture_key_that_is_not_text_is_a_malformed_capture(self):
         f = self.fixture()

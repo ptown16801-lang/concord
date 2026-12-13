@@ -12,9 +12,10 @@ Part 1 ported ``replayImpeachment`` for every event type, the service's
 constructor checks, ``OPEN`` and ``READ``, the checks every other command
 passes first (a case that exists, ``CASE_TERMINAL``, and the independent-review
 hold), and ``UNKNOWN_COMMAND``. Part 2 adds ``COMMIT_SEED`` and
-``ENTER_STAGE``: the source capture (seven named sources, the assignment
-adapter's code list and any auxiliary fields, each remembered by the store,
-per authority where a source is built from several), the seed commitment and
+``ENTER_STAGE``: the source capture (seven named sources, one of them the
+assignment adapter's code list, each remembered by the store, per authority
+where a source is built from several; and any auxiliary fields, which are
+hashed with the snapshot but not remembered), the seed commitment and
 reveal, the panel calculator, the second capture that catches a change during
 assignment, and the source hold (an ``INPUT_DISCREPANCY`` event) that a
 discrepancy in any of these writes. It also adds ``RESOLVE_REVIEW`` while a
@@ -57,20 +58,32 @@ Deliberate differences from the JavaScript version:
   ``validate_assignment(identity_id, stage, snapshot, database)`` and
   ``review.assess(state, command_type, database)``, each given its own copy of
   the case state or snapshot.
-* An adapter's answer is plain JSON data. The capture and a review receipt
-  must each be a plain ``dict``: anything else, a ``dict`` subclass or an
-  awaitable included, is refused as JavaScript refuses a promise or a value
-  that is not an object (``SYNCHRONOUS_SNAPSHOT_REQUIRED``,
-  ``INDEPENDENT_REVIEW_REQUIRED``). JavaScript also took a class instance as
-  the capture and read its own fields. Python has no ``then``: what counts as
-  JavaScript's promise is a plain ``dict`` whose ``then`` field is set (as in
-  JavaScript) or a native coroutine. So a coroutine from
-  ``assignment_reason_codes`` is ``MISSING_ASSIGNMENT_REASON_CODES``, as a
-  promise is; any other awaitable there is not JSON data, so it is
-  ``MALFORMED_SOURCE_SNAPSHOT`` (JavaScript: ``MISSING_ASSIGNMENT_REASON_CODES``
-  for any object with a ``then``). The service runs none of an answer's code:
-  a native coroutine that has not started is closed, and any other value is
-  left as it is.
+* An adapter's answer is plain JSON data throughout: ``dict`` (with text
+  keys), ``list``, ``str``, ``int``, ``float``, ``bool`` and ``None``, each of
+  exactly that type. Only actual types are looked at, so the service runs none
+  of an answer's code; a native coroutine that has not started is closed, and
+  any other value is left as it is. Anything else is refused as JavaScript's
+  ``canonical`` refuses an object that is not a plain object or array: in a
+  named source or auxiliary field it is ``MALFORMED_SOURCE_SNAPSHOT``; in an
+  assignment validation, ``MALFORMED_SOURCE_SNAPSHOT`` for
+  ``assignmentValidation``; in a review receipt, ``INDEPENDENT_REVIEW_REQUIRED``.
+  For a named source this is checked before the source's other checks and
+  attributed to the source itself. JavaScript met it where its ``canonical``
+  ran, so it could first report ``INVALID_AUTHORITY_SOURCES`` or
+  ``INVALID_AUTHORITY_NAME``, or attribute it to a contributing authority. A
+  source reference reads a snapshot ID only from a plain ``dict``; JavaScript
+  also read one from a class instance.
+* The capture must be a plain ``dict``: anything else, a ``dict`` subclass or
+  an awaitable included, is ``SYNCHRONOUS_SNAPSHOT_REQUIRED``, as JavaScript
+  treats a promise or a value that is not an object. JavaScript also took a
+  class instance as the capture and read its own fields.
+* Python has no ``then``: what counts as JavaScript's promise is a plain
+  ``dict`` whose ``then`` field is set (as in JavaScript) or a native
+  coroutine. So a coroutine from ``assignment_reason_codes`` is
+  ``MISSING_ASSIGNMENT_REASON_CODES``, and one from ``validate_assignment``
+  ``INVALID_ASSIGNMENT_VALIDATION``, as a promise is. Any other awaitable is
+  not plain data, so it is ``MALFORMED_SOURCE_SNAPSHOT`` (JavaScript gave the
+  promise's code for any object with a ``then``).
 * A capture key that is not text is ``MALFORMED_SOURCE_SNAPSHOT``, attributed
   to ``compositionCapture``; a JavaScript object has only text keys.
 * An auxiliary capture field named ``__proto__`` is an ordinary field here,
@@ -84,6 +97,11 @@ Deliberate differences from the JavaScript version:
   one level down); a deeper one is ``MALFORMED_SOURCE_SNAPSHOT`` for its
   authority. A review receipt nested more than 64 levels deep is refused as
   ``INDEPENDENT_REVIEW_REQUIRED``. JavaScript took about 3,000 levels in both.
+* The store's and the calculator's own differences apply to the sources (see
+  their notes). For example, a source version written ``1.0`` is an
+  ``INVALID_SOURCE_VERSION`` hold here (JavaScript accepted it), and a
+  snapshot ID holding half of a surrogate pair is an ``INVALID_SNAPSHOT_ID``
+  hold (JavaScript stored it under the replacement character).
 * Only a ``BootstrapImpeachmentError`` whose code is ``INPUT_DISCREPANCY``
   becomes a source hold. JavaScript took any thrown value with that ``code``;
   only an event store that is not ``ImpeachmentStore`` could throw another.
@@ -140,7 +158,8 @@ Deliberate differences from the JavaScript version:
   accepted about 3,000 levels. Copying a command has no depth limit.
 * An identifier holding half of a surrogate pair is refused as
   ``INVALID_IDENTIFIER`` (a principal's ID as ``UNAUTHORIZED``), as everywhere
-  in the Python port; JavaScript accepted it.
+  in the Python port; JavaScript accepted it. Inside a source it is a hold
+  instead, as the note on the store and calculator above says.
 * Error wording is not part of the contract; error codes are.
 """
 
@@ -178,7 +197,7 @@ from concord.governance.bootstrap_impeachment import (
     source_reference,
 )
 from concord.governance.impeachment_store import _now
-from concord.javascript import to_string
+from concord.javascript import is_index_key, to_string
 from concord.validation import MAX_SAFE_INTEGER, attributable
 
 _TERMINAL = ("CHARGE_REJECTED", "ACQUITTED", "CONVICTED")
@@ -387,11 +406,62 @@ def _close_unstarted(value: Any) -> None:
         value.close()
 
 
+def _scalar(kind: type) -> bool:
+    """A plain JSON scalar type, compared by identity so that no metaclass code runs."""
+    return kind is str or kind is int or kind is float or kind is bool or kind is type(None)
+
+
+def _plain_json(value: Any) -> bool:
+    """True when ``value`` is plain JSON data throughout: ``dict`` (with text keys), ``list``, ``str``, ``int``,
+    ``float``, ``bool`` or ``None``, each of exactly that type. Only actual types are looked at, so no code the
+    value supplies runs. A ``dict`` subclass or any other object is not plain data; JavaScript's ``canonical``
+    likewise refuses an object that is not a plain object or array."""
+    seen: set[int] = set()
+    pending = [value]
+    while pending:
+        item = pending.pop()
+        kind = type(item)
+        if kind is dict or kind is list:
+            if id(item) in seen:
+                continue
+            seen.add(id(item))
+            if kind is dict:
+                if any(type(key) is not str for key in item):
+                    return False
+                pending.extend(item.values())
+            else:
+                pending.extend(item)
+        elif not _scalar(kind):
+            return False
+    return True
+
+
 def _promise(value: Any) -> bool:
-    """What stands for a JavaScript promise: a plain ``dict`` whose ``then`` field is set, or a native coroutine."""
+    """What stands for a JavaScript promise: a plain ``dict`` whose ``then`` field is set (any value but ``false``,
+    ``0``, ``""``, ``null`` or a missing one, as JavaScript reads it), or a native coroutine."""
     if type(value) is dict:
-        return _truthy(value.get("then", MISSING))
+        then = value.get("then", MISSING)
+        return then is not MISSING and (not _plain_json(then) or _truthy(then))
     return type(value) is types.CoroutineType
+
+
+def _id_only(value: Any) -> Any:
+    """A stand-in for an adapter's answer that carries only its snapshot ID, for a source reference. The ID is read
+    only from a plain ``dict``, and only a plain JSON one is kept (anything else stands as ``null``, which the
+    reference marks INVALID, as JavaScript marks any ID that is not text)."""
+    if type(value) is not dict:
+        return MISSING
+    snapshot_id = value.get("snapshotId", MISSING)
+    if snapshot_id is MISSING:
+        return {}
+    return {"snapshotId": snapshot_id if _plain_json(snapshot_id) else None}
+
+
+def _javascript_keys(value: dict) -> list:
+    """A plain ``dict``'s keys in JavaScript's order (index-like text first, by number, then the rest as added),
+    looking only at their actual types."""
+    indexes = sorted((key for key in value if type(key) is str and is_index_key(key)), key=int)
+    return [*indexes, *(key for key in value if not (type(key) is str and is_index_key(key)))]
 
 
 def _require_principal(value: Any) -> dict:
@@ -526,6 +596,8 @@ class BootstrapImpeachmentService:
             receipt = read()
             _close_unstarted(receipt)
             if type(receipt) is dict and not _promise(receipt):
+                if not _plain_json(receipt):
+                    fail("INVALID_JSON")
                 canonical(receipt)
             return receipt
         except Exception:  # noqa: BLE001 - JavaScript's bare catch: any failure is a refused receipt
@@ -582,8 +654,9 @@ class BootstrapImpeachmentService:
         )
         if type(captured) is not dict or _promise(captured):
             _close_unstarted(captured)
-            seen = captured if type(captured) is dict else MISSING
-            input_discrepancy("SYNCHRONOUS_SNAPSHOT_REQUIRED", [source_reference("compositionCapture", seen)])
+            input_discrepancy(
+                "SYNCHRONOUS_SNAPSHOT_REQUIRED", [source_reference("compositionCapture", _id_only(captured))]
+            )
 
         def reason_codes() -> Any:
             # ``sources.assignmentReasonCodes?.(...)``: no method gives no list.
@@ -597,26 +670,31 @@ class BootstrapImpeachmentService:
             # The assignment adapter owns this source; a similarly named field in capture is not authoritative.
             if name == "assignmentValidation":
                 raw = source_data(name, MISSING, reason_codes)
-                if not _truthy(raw) or _promise(raw):
+                if raw is MISSING or _promise(raw) or (_scalar(type(raw)) and not _truthy(raw)):
                     _close_unstarted(raw)
-                    seen = MISSING if type(raw) is types.CoroutineType else raw
-                    input_discrepancy("MISSING_ASSIGNMENT_REASON_CODES", [source_reference(name, seen)])
+                    input_discrepancy("MISSING_ASSIGNMENT_REASON_CODES", [source_reference(name, _id_only(raw))])
             else:
                 raw = captured.get(name, MISSING)
+            if raw is MISSING:
+                # A source left out stays out, as JavaScript's undefined; the store then refuses it.
+                snapshot[name] = MISSING
+                continue
+            if not _plain_json(raw):
+                input_discrepancy("MALFORMED_SOURCE_SNAPSHOT", [source_reference(name, _id_only(raw))])
             copied = copy_source(name, raw)
-            # A source left out stays out, as JavaScript's undefined; the store then refuses it.
-            snapshot[name] = copied if copied is MISSING else source_data(name, raw, lambda c=copied: _nested_once(c))
+            snapshot[name] = source_data(name, raw, lambda c=copied: _nested_once(c))
         # Unknown auxiliary fields are not silently exempt from source-data validation.
-        for name, value in _entries(captured):
-            if isinstance(name, str) and name in SOURCE_NAMES:
+        for name in _javascript_keys(captured):
+            if type(name) is str and name in SOURCE_NAMES:
                 continue
 
-            def auxiliary(name: Any = name, value: Any = value) -> Any:
-                if not isinstance(name, str):
+            def auxiliary(name: Any = name) -> Any:
+                value = captured[name]
+                if type(name) is not str or not _plain_json(value):
                     fail("INVALID_JSON")
                 return copy.deepcopy(_nested_once(value))
 
-            snapshot[name] = source_data("compositionCapture", captured, auxiliary)
+            snapshot[name] = source_data("compositionCapture", _id_only(captured), auxiliary)
         for name in SOURCE_NAMES:
             scope = f"{_text(state['caseId'])}:{name}" if name in _CASE_SCOPED else name
             source = snapshot[name]
@@ -629,6 +707,20 @@ class BootstrapImpeachmentService:
                 self._store.remember_source(f"{scope}/{authority}", own, authority)
             self._store.remember_source(scope, source, name)
         return snapshot
+
+    def _validation(self, identity_id: str, stage: str, snapshot: dict, database: Any) -> Any:
+        """The assignment adapter's answer for one identity, as the planner should see it: a coroutine stands as a
+        promise does (no answer), a promise ``dict`` as a bare promise, and anything that is not plain JSON data
+        is refused, so the planner's own checks only ever see plain data."""
+        answer = self._sources.validate_assignment(identity_id, stage, _javascript_copy(snapshot), database)
+        if type(answer) is types.CoroutineType:
+            _close_unstarted(answer)
+            return MISSING
+        if _promise(answer):
+            return {"then": True}
+        if answer is not MISSING and not _plain_json(answer):
+            fail("INVALID_JSON")
+        return answer
 
     def _enter(self, command: dict, state: dict, database: Any, principal: dict) -> list:
         snapshot = self._capture(state, database)
@@ -687,9 +779,7 @@ class BootstrapImpeachmentService:
             accused_source_event_id=state.get("accusedSourceEventId", MISSING),
             accusation_panel_source_event_id=state.get("accusationPanelSourceEventId", MISSING),
             case_snapshot={"snapshotId": f"case:{_text(state['caseId'])}:{_text(state['version'])}"},
-            validate_assignment=lambda identity_id, stage: self._sources.validate_assignment(
-                identity_id, stage, _javascript_copy(snapshot), database
-            ),
+            validate_assignment=lambda identity_id, stage: self._validation(identity_id, stage, snapshot, database),
         )
         after = self._capture(state, database)
         if digest(after) != digest(snapshot):
