@@ -59,20 +59,27 @@ Deliberate differences from the JavaScript version:
   not show in the replayed state.
 * Key order. JavaScript lists an object's keys that look like array indexes
   (``"1"``, ``"2"``) first, in numeric order, then the rest as added. The
-  command, and the copy handed to ``authenticate``, are put in that order
-  here, so an authenticator sees the keys as JavaScript's does. Elsewhere
-  Python's order stays: ``panels`` and ``commitments`` keep keys in the order
-  events added them, and events read from the journal keep the order of the
-  stored text (sorted as text). Only the order of iteration differs; values,
-  hashes and stored text are the same.
+  service's copy of the command, and the copy handed to ``authenticate``, are
+  put in that order here, so an authenticator sees the command's keys as
+  JavaScript's does. Elsewhere Python's order stays: the credential is handed
+  to ``authenticate`` unchanged, as in JavaScript, so its keys are in the
+  order the caller built them (``parse_json`` keeps the order of the text);
+  ``panels`` and ``commitments`` keep keys in the order events added them; and
+  events read from the journal keep the order of the stored text (sorted as
+  text). An authenticator that depends on the order of a credential's keys
+  can therefore decide differently. Only the order of iteration differs;
+  values, hashes and stored text are the same.
 * A field the JavaScript would set to ``undefined`` (``caseId`` when the first
   event has none, say) is present with the value ``MISSING``.
 * Input is plain JSON data, as everywhere in the Python port (see
-  ``bootstrap_impeachment``). A command is copied with ``copy.deepcopy``, so a
-  command holding a value JavaScript could not copy (a function, say) reaches
-  ``authenticate`` here; JavaScript refused it with ``DataCloneError`` before
-  authenticating. A ``READ`` is then answered; a write is refused as
-  ``INVALID_JSON`` with nothing written.
+  ``bootstrap_impeachment``). A value in the command that is not a ``dict`` or
+  ``list`` is copied with ``copy.deepcopy``, so one JavaScript could not copy
+  (a function, say) reaches ``authenticate`` here; JavaScript refused it with
+  ``DataCloneError`` before authenticating. A ``READ`` is then answered. A
+  write is refused as ``INVALID_JSON`` with nothing written, unless the value
+  is the command's ``stream`` field, which the service replaces with
+  ``case:<caseId>`` before the store hashes the command; that write goes
+  ahead.
 * An ``int`` beyond 2**53 - 1 in a command or principal that writes is refused
   as ``INVALID_JSON``, and ``replay_impeachment`` compares such ``int`` values
   exactly (two of them can be two accusation participants). JavaScript held
@@ -81,9 +88,7 @@ Deliberate differences from the JavaScript version:
   store reads journals that way, so a stored journal replays as in JavaScript.
 * A command that writes goes through ``canonical`` in the store, so a field
   nested more than 62 levels deep is refused as ``INVALID_JSON``; JavaScript
-  accepted about 3,000 levels. Beyond about 490 levels, copying the command
-  raises ``RecursionError`` before anything is read or written, for ``READ``
-  too.
+  accepted about 3,000 levels. Copying a command has no depth limit.
 * An identifier holding half of a surrogate pair is refused as
   ``INVALID_IDENTIFIER`` (a principal's ID as ``UNAUTHORIZED``), as everywhere
   in the Python port; JavaScript accepted it.
@@ -271,25 +276,35 @@ def replay_impeachment(events: list) -> dict:
 # --- the service ----------------------------------------------------------------
 
 
-def _in_javascript_order(value: Any) -> Any:
-    """Put every ``dict`` in a private copy into JavaScript's key order, in place: index-like keys first, by number.
+def _javascript_copy(value: Any) -> Any:
+    """``structuredClone`` for the service: a private copy whose every ``dict`` and ``list`` is new.
 
-    In place, so a value shared or nested inside itself in the copy stays so. Not recursive, so depth costs no stack.
+    Each ``dict`` gets JavaScript's key order (keys that look like array indexes first, by number, then the rest as
+    added). A container shared, or nested inside itself, stays so in the copy. Anything else is copied with
+    ``copy.deepcopy``. The caller's value is never changed. Not recursive, so depth costs no stack.
     """
-    pending, seen = [value], set()
+    memo: dict[int, Any] = {}
+    pending: list = []
+
+    def copy_of(item: Any) -> Any:
+        kind = type(item)
+        if kind is not dict and kind is not list:
+            return copy.deepcopy(item, memo)
+        if id(item) not in memo:
+            memo[id(item)] = {} if kind is dict else []
+            pending.append(item)
+        return memo[id(item)]
+
+    root = copy_of(value)
     while pending:
         item = pending.pop()
-        if id(item) in seen or not isinstance(item, (dict, list)):
-            continue
-        seen.add(id(item))
-        if isinstance(item, dict):
-            entries = _entries(item)
-            item.clear()
-            item.update(entries)
-            pending.extend(child for _, child in entries)
+        made = memo[id(item)]
+        if type(item) is dict:
+            for key, child in _entries(item):
+                made[key] = copy_of(child)
         else:
-            pending.extend(item)
-    return value
+            made.extend(copy_of(child) for child in item)
+    return root
 
 
 def _require_principal(value: Any) -> dict:
@@ -345,10 +360,10 @@ class BootstrapImpeachmentService:
 
     def execute(self, command_input: Any, credential: Any = MISSING) -> dict:
         """Authenticate one command and answer it; the result is the case state after it."""
-        command = _in_javascript_order(copy.deepcopy(command_input))
+        command = _javascript_copy(command_input)
         case_id = require_id(_get(command, "caseId"))
         require_id(_get(command, "commandId"))
-        principal = _require_principal(self._authenticate(copy.deepcopy(command), credential))
+        principal = _require_principal(self._authenticate(_javascript_copy(command), credential))
         kind = _get(command, "type")
         stream = f"case:{case_id}"
         if _same(kind, "READ"):

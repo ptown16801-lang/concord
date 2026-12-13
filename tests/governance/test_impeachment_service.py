@@ -857,6 +857,73 @@ class ImpeachmentServicePortTest(ServiceCase):
         # The caller's own object is not reordered.
         self.assertEqual(list(sent)[-2:], ["2", "1"])
 
+    def test_the_credential_is_handed_over_unchanged_and_the_callers_values_are_never_changed(self):
+        received = []
+
+        def authenticate(command, credential):
+            received.append(credential)
+            return {"id": "clerk"}
+
+        class SelfCopying(dict):
+            """Not plain data: copying it gives the same object back."""
+
+            def __deepcopy__(self, memo):
+                return self
+
+        f = self.fixture()
+        service = BootstrapImpeachmentService(event_store=f.store, authenticate=authenticate, sources=f.sources)
+        credential = parse_json('{"ordinary":true,"2":2,"1":1}')
+        mapping = SelfCopying(ordinary=1)
+        mapping.update({"2": 2, "1": 1})
+        self.assertEqual(
+            self.code(lambda: service.execute(f.command("READ", extra=mapping), credential)), "CASE_NOT_FOUND"
+        )
+        self.assertIs(received[0], credential)
+        self.assertEqual(list(credential), ["ordinary", "2", "1"])
+        self.assertEqual(list(mapping), ["ordinary", "2", "1"])
+
+    def test_copying_keeps_shared_and_self_containing_values_and_has_no_depth_limit(self):
+        seen = []
+        f = self.fixture()
+        service = BootstrapImpeachmentService(
+            event_store=f.store, authenticate=lambda c, cr: seen.append(c) or {"id": "clerk"}, sources=f.sources
+        )
+        shared = {"b": 1, "1": 0}
+        looped = []
+        looped.append(looped)
+        deep = "x"
+        for _ in range(3000):
+            deep = [deep]
+        self.assertEqual(
+            self.code(lambda: service.execute(f.command("READ", a=shared, b=shared, loop=looped, deep=deep), {})),
+            "CASE_NOT_FOUND",
+        )
+        copied = seen[0]
+        self.assertIs(copied["a"], copied["b"])
+        self.assertIsNot(copied["a"], shared)
+        self.assertEqual(list(copied["a"]), ["1", "b"])
+        self.assertIs(copied["loop"][0], copied["loop"])
+        # A write of the same command is refused by the store's JSON check, with nothing written.
+        self.assertEqual(self.code(lambda: service.execute(f.command("NOT_A_COMMAND", deep=deep), {})), "INVALID_JSON")
+        self.assertEqual(
+            self.code(lambda: service.execute(f.command("NOT_A_COMMAND", loop=looped), {})), "INVALID_JSON"
+        )
+        self.assertEqual(f.store.load("case:case"), [])
+
+    def test_a_value_javascript_could_not_copy_reaches_the_authenticator(self):
+        calls = []
+        f = self.fixture()
+        service = BootstrapImpeachmentService(
+            event_store=f.store, authenticate=lambda c, cr: calls.append(c) or {"id": "clerk"}, sources=f.sources
+        )
+        self.assertEqual(self.code(lambda: service.execute(f.command("READ", extra=print), {})), "CASE_NOT_FOUND")
+        command = f.command("OPEN", accusedId="accused", extra=print)
+        self.assertEqual(self.code(lambda: service.execute(command, {})), "INVALID_JSON")
+        self.assertEqual(f.store.load("case:case"), [])
+        self.assertEqual(len(calls), 2)
+        # The stream field is replaced before the store hashes the command, so that write goes ahead.
+        self.assertEqual(service.execute(f.command("OPEN", accusedId="accused", stream=print), {})["version"], 1)
+
     def test_the_discrepancy_review_fixture_is_called_as_the_service_calls_it(self):
         state = replay_impeachment(
             [OPENED, {"type": "INPUT_DISCREPANCY", "stage": "ACCUSATION", "reason": "X", "version": 2}]
