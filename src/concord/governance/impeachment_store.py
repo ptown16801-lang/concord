@@ -30,6 +30,11 @@ Deliberate differences from the JavaScript version:
   ``INVALID_SNAPSHOT_ID``, and nothing is stored. JavaScript stored it under
   the replacement character.
 * ``close`` may be called twice. JavaScript raised an error the second time.
+* The connection never commits on its own (``autocommit=True``), and the
+  store reads rows through its own cursors. So an adapter handed the
+  connection inside a transaction can run a script without ending the
+  transaction, or set a ``row_factory`` without changing the store's rows, as
+  with JavaScript's SQLite.
 * The limits of ``canonical`` apply to everything journaled (see
   ``bootstrap_impeachment``). A stream holding a JavaScript event nested more
   than 62 levels deep can be read but not extended (the recorded answer adds
@@ -145,8 +150,9 @@ class ImpeachmentStore:
         require_id(filename)
         if filename == ":memory:":
             fail("DURABLE_STORE_REQUIRED")
-        # isolation_level=None: this class opens and closes every transaction itself.
-        self.database = sqlite3.connect(filename, timeout=5.0, isolation_level=None)
+        # autocommit=True: this class opens and closes every transaction itself, and the driver never commits on its
+        # own, so a statement or script an adapter runs on this connection inside a transaction cannot end it early.
+        self.database = sqlite3.connect(filename, timeout=5.0, autocommit=True)
         self._running = False  # a transact call is in progress
         self._unfinished = False  # a failed transact was interrupted before its rollback
         try:
@@ -162,6 +168,13 @@ class ImpeachmentStore:
             self.database.close()
             raise
 
+    def _execute(self, sql: str, parameters: tuple = ()) -> sqlite3.Cursor:
+        """Run one statement on a cursor of the store's own, whose rows are plain tuples whatever row_factory an
+        adapter set on the connection."""
+        cursor = self.database.cursor()
+        cursor.row_factory = None
+        return cursor.execute(sql, parameters)
+
     def __enter__(self) -> Self:
         return self
 
@@ -174,7 +187,7 @@ class ImpeachmentStore:
     def load(self, stream: Any) -> list:
         """Every event of one stream, oldest first."""
         _name(stream, "stream")
-        rows = self.database.execute(
+        rows = self._execute(
             "SELECT body FROM impeachment_events WHERE stream=? ORDER BY version", (stream,)
         ).fetchall()
         return [_stored_json(row[0]) for row in rows]
@@ -188,7 +201,7 @@ class ImpeachmentStore:
             # JavaScript's SQLite refuses the nested BEGIN the same way.
             raise sqlite3.OperationalError("cannot start a transaction within a transaction")
         if self._unfinished and self.database.in_transaction:
-            self.database.execute("ROLLBACK")
+            self._execute("ROLLBACK")
         self._unfinished = False
         self._running = True
         try:
@@ -208,15 +221,15 @@ class ImpeachmentStore:
         # A transaction the caller opened on this connection is not ours to undo.
         callers_own = self.database.in_transaction
         try:
-            self.database.execute("BEGIN IMMEDIATE")
-            prior = self.database.execute(
+            self._execute("BEGIN IMMEDIATE")
+            prior = self._execute(
                 "SELECT digest,response FROM impeachment_commands WHERE stream=? AND command_id=?",
                 (stream, command_id),
             ).fetchone()
             if prior is not None:
                 if prior[0] != request_digest:
                     fail("COMMAND_ID_CONFLICT")
-                self.database.execute("COMMIT")
+                self._execute("COMMIT")
                 return _stored_json(prior[1])
             history = self.load(stream)
             expected = _field(command, "expectedVersion")
@@ -240,16 +253,16 @@ class ImpeachmentStore:
                     }
                 )
             for event in stamped:
-                self.database.execute(
+                self._execute(
                     "INSERT INTO impeachment_events(stream,version,body) VALUES (?,?,?)",
                     (stream, event["version"], canonical(event)),
                 )
             response = [*history, *stamped]
-            self.database.execute(
+            self._execute(
                 "INSERT INTO impeachment_commands VALUES (?,?,?,?)",
                 (stream, command_id, request_digest, canonical(response)),
             )
-            self.database.execute("COMMIT")
+            self._execute("COMMIT")
             return response
         except BaseException:
             # A failed statement can already have ended the transaction; rolling back
@@ -259,7 +272,7 @@ class ImpeachmentStore:
                 raise
             self._unfinished = True
             if self.database.in_transaction:
-                self.database.execute("ROLLBACK")
+                self._execute("ROLLBACK")
             self._unfinished = False
             raise
 
@@ -282,10 +295,10 @@ class ImpeachmentStore:
             reject("INVALID_SNAPSHOT_ID")
         source_hash = source_data(authority, source, lambda: digest(source))
         latest = "SELECT MAX(version) FROM impeachment_sources WHERE scope=?"
-        newest = self.database.execute(latest, (scope,)).fetchone()[0]
+        newest = self._execute(latest, (scope,)).fetchone()[0]
         if newest is not None and version < newest:
             reject("STALE_SOURCE")
-        existing = self.database.execute(
+        existing = self._execute(
             "SELECT scope,version,snapshot_id,digest FROM impeachment_sources"
             " WHERE scope=? AND (version=? OR snapshot_id=?)",
             (scope, version, snapshot_id),
@@ -294,12 +307,10 @@ class ImpeachmentStore:
             if len(existing) != 1 or existing[0][1:] != (version, snapshot_id, source_hash):
                 reject("NON_IDEMPOTENT_SOURCE")
             return
-        newest = self.database.execute(latest, (scope,)).fetchone()[0]
+        newest = self._execute(latest, (scope,)).fetchone()[0]
         if newest is not None and version < newest:
             reject("STALE_SOURCE")
-        self.database.execute(
-            "INSERT INTO impeachment_sources VALUES (?,?,?,?)", (scope, version, snapshot_id, source_hash)
-        )
+        self._execute("INSERT INTO impeachment_sources VALUES (?,?,?,?)", (scope, version, snapshot_id, source_hash))
 
 
 def _truthy(value: Any) -> bool:

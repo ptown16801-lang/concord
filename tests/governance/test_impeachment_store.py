@@ -225,18 +225,22 @@ class ImpeachmentStorePortTest(StoreCase):
     def test_an_interrupted_rollback_is_undone_before_the_next_command(self):
         command = {"stream": "s", "commandId": "c", "expectedVersion": 0}
 
-        class Interrupting(sqlite3.Connection):
-            interrupt = False
-
+        class InterruptingCursor(sqlite3.Cursor):
             def execute(self, sql, *parameters):
-                if self.interrupt and sql == "ROLLBACK":
-                    self.interrupt = False
+                if self.connection.interrupt and sql == "ROLLBACK":
+                    self.connection.interrupt = False
                     raise KeyboardInterrupt
                 return super().execute(sql, *parameters)
 
+        class Interrupting(sqlite3.Connection):
+            interrupt = False
+
+            def cursor(self, factory=InterruptingCursor):
+                return super().cursor(factory)
+
         real = self.store.database
         real.close()
-        self.store.database = sqlite3.connect(self.filename, timeout=5.0, isolation_level=None, factory=Interrupting)
+        self.store.database = sqlite3.connect(self.filename, timeout=5.0, autocommit=True, factory=Interrupting)
 
         def writes_then_fails(history, database):
             database.execute("INSERT INTO impeachment_events VALUES ('s',1,'{}')")

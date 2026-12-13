@@ -1720,6 +1720,49 @@ class SourceCapturePortTest(ServiceCase):
                     ("INVALID_AUTHORITY_SOURCES", [{"authority": "population", "snapshotId": "population:1"}]),
                 )
 
+    def test_what_an_adapter_runs_on_the_connection_cannot_end_the_transaction_or_change_the_stores_rows(self):
+        # The adapters get the transaction's connection, as in JavaScript. A script cannot commit part of a command,
+        # and a row factory cannot change the rows the store reads.
+        def rows(f):
+            database = sqlite3.connect(f.filename)
+            try:
+                return [
+                    database.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                    for table in ("impeachment_events", "impeachment_commands", "impeachment_sources")
+                ]
+            finally:
+                database.close()
+
+        f = self.fixture()
+        capture = f.sources.capture
+
+        def scripted(state, database):
+            database.executescript("SELECT 1;")
+            return capture(state, database)
+
+        f.sources.capture = scripted
+        f.run("OPEN", accusedId="accused")
+        self.assertEqual(self.code(lambda: f.run("ENTER_STAGE", seed="seed")), "SEED_NOT_COMMITTED")
+        self.assertEqual(rows(f), [1, 1, 0])
+        committed = f.run("COMMIT_SEED", seedCommitment=seed_commitment("seed"))
+        self.assertEqual(committed["commitments"]["ACCUSATION"]["seedCommitment"], seed_commitment("seed"))
+        self.assertEqual(rows(f), [2, 2, 7])
+        self.assertFalse(f.store.database.in_transaction)
+
+        g = self.fixture()
+        capture = g.sources.capture
+
+        def dictionaries(state, database):
+            database.row_factory = lambda cursor, row: {
+                d[0]: value for d, value in zip(cursor.description, row, strict=True)
+            }
+            return capture(state, database)
+
+        g.sources.capture = dictionaries
+        g.run("OPEN", accusedId="accused")
+        self.assertEqual(g.empanel()["status"], "ACCUSATION_EMPANELED")
+        self.assertEqual(g.run("READ")["status"], "ACCUSATION_EMPANELED")
+
     def test_a_capture_key_that_is_not_text_is_a_malformed_capture(self):
         f = self.fixture()
         f.sources.capture = lambda state, database: {**copy.deepcopy(f.s), 7: "seven", "snapshotId": "capture:7"}

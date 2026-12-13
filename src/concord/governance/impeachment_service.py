@@ -17,8 +17,10 @@ assignment adapter's code list, each remembered by the store, per authority
 where a source is built from several; and any auxiliary fields, which are
 hashed with the snapshot but not remembered), the seed commitment and
 reveal, the panel calculator, the second capture that catches a change during
-assignment, and the source hold (an ``INPUT_DISCREPANCY`` event) that a
-discrepancy in any of these writes. It also adds ``RESOLVE_REVIEW`` while a
+assignment, and the source holds: a discrepancy in a capture, in the
+commitment check or in the second capture is journaled as an
+``INPUT_DISCREPANCY`` event, and one the calculator finds as the
+``STAGE_PLANNED`` event's plan with a review status (both hold the case). It also adds ``RESOLVE_REVIEW`` while a
 source hold is open, with the review adapter's receipt. Not yet ported (part
 3): ``CLOSE_STAGE``, ballot and evidence receipts, ``POST_FREEZE_WAIT`` and
 ``RESOLVE_REVIEW`` with no source hold open (post-freeze review). Such a
@@ -61,8 +63,9 @@ Deliberate differences from the JavaScript version:
 * An adapter's answer is plain JSON data throughout: ``dict`` (with text
   keys), ``list``, ``str``, ``int``, ``float``, ``bool`` and ``None``, each of
   exactly that type. Only actual types are looked at, so the service runs none
-  of an answer's code; a native coroutine that has not started is closed, and
-  any other value is left as it is. Anything else fails where JavaScript's
+  of an answer's code. An answer that is itself a native coroutine that has
+  not started is closed; a coroutine inside an answer is refused with it but
+  left as it is (Python may warn that it was never awaited). Anything else fails where JavaScript's
   ``canonical`` runs, as a class instance fails there: in a named source, a
   contributing authority or an auxiliary field it is
   ``MALFORMED_SOURCE_SNAPSHOT`` for that authority; in an assignment
@@ -163,7 +166,9 @@ Deliberate differences from the JavaScript version:
 * An identifier holding half of a surrogate pair is refused as
   ``INVALID_IDENTIFIER`` (a principal's ID as ``UNAUTHORIZED``), as everywhere
   in the Python port; JavaScript accepted it. Inside a source it is a hold
-  instead, as the note on the store and calculator above says.
+  instead, as the note on the store and calculator above says, and in a
+  review receipt (a ``reviewerId``, say) the receipt is refused
+  (``INDEPENDENT_REVIEW_REQUIRED``) and the hold stays open.
 * Error wording is not part of the contract; error codes are.
 """
 
