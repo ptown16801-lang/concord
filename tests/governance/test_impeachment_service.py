@@ -615,24 +615,53 @@ class ImpeachmentServicePortTest(ServiceCase):
         self.assertEqual(touched, [])
         self.assertEqual(f.store.load("case:case"), [])
 
-    def test_an_await_method_added_after_a_first_check_is_still_refused(self):
+    def test_only_a_plain_dict_principal_is_accepted(self):
         class Principal(dict):
             pass
 
-        principal = Principal(id="clerk")
+        class HidingMeta(type):
+            """Reports an inheritance list without the class that defines __await__."""
+
+            @property
+            def __mro__(cls):
+                return (object,)
+
+        class HiddenAwait(dict, metaclass=HidingMeta):
+            def __await__(self):
+                return iter(())
+
+        class RaisingMeta(type):
+            @property
+            def __mro__(cls):
+                raise RuntimeError("__mro__ failed")
+
+        class Raising(dict, metaclass=RaisingMeta):
+            pass
+
+        later = Principal(id="clerk")
+        values = [Principal(id="clerk"), later, HiddenAwait(id="clerk"), Raising(id="clerk")]
         f = self.fixture()
-        service = BootstrapImpeachmentService(
-            event_store=f.store, authenticate=lambda command, credential: principal, sources=f.sources
-        )
-        # A first command checks the class while it has no __await__.
-        self.assertEqual(self.code(lambda: service.execute(f.command("READ"), {})), "CASE_NOT_FOUND")
+        for value in values:
+            with self.subTest(value=type(value).__name__):
+                service = BootstrapImpeachmentService(
+                    event_store=f.store, authenticate=lambda c, cr, v=value: v, sources=f.sources
+                )
+                self.assertEqual(self.code(lambda s=service: s.execute(f.command("READ"), {})), "UNAUTHORIZED")
+                command = f.command("OPEN", accusedId="accused")
+                self.assertEqual(self.code(lambda s=service, c=command: s.execute(c, {})), "UNAUTHORIZED")
+        # An __await__ added to a class after a first check changes nothing: the class itself is refused.
         Principal.__await__ = lambda self: iter(())
-        self.assertEqual(self.code(lambda: service.execute(f.command("OPEN", accusedId="accused"), {})), "UNAUTHORIZED")
-        Principal.__await__ = None  # not awaitable again: await would raise TypeError
-        self.assertEqual(service.execute(f.command("OPEN", accusedId="accused"), {})["version"], 1)
+        late = BootstrapImpeachmentService(event_store=f.store, authenticate=lambda c, cr: later, sources=f.sources)
+        self.assertEqual(self.code(lambda: late.execute(f.command("OPEN", accusedId="accused"), {})), "UNAUTHORIZED")
         rows = sqlite3.connect(f.filename)
         self.addCleanup(rows.close)
-        self.assertEqual(rows.execute("SELECT COUNT(*) FROM impeachment_commands").fetchone()[0], 1)
+        self.assertEqual(rows.execute("SELECT COUNT(*) FROM impeachment_commands").fetchone()[0], 0)
+        self.assertEqual(f.store.load("case:case"), [])
+        # The same content as a plain dict is accepted.
+        plain = BootstrapImpeachmentService(
+            event_store=f.store, authenticate=lambda c, cr: {"id": "clerk"}, sources=f.sources
+        )
+        self.assertEqual(plain.execute(f.command("OPEN", accusedId="accused"), {})["version"], 1)
 
     def test_a_principal_without_permission_is_refused_by_the_stand_in(self):
         f = self.fixture()

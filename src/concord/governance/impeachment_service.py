@@ -27,10 +27,13 @@ replay and extend a journal the other wrote.
 Deliberate differences from the JavaScript version:
 
 * ``authenticate`` is an ordinary function returning the principal, and
-  ``execute`` is not asynchronous. A function that returns an awaitable is
-  refused as ``UNAUTHORIZED``. The service runs none of the awaitable's code:
-  a coroutine that has not started is closed (so Python does not warn that it
-  was never awaited), and any other awaitable is left as it is.
+  ``execute`` is not asynchronous. The principal must be a plain ``dict``
+  (JavaScript took any object with an ``id``); anything else, a ``dict``
+  subclass or an awaitable included, is refused as ``UNAUTHORIZED``. For plain
+  JSON data the answers are the same, since only an object can have an ``id``.
+  The service runs none of an awaitable's code: a coroutine that has not
+  started is closed (so Python does not warn that it was never awaited), and
+  any other value is left as it is.
 * A credential left out reaches ``authenticate`` as ``MISSING`` (JavaScript's
   ``undefined``); an explicit ``None`` is ``null``.
 * The adapters are objects with methods named in Python style:
@@ -257,33 +260,19 @@ def replay_impeachment(events: list) -> dict:
 # --- the service ----------------------------------------------------------------
 
 
-def _refuse_awaitable(value: Any) -> None:
-    """Refuse an awaitable principal without running any of its code.
+def _require_principal(value: Any) -> dict:
+    """The principal must be a plain ``dict`` with an attributable ``id``; anything else is ``UNAUTHORIZED``.
 
-    The checks look only at the value's actual type, never at attributes the value supplies (``__class__``,
-    ``close``). Only a real coroutine that has not started is closed; closing it runs nothing. Any other awaitable
-    is left alone.
+    Only the value's actual type is looked at, never attributes it supplies (``__class__``, ``__await__``,
+    ``close``), so no other kind of value, awaitable or not, gets further. A real coroutine that has not started is
+    closed first, which runs none of its code and stops Python warning that it was never awaited.
     """
     kind = type(value)
-    if kind is types.CoroutineType:
-        if inspect.getcoroutinestate(value) == inspect.CORO_CREATED:
-            value.close()
+    if kind is types.CoroutineType and inspect.getcoroutinestate(value) == inspect.CORO_CREATED:
+        value.close()
+    if kind is not dict or not attributable(value.get("id", MISSING)):
         fail("UNAUTHORIZED")
-    generator_coroutine = kind is types.GeneratorType and bool(value.gi_code.co_flags & inspect.CO_ITERABLE_COROUTINE)
-    if generator_coroutine or _defines_await(kind):
-        fail("UNAUTHORIZED")
-
-
-def _defines_await(kind: type) -> bool:
-    """True when ``await`` would accept an instance of ``kind``: the nearest ``__await__`` on it is not ``None``.
-
-    Read from the classes themselves every time. ``issubclass(kind, Awaitable)`` remembers an earlier answer, so it
-    misses an ``__await__`` added to a class after the first check.
-    """
-    for base in kind.__mro__:
-        if "__await__" in base.__dict__:
-            return base.__dict__["__await__"] is not None
-    return False
+    return value
 
 
 def _adapter(owner: Any, name: str) -> Any:
@@ -327,10 +316,7 @@ class BootstrapImpeachmentService:
         command = copy.deepcopy(command_input)
         case_id = require_id(_get(command, "caseId"))
         require_id(_get(command, "commandId"))
-        principal = self._authenticate(copy.deepcopy(command), credential)
-        _refuse_awaitable(principal)
-        if not _truthy(principal) or not attributable(_get(principal, "id")):
-            fail("UNAUTHORIZED")
+        principal = _require_principal(self._authenticate(copy.deepcopy(command), credential))
         kind = _get(command, "type")
         stream = f"case:{case_id}"
         if _same(kind, "READ"):
