@@ -576,7 +576,11 @@ class ImpeachmentServicePortTest(ServiceCase):
                 return self.inner.__await__()
 
             cr_running = cr_suspended = False
-            cr_frame = None
+
+            @property
+            def cr_frame(self):
+                # The wrapped coroutine's real frame, so the value looks unstarted, not closed.
+                return self.inner.cr_frame
 
             @property
             def close(self):
@@ -610,6 +614,25 @@ class ImpeachmentServicePortTest(ServiceCase):
                 self.assertEqual(self.code(lambda s=refusing: s.execute(command, {})), "UNAUTHORIZED")
         self.assertEqual(touched, [])
         self.assertEqual(f.store.load("case:case"), [])
+
+    def test_an_await_method_added_after_a_first_check_is_still_refused(self):
+        class Principal(dict):
+            pass
+
+        principal = Principal(id="clerk")
+        f = self.fixture()
+        service = BootstrapImpeachmentService(
+            event_store=f.store, authenticate=lambda command, credential: principal, sources=f.sources
+        )
+        # A first command checks the class while it has no __await__.
+        self.assertEqual(self.code(lambda: service.execute(f.command("READ"), {})), "CASE_NOT_FOUND")
+        Principal.__await__ = lambda self: iter(())
+        self.assertEqual(self.code(lambda: service.execute(f.command("OPEN", accusedId="accused"), {})), "UNAUTHORIZED")
+        Principal.__await__ = None  # not awaitable again: await would raise TypeError
+        self.assertEqual(service.execute(f.command("OPEN", accusedId="accused"), {})["version"], 1)
+        rows = sqlite3.connect(f.filename)
+        self.addCleanup(rows.close)
+        self.assertEqual(rows.execute("SELECT COUNT(*) FROM impeachment_commands").fetchone()[0], 1)
 
     def test_a_principal_without_permission_is_refused_by_the_stand_in(self):
         f = self.fixture()

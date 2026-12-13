@@ -83,7 +83,7 @@ import copy
 import inspect
 import math
 import types
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable
 from typing import Any
 
 from concord.governance.bootstrap_impeachment import (
@@ -270,8 +270,20 @@ def _refuse_awaitable(value: Any) -> None:
             value.close()
         fail("UNAUTHORIZED")
     generator_coroutine = kind is types.GeneratorType and bool(value.gi_code.co_flags & inspect.CO_ITERABLE_COROUTINE)
-    if generator_coroutine or issubclass(kind, Awaitable):
+    if generator_coroutine or _defines_await(kind):
         fail("UNAUTHORIZED")
+
+
+def _defines_await(kind: type) -> bool:
+    """True when ``await`` would accept an instance of ``kind``: the nearest ``__await__`` on it is not ``None``.
+
+    Read from the classes themselves every time. ``issubclass(kind, Awaitable)`` remembers an earlier answer, so it
+    misses an ``__await__`` added to a class after the first check.
+    """
+    for base in kind.__mro__:
+        if "__await__" in base.__dict__:
+            return base.__dict__["__await__"] is not None
+    return False
 
 
 def _adapter(owner: Any, name: str) -> Any:
