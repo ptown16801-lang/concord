@@ -62,17 +62,18 @@ Deliberate differences from the JavaScript version:
   keys), ``list``, ``str``, ``int``, ``float``, ``bool`` and ``None``, each of
   exactly that type. Only actual types are looked at, so the service runs none
   of an answer's code; a native coroutine that has not started is closed, and
-  any other value is left as it is. Anything else is refused as JavaScript's
-  ``canonical`` refuses an object that is not a plain object or array: in a
-  named source or auxiliary field it is ``MALFORMED_SOURCE_SNAPSHOT``; in an
-  assignment validation, ``MALFORMED_SOURCE_SNAPSHOT`` for
-  ``assignmentValidation``; in a review receipt, ``INDEPENDENT_REVIEW_REQUIRED``.
-  For a named source this is checked before the source's other checks and
-  attributed to the source itself. JavaScript met it where its ``canonical``
-  ran, so it could first report ``INVALID_AUTHORITY_SOURCES`` or
-  ``INVALID_AUTHORITY_NAME``, or attribute it to a contributing authority. A
-  source reference reads a snapshot ID only from a plain ``dict``; JavaScript
-  also read one from a class instance.
+  any other value is left as it is. Anything else fails where JavaScript's
+  ``canonical`` runs, as a class instance fails there: in a named source, a
+  contributing authority or an auxiliary field it is
+  ``MALFORMED_SOURCE_SNAPSHOT`` for that authority; in an assignment
+  validation, ``MALFORMED_SOURCE_SNAPSHOT`` for ``assignmentValidation``; in a
+  review receipt, ``INDEPENDENT_REVIEW_REQUIRED``. Nothing is read from such a
+  value: JavaScript read a class instance's fields (its ``authoritySources``
+  or ``snapshotId``, say), so it could report another check first or cite the
+  instance's snapshot ID. JavaScript also accepted two things refused here: an
+  array subclass anywhere (its ``canonical`` takes any array), and a class
+  instance as an auxiliary field (it copied the field into a plain object
+  before checking it).
 * The capture must be a plain ``dict``: anything else, a ``dict`` subclass or
   an awaitable included, is ``SYNCHRONOUS_SNAPSHOT_REQUIRED``, as JavaScript
   treats a promise or a value that is not an object. JavaScript also took a
@@ -85,7 +86,10 @@ Deliberate differences from the JavaScript version:
   not plain data, so it is ``MALFORMED_SOURCE_SNAPSHOT`` (JavaScript gave the
   promise's code for any object with a ``then``).
 * A capture key that is not text is ``MALFORMED_SOURCE_SNAPSHOT``, attributed
-  to ``compositionCapture``; a JavaScript object has only text keys.
+  to ``compositionCapture``, found before anything is looked up in the
+  capture; a JavaScript object has only text keys. In any adapter answer, a
+  field is found by iterating until the answer's keys are known to be text, so
+  no key is hashed or compared.
 * An auxiliary capture field named ``__proto__`` is an ordinary field here,
   hashed and handed on like any other. In JavaScript copying it into the
   snapshot reaches the inherited ``__proto__`` setter: an object or ``null``
@@ -186,7 +190,6 @@ from concord.governance.bootstrap_impeachment import (
     _same,
     _truthy,
     canonical,
-    copy_source,
     digest,
     fail,
     input_discrepancy,
@@ -436,11 +439,21 @@ def _plain_json(value: Any) -> bool:
     return True
 
 
+def _text_keys(value: dict) -> bool:
+    """True when every key of a ``dict`` is exactly text. Iterating looks at no key's code; a lookup would."""
+    return all(type(key) is str for key in value)
+
+
+def _field(value: dict, name: str) -> Any:
+    """``value[name]``, found by iterating, so a key that is not text is never hashed or compared."""
+    return next((child for key, child in value.items() if type(key) is str and key == name), MISSING)
+
+
 def _promise(value: Any) -> bool:
     """What stands for a JavaScript promise: a plain ``dict`` whose ``then`` field is set (any value but ``false``,
     ``0``, ``""``, ``null`` or a missing one, as JavaScript reads it), or a native coroutine."""
     if type(value) is dict:
-        then = value.get("then", MISSING)
+        then = _field(value, "then")
         return then is not MISSING and (not _plain_json(then) or _truthy(then))
     return type(value) is types.CoroutineType
 
@@ -451,17 +464,48 @@ def _id_only(value: Any) -> Any:
     reference marks INVALID, as JavaScript marks any ID that is not text)."""
     if type(value) is not dict:
         return MISSING
-    snapshot_id = value.get("snapshotId", MISSING)
+    snapshot_id = _field(value, "snapshotId")
     if snapshot_id is MISSING:
         return {}
     return {"snapshotId": snapshot_id if _plain_json(snapshot_id) else None}
 
 
-def _javascript_keys(value: dict) -> list:
-    """A plain ``dict``'s keys in JavaScript's order (index-like text first, by number, then the rest as added),
-    looking only at their actual types."""
-    indexes = sorted((key for key in value if type(key) is str and is_index_key(key)), key=int)
-    return [*indexes, *(key for key in value if not (type(key) is str and is_index_key(key)))]
+def _strict_canonical(value: Any) -> str:
+    """``canonical`` as JavaScript's refuses: also anything that is not plain JSON data (``_plain_json``)."""
+    if not _plain_json(value):
+        fail("INVALID_JSON")
+    return canonical(value)
+
+
+def _javascript_items(value: dict) -> list:
+    """A plain ``dict``'s items in JavaScript's order, found by iterating (no key is hashed or compared)."""
+    items = list(value.items())
+    index = sorted(
+        ((key, child) for key, child in items if type(key) is str and is_index_key(key)), key=lambda kv: int(kv[0])
+    )
+    return [*index, *((key, child) for key, child in items if not (type(key) is str and is_index_key(key)))]
+
+
+def _copy_source(authority: str, raw: Any) -> Any:
+    """``copy_source`` with JavaScript's ``canonical`` at each point it runs: what is not plain JSON data fails
+    there, as a class instance fails in JavaScript, and nothing is read from it. References read a snapshot ID
+    only from a plain ``dict`` (``_id_only``)."""
+
+    def read() -> Any:
+        contributors = _field(raw, "authoritySources") if type(raw) is dict else MISSING
+        if contributors is not MISSING and contributors is not None:
+            if type(contributors) is list or _scalar(type(contributors)):
+                input_discrepancy("INVALID_AUTHORITY_SOURCES", [source_reference(authority, _id_only(raw))])
+            if type(contributors) is dict:
+                for name, own in _javascript_items(contributors):
+                    if not (type(name) is str and attributable(name)):
+                        input_discrepancy("INVALID_AUTHORITY_NAME", [source_reference(authority, _id_only(raw))])
+                    source_data(name, _id_only(own), lambda own=own: _strict_canonical(own))
+        if raw is not MISSING:
+            _strict_canonical(raw)
+        return copy.deepcopy(raw)
+
+    return source_data(authority, _id_only(raw), read)
 
 
 def _require_principal(value: Any) -> dict:
@@ -596,9 +640,7 @@ class BootstrapImpeachmentService:
             receipt = read()
             _close_unstarted(receipt)
             if type(receipt) is dict and not _promise(receipt):
-                if not _plain_json(receipt):
-                    fail("INVALID_JSON")
-                canonical(receipt)
+                _strict_canonical(receipt)
             return receipt
         except Exception:  # noqa: BLE001 - JavaScript's bare catch: any failure is a refused receipt
             fail(_RECEIPT_REFUSAL[authority])
@@ -652,6 +694,9 @@ class BootstrapImpeachmentService:
         captured = source_data(
             "compositionCapture", MISSING, lambda: self._sources.capture(_javascript_copy(state), database)
         )
+        if type(captured) is dict and not _text_keys(captured):
+            # Nothing is looked up in a capture with a key that is not text (a JavaScript object has none).
+            input_discrepancy("MALFORMED_SOURCE_SNAPSHOT", [source_reference("compositionCapture", _id_only(captured))])
         if type(captured) is not dict or _promise(captured):
             _close_unstarted(captured)
             input_discrepancy(
@@ -675,24 +720,17 @@ class BootstrapImpeachmentService:
                     input_discrepancy("MISSING_ASSIGNMENT_REASON_CODES", [source_reference(name, _id_only(raw))])
             else:
                 raw = captured.get(name, MISSING)
-            if raw is MISSING:
-                # A source left out stays out, as JavaScript's undefined; the store then refuses it.
-                snapshot[name] = MISSING
-                continue
-            if not _plain_json(raw):
-                input_discrepancy("MALFORMED_SOURCE_SNAPSHOT", [source_reference(name, _id_only(raw))])
-            copied = copy_source(name, raw)
-            snapshot[name] = source_data(name, raw, lambda c=copied: _nested_once(c))
+            copied = _copy_source(name, raw)
+            # A source left out stays out, as JavaScript's undefined; the store then refuses it.
+            snapshot[name] = copied if copied is MISSING else source_data(name, raw, lambda c=copied: _nested_once(c))
         # Unknown auxiliary fields are not silently exempt from source-data validation.
-        for name in _javascript_keys(captured):
-            if type(name) is str and name in SOURCE_NAMES:
+        for name, value in _javascript_items(captured):
+            if name in SOURCE_NAMES:
                 continue
 
-            def auxiliary(name: Any = name) -> Any:
-                value = captured[name]
-                if type(name) is not str or not _plain_json(value):
-                    fail("INVALID_JSON")
-                return copy.deepcopy(_nested_once(value))
+            def auxiliary(value: Any = value) -> Any:
+                _strict_canonical([value])  # as it sits one level inside the snapshot
+                return copy.deepcopy(value)
 
             snapshot[name] = source_data("compositionCapture", _id_only(captured), auxiliary)
         for name in SOURCE_NAMES:

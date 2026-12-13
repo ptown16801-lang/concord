@@ -1400,6 +1400,19 @@ class AwaitableDict(dict):
         Awaitable.closed.append(self)
 
 
+class HostileKey:
+    """A key that hashes like "then" and fails when compared: a lookup in a dict holding it would run its code."""
+
+    hashed = 0
+
+    def __hash__(self):
+        HostileKey.hashed += 1
+        return hash("then")
+
+    def __eq__(self, other):
+        raise RuntimeError("compared")
+
+
 class Hostile:
     """An object whose attribute lookups fail: only its type may be looked at."""
 
@@ -1541,6 +1554,18 @@ class SourceCapturePortTest(ServiceCase):
             (lambda s: s["office"].update(unused=[Plain()]), own),
             (lambda s: s["office"].update(unused={"x": Hostile()}), own),
             (lambda s: s["office"].update(unused=(1, 2)), own),
+            (lambda s: s["office"].update(offices=type("Offices", (list,), {})()), own),
+            # Inside a contributing authority, the refusal names that authority, as JavaScript's canonical does there.
+            (
+                lambda s: s["office"].update(
+                    authoritySources={"staffing": {"snapshotId": "staffing:1", "version": 1, "x": Plain()}}
+                ),
+                [{"authority": "staffing", "snapshotId": "staffing:1"}],
+            ),
+            (
+                lambda s: s["office"].update(authoritySources={"staffing": {"snapshotId": MISSING, "version": 1}}),
+                [{"authority": "staffing", "snapshotId": None, "snapshotIdStatus": "MISSING"}],
+            ),
             (
                 lambda s: s["office"].update(snapshotId=Hostile()),
                 [{"authority": "office", "snapshotId": None, "snapshotIdStatus": "INVALID"}],
@@ -1595,6 +1620,66 @@ class SourceCapturePortTest(ServiceCase):
                 before = f.store.load("case:case")
                 self.assertEqual(self.code(lambda f=f: f.run("RESOLVE_REVIEW")), "INDEPENDENT_REVIEW_REQUIRED")
                 self.assertEqual(f.store.load("case:case"), before)
+
+    def test_a_key_in_an_answer_is_never_hashed_or_compared_and_the_hold_is_still_journaled(self):
+        # A key that is not text cannot occur in JavaScript. Here no lookup touches it, so it cannot make the command
+        # fail before the hold is written: the defect is journaled and later sources need the review. Each answer is
+        # built once, so any hashing during a command would be the service's.
+        key = HostileKey()
+
+        def untouched(call):
+            before = HostileKey.hashed
+            result = call()
+            self.assertEqual(HostileKey.hashed, before)
+            return result
+
+        capture = {**snapshot(), key: 1}
+        f = self.fixture()
+        f.sources.capture = lambda state, database: capture
+        f.run("OPEN", accusedId="accused")
+        missing = [{"authority": "compositionCapture", "snapshotId": None, "snapshotIdStatus": "MISSING"}]
+        self.assertEqual(untouched(lambda: self.held(f)), ("MALFORMED_SOURCE_SNAPSHOT", missing))
+        f.sources.capture = lambda state, database: copy.deepcopy(f.s)
+        self.assertEqual(self.code(lambda: f.run("ENTER_STAGE", seed="seed")), "INDEPENDENT_REVIEW_REQUIRED")
+
+        codes = {**snapshot()["assignmentValidation"], key: 1}
+        g = self.fixture()
+        g.sources.assignment_reason_codes = lambda state, database: codes
+        g.run("OPEN", accusedId="accused")
+        self.assertEqual(
+            untouched(lambda: self.held(g)),
+            ("MALFORMED_SOURCE_SNAPSHOT", [{"authority": "assignmentValidation", "snapshotId": "assignment:1"}]),
+        )
+
+        h = self.fixture()
+        population = {**snapshot()["population"], "authoritySources": {key: {"snapshotId": "role:1", "version": 1}}}
+        with_population = {**snapshot(), "population": population}
+        h.sources.capture = lambda state, database: with_population
+        h.run("OPEN", accusedId="accused")
+        self.assertEqual(
+            untouched(lambda: self.held(h)),
+            ("INVALID_AUTHORITY_NAME", [{"authority": "population", "snapshotId": "population:1"}]),
+        )
+
+        answer = {**valid("p1"), key: 1}
+        v = self.fixture()
+        v.sources.validate_assignment = validator(lambda i: answer)
+        v.run("OPEN", accusedId="accused")
+        v.run("COMMIT_SEED", seedCommitment=seed_commitment("seed"))
+        self.assertEqual(
+            untouched(lambda: self.held(v, "ENTER_STAGE", seed="seed")),
+            ("MALFORMED_SOURCE_SNAPSHOT", [{"authority": "assignmentValidation", "snapshotId": "assignment:1"}]),
+        )
+
+        receipt = {}
+        r = self.fixture(review=review_of(lambda state: receipt))
+        r.run("OPEN", accusedId="accused")
+        r.s["office"]["offices"] = None
+        held = r.empanel()
+        receipt.update({**discrepancy_receipt(held), key: 1})
+        before = r.store.load("case:case")
+        self.assertEqual(untouched(lambda: self.code(lambda: r.run("RESOLVE_REVIEW"))), "INDEPENDENT_REVIEW_REQUIRED")
+        self.assertEqual(r.store.load("case:case"), before)
 
     def test_a_capture_key_that_is_not_text_is_a_malformed_capture(self):
         f = self.fixture()
