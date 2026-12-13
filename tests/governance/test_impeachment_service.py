@@ -103,6 +103,10 @@ def discrepancy_receipt(state):
     }
 
 
+# The JavaScript test's discrepancyReview: the service calls review.assess(state, commandType, db).
+discrepancy_review = SimpleNamespace(assess=lambda state, command_type, database: discrepancy_receipt(state))
+
+
 class Fixture:
     """The JavaScript test's ``fixture(t, s, options)``."""
 
@@ -271,6 +275,53 @@ class ImpeachmentServiceTest(ServiceCase):
                 self.assertEqual(self.code(lambda cmd=cmd: f.execute(cmd)), "INVALID_IDENTIFIER")
         self.assertEqual(f.store.load("case:case"), [])
         self.assertEqual(f.run("OPEN", accusedId="accused")["status"], "REPORTED")
+
+    def test_s15_s18_persisted_stage_stays_frozen_across_staffing_conflict_changes_and_restart(self):
+        # The last assertions: after restart a convicted case reads as CONVICTED and refuses CLOSE_STAGE. The case
+        # is the one the JavaScript wrote (snapshot(8)); opening its file is the restart. The frozen-panel and
+        # trial assertions before them need parts 2 and 3.
+        clerk = command_authenticator({"clerk": {"key": KEY, "permissions": PERMISSIONS}})
+        _, store, service, _ = self.recorded_case("convicted", authenticate=clerk)
+        before = store.load("case:convicted")
+        read = {"type": "READ", "caseId": "convicted", "commandId": "read"}
+        self.assertEqual(service.execute(read, Fixture.credential(read))["status"], "CONVICTED")
+        close = {"type": "CLOSE_STAGE", "caseId": "convicted", "commandId": "close", "expectedVersion": len(before)}
+        self.assertEqual(self.code(lambda: service.execute(close, Fixture.credential(close))), "CASE_TERMINAL")
+        self.assertEqual(store.load("case:convicted"), before)
+
+    def f1_hold_refuses_fresh_commands_across_restart(self, stage, origin):
+        # The part of "F1 <stage> <origin> discrepancy requires independent resolution across restart" before the
+        # review: the hold the JavaScript journaled survives a restart and refuses a fresh commitment and stage
+        # entry without writing. The RESOLVE_REVIEW assertions need part 2.
+        name = f"f1-{stage.lower()}-{origin}"
+        clerk = command_authenticator({"clerk": {"key": KEY, "permissions": PERMISSIONS}})
+        _, store, service, _ = self.recorded_case(name, authenticate=clerk)
+        history = store.load(f"case:{name}")
+        read = {"type": "READ", "caseId": name, "commandId": "read"}
+        self.assertEqual(service.execute(read, Fixture.credential(read))["status"], f"{stage}_INPUT_DISCREPANCY_REVIEW")
+        for number, (kind, extra) in enumerate(
+            [("COMMIT_SEED", {"seedCommitment": seed_commitment("fresh")}), ("ENTER_STAGE", {"seed": "initial"})]
+        ):
+            command = {"type": kind, "caseId": name, "commandId": f"fresh{number}", "expectedVersion": len(history)}
+            command.update(extra)
+            with self.subTest(kind=kind):
+                self.assertEqual(
+                    self.code(lambda c=command: service.execute(c, Fixture.credential(c))),
+                    "INDEPENDENT_REVIEW_REQUIRED",
+                )
+                self.assertEqual(store.load(f"case:{name}"), history)
+
+    def test_f1_accusation_capture_discrepancy_requires_independent_resolution_across_restart(self):
+        self.f1_hold_refuses_fresh_commands_across_restart("ACCUSATION", "capture")
+
+    def test_f1_accusation_plan_discrepancy_requires_independent_resolution_across_restart(self):
+        self.f1_hold_refuses_fresh_commands_across_restart("ACCUSATION", "plan")
+
+    def test_f1_trial_capture_discrepancy_requires_independent_resolution_across_restart(self):
+        self.f1_hold_refuses_fresh_commands_across_restart("TRIAL", "capture")
+
+    def test_f1_trial_plan_discrepancy_requires_independent_resolution_across_restart(self):
+        self.f1_hold_refuses_fresh_commands_across_restart("TRIAL", "plan")
 
     def test_p2_an_unstamped_event_has_no_journal_reference_to_cite(self):
         # The last assertion of "P2 the journaled frozen panels attribute ACCUSED and prior participation to the
@@ -778,6 +829,41 @@ class ImpeachmentServicePortTest(ServiceCase):
         self.assertEqual(len(replay_impeachment(json.loads(roster))["accusationParticipants"]), 2)
         self.assertEqual(len(replay_impeachment(parse_json(roster))["accusationParticipants"]), 1)
 
+    def test_the_authenticator_sees_the_keys_in_javascript_order(self):
+        seen = []
+
+        def authenticate(command, credential):
+            seen.append((list(command), list(command["extra"]), list(command["extra"]["inner"])))
+            return {"id": "clerk"} if next(iter(command)) == "1" else None
+
+        f = self.fixture()
+        service = BootstrapImpeachmentService(event_store=f.store, authenticate=authenticate, sources=f.sources)
+        text = (
+            '{"type":"OPEN","caseId":"case","commandId":"c","expectedVersion":0,"accusedId":"accused",'
+            '"extra":{"b":1,"10":2,"2":3,"inner":{"z":0,"0":1}},"2":0,"1":0}'
+        )
+        sent = parse_json(text)
+        self.assertEqual(service.execute(sent, {})["version"], 1)
+        self.assertEqual(
+            seen,
+            [
+                (
+                    ["1", "2", "type", "caseId", "commandId", "expectedVersion", "accusedId", "extra"],
+                    ["2", "10", "b", "inner"],
+                    ["0", "z"],
+                )
+            ],
+        )
+        # The caller's own object is not reordered.
+        self.assertEqual(list(sent)[-2:], ["2", "1"])
+
+    def test_the_discrepancy_review_fixture_is_called_as_the_service_calls_it(self):
+        state = replay_impeachment(
+            [OPENED, {"type": "INPUT_DISCREPANCY", "stage": "ACCUSATION", "reason": "X", "version": 2}]
+        )
+        receipt = discrepancy_review.assess(copy.deepcopy(state), "RESOLVE_REVIEW", None)
+        self.assertEqual((receipt["discrepancyVersion"], receipt["reviewedStateVersion"]), (2, 2))
+
     # --- replay --------------------------------------------------------------------------------------------
 
     def test_replay_follows_every_event_type(self):
@@ -966,7 +1052,21 @@ class ImpeachmentServicePortTest(ServiceCase):
     def test_every_javascript_case_journal_replays_and_answers_its_recorded_commands(self):
         names = list(parse_json(FIXTURE.read_text())["cases"])
         self.assertEqual(
-            names, ["opened", "convicted", "rejected", "waiting", "held", "resolved", "trial-hold", "post-freeze"]
+            names,
+            [
+                "opened",
+                "convicted",
+                "rejected",
+                "waiting",
+                "held",
+                "resolved",
+                "trial-hold",
+                "post-freeze",
+                "f1-accusation-capture",
+                "f1-accusation-plan",
+                "f1-trial-capture",
+                "f1-trial-plan",
+            ],
         )
         kinds = set()
         for name in names:

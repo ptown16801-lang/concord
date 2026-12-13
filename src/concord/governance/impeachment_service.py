@@ -27,13 +27,15 @@ replay and extend a journal the other wrote.
 Deliberate differences from the JavaScript version:
 
 * ``authenticate`` is an ordinary function returning the principal, and
-  ``execute`` is not asynchronous. The principal must be a plain ``dict``
-  (JavaScript took any object with an ``id``); anything else, a ``dict``
-  subclass or an awaitable included, is refused as ``UNAUTHORIZED``. For plain
-  JSON data the answers are the same, since only an object can have an ``id``.
-  The service runs none of an awaitable's code: a coroutine that has not
-  started is closed (so Python does not warn that it was never awaited), and
-  any other value is left as it is.
+  ``execute`` is not asynchronous. The principal must be a plain ``dict``;
+  anything else, a ``dict`` subclass or an awaitable included, is refused as
+  ``UNAUTHORIZED``. JavaScript took any object with an ``id``: a class
+  instance could ``READ``, and a write then failed on it as ``INVALID_JSON``.
+  Among JSON values only an object can have an ``id``, so this shape rule
+  changes no answer for JSON input; the ID itself follows the shared rules
+  (see the surrogate note below). The service runs none of an awaitable's
+  code: a coroutine that has not started is closed (so Python does not warn
+  that it was never awaited), and any other value is left as it is.
 * A credential left out reaches ``authenticate`` as ``MISSING`` (JavaScript's
   ``undefined``); an explicit ``None`` is ``null``.
 * The adapters are objects with methods named in Python style:
@@ -47,22 +49,30 @@ Deliberate differences from the JavaScript version:
   ``DURABLE_STORE_REQUIRED``; JavaScript raised ``TypeError`` when its options
   object was left out.
 * ``replay_impeachment`` takes a ``list``; anything else raises ``TypeError``.
-  JavaScript reported ``CASE_NOT_FOUND`` for an object without ``length`` and
-  replayed text one character at a time.
+  JavaScript reported ``CASE_NOT_FOUND`` for empty text or an object without
+  ``length``, and ``UNKNOWN_EVENT`` for other text (its characters are not
+  events).
 * A journal event whose ``stage`` converts to the text ``__proto__`` (the text
   itself, or a list holding only it) is kept under that key. In JavaScript the
   assignment can reach the inherited ``__proto__`` setter, which changes the
   hidden prototype of ``panels`` or ``commitments`` instead, so the event need
   not show in the replayed state.
-* ``panels`` and ``commitments`` keep their keys in the order the events added
-  them. JavaScript lists keys that look like array indexes (a stage of ``1`` or
-  ``"2"``) first, in numeric order. Only the order of iteration differs.
+* Key order. JavaScript lists an object's keys that look like array indexes
+  (``"1"``, ``"2"``) first, in numeric order, then the rest as added. The
+  command, and the copy handed to ``authenticate``, are put in that order
+  here, so an authenticator sees the keys as JavaScript's does. Elsewhere
+  Python's order stays: ``panels`` and ``commitments`` keep keys in the order
+  events added them, and events read from the journal keep the order of the
+  stored text (sorted as text). Only the order of iteration differs; values,
+  hashes and stored text are the same.
 * A field the JavaScript would set to ``undefined`` (``caseId`` when the first
   event has none, say) is present with the value ``MISSING``.
 * Input is plain JSON data, as everywhere in the Python port (see
   ``bootstrap_impeachment``). A command is copied with ``copy.deepcopy``, so a
-  ``READ`` holding a value JavaScript could not copy (a function, say) is
-  answered here; JavaScript refused it.
+  command holding a value JavaScript could not copy (a function, say) reaches
+  ``authenticate`` here; JavaScript refused it with ``DataCloneError`` before
+  authenticating. A ``READ`` is then answered; a write is refused as
+  ``INVALID_JSON`` with nothing written.
 * An ``int`` beyond 2**53 - 1 in a command or principal that writes is refused
   as ``INVALID_JSON``, and ``replay_impeachment`` compares such ``int`` values
   exactly (two of them can be two accusation participants). JavaScript held
@@ -91,6 +101,7 @@ from typing import Any
 
 from concord.governance.bootstrap_impeachment import (
     MISSING,
+    _entries,
     _get,
     _includes,
     _is_number,
@@ -260,6 +271,27 @@ def replay_impeachment(events: list) -> dict:
 # --- the service ----------------------------------------------------------------
 
 
+def _in_javascript_order(value: Any) -> Any:
+    """Put every ``dict`` in a private copy into JavaScript's key order, in place: index-like keys first, by number.
+
+    In place, so a value shared or nested inside itself in the copy stays so. Not recursive, so depth costs no stack.
+    """
+    pending, seen = [value], set()
+    while pending:
+        item = pending.pop()
+        if id(item) in seen or not isinstance(item, (dict, list)):
+            continue
+        seen.add(id(item))
+        if isinstance(item, dict):
+            entries = _entries(item)
+            item.clear()
+            item.update(entries)
+            pending.extend(child for _, child in entries)
+        else:
+            pending.extend(item)
+    return value
+
+
 def _require_principal(value: Any) -> dict:
     """The principal must be a plain ``dict`` with an attributable ``id``; anything else is ``UNAUTHORIZED``.
 
@@ -313,7 +345,7 @@ class BootstrapImpeachmentService:
 
     def execute(self, command_input: Any, credential: Any = MISSING) -> dict:
         """Authenticate one command and answer it; the result is the case state after it."""
-        command = copy.deepcopy(command_input)
+        command = _in_javascript_order(copy.deepcopy(command_input))
         case_id = require_id(_get(command, "caseId"))
         require_id(_get(command, "commandId"))
         principal = _require_principal(self._authenticate(copy.deepcopy(command), credential))

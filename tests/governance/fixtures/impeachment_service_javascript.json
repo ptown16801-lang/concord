@@ -1,5 +1,5 @@
 {
- "about": "Case journals written by src/governance/impeachment-service.js through the JavaScript impeachment store (Node 24.21.0, repository commit b7b4858), one SQLite file per case: dump is its SQL text; commands are the commands sent in order, with the principal the stand-in authenticator returned and the SHA-256 digest of the canonical state the service answered; state is the JavaScript READ of the case afterwards. Together the cases hold every event type the service writes.",
+ "about": "Case journals written by src/governance/impeachment-service.js through the JavaScript impeachment store (Node 24.21.0; the first eight cases at repository commit b7b4858, the four f1- cases at 73886f1, with no JavaScript change between), one SQLite file per case: dump is its SQL text; commands are the commands sent in order, with the principal the stand-in authenticator returned and the SHA-256 digest of the canonical state the service answered; state is the JavaScript READ of the case afterwards. Together the cases hold every event type the service writes. The f1- cases follow the F1 tests (snapshot(8) instead of 17) and stop at the source hold.",
  "cases": {
   "opened": {
    "dump": "BEGIN TRANSACTION;\nCREATE TABLE impeachment_commands (\n        stream TEXT NOT NULL, command_id TEXT NOT NULL, digest TEXT NOT NULL, response TEXT NOT NULL,\n        PRIMARY KEY(stream,command_id));\nINSERT INTO \"impeachment_commands\" VALUES('case:opened','opened-1','f176aeb74fa86751480ed608871a235d7c66e31b969788a3e8fec3ca8fc162fd','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"opened\",\"commandId\":\"opened-1\",\"recordedAt\":\"2026-12-12T06:47:59.464Z\",\"type\":\"CASE_OPENED\",\"version\":1}]');\nCREATE TABLE impeachment_events (\n        stream TEXT NOT NULL, version INTEGER NOT NULL, body TEXT NOT NULL,\n        PRIMARY KEY(stream,version));\nINSERT INTO \"impeachment_events\" VALUES('case:opened',1,'{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"opened\",\"commandId\":\"opened-1\",\"recordedAt\":\"2026-12-12T06:47:59.464Z\",\"type\":\"CASE_OPENED\",\"version\":1}');\nCREATE TABLE impeachment_sources (\n        scope TEXT NOT NULL, version INTEGER NOT NULL, snapshot_id TEXT NOT NULL, digest TEXT NOT NULL,\n        PRIMARY KEY(scope,version), UNIQUE(scope,snapshot_id));\nCREATE TRIGGER impeachment_events_no_update BEFORE UPDATE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_delete BEFORE DELETE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_replace BEFORE INSERT ON impeachment_events\n        WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_update BEFORE UPDATE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_delete BEFORE DELETE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_replace BEFORE INSERT ON impeachment_commands\n        WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_update BEFORE UPDATE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_delete BEFORE DELETE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_replace BEFORE INSERT ON impeachment_sources\n        WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_event_key BEFORE INSERT ON impeachment_events\n      WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE stream=NEW.stream AND version=NEW.version)\n      BEGIN SELECT RAISE(ABORT,'duplicate event'); END;\nCREATE TRIGGER impeachment_command_key BEFORE INSERT ON impeachment_commands\n      WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE stream=NEW.stream AND command_id=NEW.command_id)\n      BEGIN SELECT RAISE(ABORT,'duplicate command'); END;\nCREATE TRIGGER impeachment_source_key BEFORE INSERT ON impeachment_sources\n      WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE scope=NEW.scope AND (version=NEW.version OR snapshot_id=NEW.snapshot_id))\n      BEGIN SELECT RAISE(ABORT,'duplicate source'); END;\nCOMMIT;",
@@ -2769,6 +2769,981 @@
     },
     "accusationPanelSourceEventId": "impeachment-event:case:post-freeze:3",
     "review": "lawful-review:3"
+   }
+  },
+  "f1-accusation-capture": {
+   "dump": "BEGIN TRANSACTION;\nCREATE TABLE impeachment_commands (\n        stream TEXT NOT NULL, command_id TEXT NOT NULL, digest TEXT NOT NULL, response TEXT NOT NULL,\n        PRIMARY KEY(stream,command_id));\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-accusation-capture','f1-accusation-capture-1','9af5947d09e4bc96f12059081db4578cfa29b32141b112ad9cf462c147352853','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-accusation-capture\",\"commandId\":\"f1-accusation-capture-1\",\"recordedAt\":\"2026-12-13T00:35:25.795Z\",\"type\":\"CASE_OPENED\",\"version\":1}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-accusation-capture','f1-accusation-capture-2','9cb44e0887baec2d385c763df5334d60f765b036cb1dd4316d2f925c151d7b85','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-accusation-capture\",\"commandId\":\"f1-accusation-capture-1\",\"recordedAt\":\"2026-12-13T00:35:25.795Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-accusation-capture-2\",\"recordedAt\":\"2026-12-13T00:35:25.806Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"4ca4b83cd61c355a599fe08a7420b31f4412f727ecf542c7864272e758491e1e\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"70c6d0084e8ba2ee5651c46137ea0d6a5272c1ea85913deeb4ed2fbf492a0dae\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"1a74cce062349434c799d20d44f3306ff45097af5b91745bce45589455f12011\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-accusation-capture','f1-accusation-capture-3','02a2e6c380d029d81c6f06b763f0d9545d8d010923b714ea6e3832a22426521c','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-accusation-capture\",\"commandId\":\"f1-accusation-capture-1\",\"recordedAt\":\"2026-12-13T00:35:25.795Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-accusation-capture-2\",\"recordedAt\":\"2026-12-13T00:35:25.806Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"4ca4b83cd61c355a599fe08a7420b31f4412f727ecf542c7864272e758491e1e\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"70c6d0084e8ba2ee5651c46137ea0d6a5272c1ea85913deeb4ed2fbf492a0dae\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"1a74cce062349434c799d20d44f3306ff45097af5b91745bce45589455f12011\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2},{\"actorId\":\"clerk\",\"commandId\":\"f1-accusation-capture-3\",\"discrepancySources\":[{\"authority\":\"population\",\"snapshotId\":\"population:1\"}],\"reason\":\"NON_IDEMPOTENT_SOURCE\",\"recordedAt\":\"2026-12-13T00:35:25.810Z\",\"stage\":\"ACCUSATION\",\"type\":\"INPUT_DISCREPANCY\",\"version\":3}]');\nCREATE TABLE impeachment_events (\n        stream TEXT NOT NULL, version INTEGER NOT NULL, body TEXT NOT NULL,\n        PRIMARY KEY(stream,version));\nINSERT INTO \"impeachment_events\" VALUES('case:f1-accusation-capture',1,'{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-accusation-capture\",\"commandId\":\"f1-accusation-capture-1\",\"recordedAt\":\"2026-12-13T00:35:25.795Z\",\"type\":\"CASE_OPENED\",\"version\":1}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-accusation-capture',2,'{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-accusation-capture-2\",\"recordedAt\":\"2026-12-13T00:35:25.806Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"4ca4b83cd61c355a599fe08a7420b31f4412f727ecf542c7864272e758491e1e\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"70c6d0084e8ba2ee5651c46137ea0d6a5272c1ea85913deeb4ed2fbf492a0dae\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"1a74cce062349434c799d20d44f3306ff45097af5b91745bce45589455f12011\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-accusation-capture',3,'{\"actorId\":\"clerk\",\"commandId\":\"f1-accusation-capture-3\",\"discrepancySources\":[{\"authority\":\"population\",\"snapshotId\":\"population:1\"}],\"reason\":\"NON_IDEMPOTENT_SOURCE\",\"recordedAt\":\"2026-12-13T00:35:25.810Z\",\"stage\":\"ACCUSATION\",\"type\":\"INPUT_DISCREPANCY\",\"version\":3}');\nCREATE TABLE impeachment_sources (\n        scope TEXT NOT NULL, version INTEGER NOT NULL, snapshot_id TEXT NOT NULL, digest TEXT NOT NULL,\n        PRIMARY KEY(scope,version), UNIQUE(scope,snapshot_id));\nINSERT INTO \"impeachment_sources\" VALUES('population',1,'population:1','595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c');\nINSERT INTO \"impeachment_sources\" VALUES('office',1,'office:1','b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c');\nINSERT INTO \"impeachment_sources\" VALUES('f1-accusation-capture:eligibility',1,'eligibility:1','8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5');\nINSERT INTO \"impeachment_sources\" VALUES('f1-accusation-capture:conflicts',1,'conflicts:1','70c6d0084e8ba2ee5651c46137ea0d6a5272c1ea85913deeb4ed2fbf492a0dae');\nINSERT INTO \"impeachment_sources\" VALUES('rules',1,'rules:1','242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067');\nINSERT INTO \"impeachment_sources\" VALUES('f1-accusation-capture:participation',1,'participation:1','1a74cce062349434c799d20d44f3306ff45097af5b91745bce45589455f12011');\nINSERT INTO \"impeachment_sources\" VALUES('assignmentValidation',1,'assignment:1','19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f');\nCREATE TRIGGER impeachment_events_no_update BEFORE UPDATE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_delete BEFORE DELETE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_replace BEFORE INSERT ON impeachment_events\n        WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_update BEFORE UPDATE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_delete BEFORE DELETE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_replace BEFORE INSERT ON impeachment_commands\n        WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_update BEFORE UPDATE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_delete BEFORE DELETE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_replace BEFORE INSERT ON impeachment_sources\n        WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_event_key BEFORE INSERT ON impeachment_events\n      WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE stream=NEW.stream AND version=NEW.version)\n      BEGIN SELECT RAISE(ABORT,'duplicate event'); END;\nCREATE TRIGGER impeachment_command_key BEFORE INSERT ON impeachment_commands\n      WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE stream=NEW.stream AND command_id=NEW.command_id)\n      BEGIN SELECT RAISE(ABORT,'duplicate command'); END;\nCREATE TRIGGER impeachment_source_key BEFORE INSERT ON impeachment_sources\n      WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE scope=NEW.scope AND (version=NEW.version OR snapshot_id=NEW.snapshot_id))\n      BEGIN SELECT RAISE(ABORT,'duplicate source'); END;\nCOMMIT;",
+   "commands": [
+    {
+     "command": {
+      "type": "OPEN",
+      "caseId": "f1-accusation-capture",
+      "commandId": "f1-accusation-capture-1",
+      "expectedVersion": 0,
+      "accusedId": "accused"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "4e9c0194b53ad3ebe882a6be91e9c33a0886547829ab963990bc0e0a126f4d64"
+    },
+    {
+     "command": {
+      "type": "COMMIT_SEED",
+      "caseId": "f1-accusation-capture",
+      "commandId": "f1-accusation-capture-2",
+      "expectedVersion": 1,
+      "seedCommitment": "0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "9589fce9d8e5d03fb7be2b765f609b436aa05bb3bc56490744efd12e23c67581"
+    },
+    {
+     "command": {
+      "type": "ENTER_STAGE",
+      "caseId": "f1-accusation-capture",
+      "commandId": "f1-accusation-capture-3",
+      "expectedVersion": 2,
+      "seed": "initial"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "00c2663e6f0a25342676d83faac7d713f2347f74764578066786c87860e9fdc8"
+    }
+   ],
+   "state": {
+    "caseId": "f1-accusation-capture",
+    "accusedId": "accused",
+    "status": "ACCUSATION_INPUT_DISCREPANCY_REVIEW",
+    "stage": "ACCUSATION",
+    "panels": {},
+    "commitments": {
+     "ACCUSATION": {
+      "actorId": "clerk",
+      "algorithmVersion": "bootstrap-stratified-v1",
+      "captureDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "commandId": "f1-accusation-capture-2",
+      "recordedAt": "2026-12-13T00:35:25.806Z",
+      "seedCommitment": "0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea",
+      "snapshotDigest": "4ca4b83cd61c355a599fe08a7420b31f4412f727ecf542c7864272e758491e1e",
+      "snapshotIds": [
+       "population:1",
+       "office:1",
+       "eligibility:1",
+       "conflicts:1",
+       "rules:1",
+       "participation:1",
+       "assignment:1"
+      ],
+      "sourceDigests": {
+       "assignmentValidation": "19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f",
+       "conflicts": "70c6d0084e8ba2ee5651c46137ea0d6a5272c1ea85913deeb4ed2fbf492a0dae",
+       "eligibility": "8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5",
+       "office": "b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c",
+       "participation": "1a74cce062349434c799d20d44f3306ff45097af5b91745bce45589455f12011",
+       "population": "595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c",
+       "rules": "242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067"
+      },
+      "sourceVersions": {
+       "assignmentValidation": 1,
+       "conflicts": 1,
+       "eligibility": 1,
+       "office": 1,
+       "participation": 1,
+       "population": 1,
+       "rules": 1
+      },
+      "stage": "ACCUSATION",
+      "type": "SEED_COMMITTED",
+      "version": 2
+     }
+    },
+    "accusationParticipants": [],
+    "version": 3,
+    "decisions": [],
+    "accusedSourceEventId": "impeachment-event:case:f1-accusation-capture:1",
+    "discrepancy": "NON_IDEMPOTENT_SOURCE",
+    "inputDiscrepancy": {
+     "stage": "ACCUSATION",
+     "reason": "NON_IDEMPOTENT_SOURCE",
+     "version": 3,
+     "actorId": "clerk",
+     "sources": [
+      {
+       "authority": "population",
+       "snapshotId": "population:1"
+      }
+     ]
+    }
+   }
+  },
+  "f1-accusation-plan": {
+   "dump": "BEGIN TRANSACTION;\nCREATE TABLE impeachment_commands (\n        stream TEXT NOT NULL, command_id TEXT NOT NULL, digest TEXT NOT NULL, response TEXT NOT NULL,\n        PRIMARY KEY(stream,command_id));\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-accusation-plan','f1-accusation-plan-1','9e961a52b5d210f6be16d985cedb6c93a59b3c8566065517d55cac621ef62853','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-accusation-plan\",\"commandId\":\"f1-accusation-plan-1\",\"recordedAt\":\"2026-12-13T00:35:25.846Z\",\"type\":\"CASE_OPENED\",\"version\":1}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-accusation-plan','f1-accusation-plan-2','dc0f1c330aecb4147d58171bea28aa38ccce34b482451a24eeb61d9bf24e7215','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-accusation-plan\",\"commandId\":\"f1-accusation-plan-1\",\"recordedAt\":\"2026-12-13T00:35:25.846Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-accusation-plan-2\",\"recordedAt\":\"2026-12-13T00:35:25.851Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"50f7315ad1614215130ae27a84bb2c0d767054870ae16e35eecc49964a303074\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:2\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"29d958372458cf5bf0199a3947cd8e0a7a6a11afffae20b66d5440d1b6f2d6ab\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"e29c03b4fb23500fb00b7f1ce24c0656106f15ba3697dea90cde901e32630236\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":2,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-accusation-plan','f1-accusation-plan-3','500aac3eb2e903e8c3747972c71dba752f0f5d034c9501e227211b1d54948333','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-accusation-plan\",\"commandId\":\"f1-accusation-plan-1\",\"recordedAt\":\"2026-12-13T00:35:25.846Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-accusation-plan-2\",\"recordedAt\":\"2026-12-13T00:35:25.851Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"50f7315ad1614215130ae27a84bb2c0d767054870ae16e35eecc49964a303074\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:2\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"29d958372458cf5bf0199a3947cd8e0a7a6a11afffae20b66d5440d1b6f2d6ab\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"e29c03b4fb23500fb00b7f1ce24c0656106f15ba3697dea90cde901e32630236\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":2,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2},{\"actorId\":\"clerk\",\"commandId\":\"f1-accusation-plan-3\",\"plan\":{\"createdAt\":\"2026-12-13T00:35:25.862Z\",\"createdBy\":\"clerk\",\"discrepancySources\":[{\"authority\":\"participation\",\"snapshotId\":\"participation:2\"}],\"drawAudit\":[],\"exclusions\":[],\"reason\":\"INVALID_PARTICIPATION\",\"roster\":[],\"status\":\"ACCUSATION_INPUT_DISCREPANCY_REVIEW\"},\"recordedAt\":\"2026-12-13T00:35:25.862Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":2,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3}]');\nCREATE TABLE impeachment_events (\n        stream TEXT NOT NULL, version INTEGER NOT NULL, body TEXT NOT NULL,\n        PRIMARY KEY(stream,version));\nINSERT INTO \"impeachment_events\" VALUES('case:f1-accusation-plan',1,'{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-accusation-plan\",\"commandId\":\"f1-accusation-plan-1\",\"recordedAt\":\"2026-12-13T00:35:25.846Z\",\"type\":\"CASE_OPENED\",\"version\":1}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-accusation-plan',2,'{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-accusation-plan-2\",\"recordedAt\":\"2026-12-13T00:35:25.851Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"50f7315ad1614215130ae27a84bb2c0d767054870ae16e35eecc49964a303074\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:2\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"29d958372458cf5bf0199a3947cd8e0a7a6a11afffae20b66d5440d1b6f2d6ab\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"e29c03b4fb23500fb00b7f1ce24c0656106f15ba3697dea90cde901e32630236\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":2,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-accusation-plan',3,'{\"actorId\":\"clerk\",\"commandId\":\"f1-accusation-plan-3\",\"plan\":{\"createdAt\":\"2026-12-13T00:35:25.862Z\",\"createdBy\":\"clerk\",\"discrepancySources\":[{\"authority\":\"participation\",\"snapshotId\":\"participation:2\"}],\"drawAudit\":[],\"exclusions\":[],\"reason\":\"INVALID_PARTICIPATION\",\"roster\":[],\"status\":\"ACCUSATION_INPUT_DISCREPANCY_REVIEW\"},\"recordedAt\":\"2026-12-13T00:35:25.862Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":2,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3}');\nCREATE TABLE impeachment_sources (\n        scope TEXT NOT NULL, version INTEGER NOT NULL, snapshot_id TEXT NOT NULL, digest TEXT NOT NULL,\n        PRIMARY KEY(scope,version), UNIQUE(scope,snapshot_id));\nINSERT INTO \"impeachment_sources\" VALUES('population',1,'population:1','595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c');\nINSERT INTO \"impeachment_sources\" VALUES('office',1,'office:1','b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c');\nINSERT INTO \"impeachment_sources\" VALUES('f1-accusation-plan:eligibility',1,'eligibility:1','8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5');\nINSERT INTO \"impeachment_sources\" VALUES('f1-accusation-plan:conflicts',1,'conflicts:1','29d958372458cf5bf0199a3947cd8e0a7a6a11afffae20b66d5440d1b6f2d6ab');\nINSERT INTO \"impeachment_sources\" VALUES('rules',1,'rules:1','242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067');\nINSERT INTO \"impeachment_sources\" VALUES('f1-accusation-plan:participation',2,'participation:2','e29c03b4fb23500fb00b7f1ce24c0656106f15ba3697dea90cde901e32630236');\nINSERT INTO \"impeachment_sources\" VALUES('assignmentValidation',1,'assignment:1','19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f');\nCREATE TRIGGER impeachment_events_no_update BEFORE UPDATE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_delete BEFORE DELETE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_replace BEFORE INSERT ON impeachment_events\n        WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_update BEFORE UPDATE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_delete BEFORE DELETE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_replace BEFORE INSERT ON impeachment_commands\n        WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_update BEFORE UPDATE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_delete BEFORE DELETE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_replace BEFORE INSERT ON impeachment_sources\n        WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_event_key BEFORE INSERT ON impeachment_events\n      WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE stream=NEW.stream AND version=NEW.version)\n      BEGIN SELECT RAISE(ABORT,'duplicate event'); END;\nCREATE TRIGGER impeachment_command_key BEFORE INSERT ON impeachment_commands\n      WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE stream=NEW.stream AND command_id=NEW.command_id)\n      BEGIN SELECT RAISE(ABORT,'duplicate command'); END;\nCREATE TRIGGER impeachment_source_key BEFORE INSERT ON impeachment_sources\n      WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE scope=NEW.scope AND (version=NEW.version OR snapshot_id=NEW.snapshot_id))\n      BEGIN SELECT RAISE(ABORT,'duplicate source'); END;\nCOMMIT;",
+   "commands": [
+    {
+     "command": {
+      "type": "OPEN",
+      "caseId": "f1-accusation-plan",
+      "commandId": "f1-accusation-plan-1",
+      "expectedVersion": 0,
+      "accusedId": "accused"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "c7024590948ea6d884e42e8a82e50d6b80f7487582dc6021e58814da2311154f"
+    },
+    {
+     "command": {
+      "type": "COMMIT_SEED",
+      "caseId": "f1-accusation-plan",
+      "commandId": "f1-accusation-plan-2",
+      "expectedVersion": 1,
+      "seedCommitment": "0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "d74971118c9b42aac016493232282e3f9be10645ced848e5be1c260466659783"
+    },
+    {
+     "command": {
+      "type": "ENTER_STAGE",
+      "caseId": "f1-accusation-plan",
+      "commandId": "f1-accusation-plan-3",
+      "expectedVersion": 2,
+      "seed": "initial"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "c8411c9fa4dcc7d760a3dc4d0eca1867175bd4d128d09b27217bd02bdcf249e2"
+    }
+   ],
+   "state": {
+    "caseId": "f1-accusation-plan",
+    "accusedId": "accused",
+    "status": "ACCUSATION_INPUT_DISCREPANCY_REVIEW",
+    "stage": "ACCUSATION",
+    "panels": {},
+    "commitments": {
+     "ACCUSATION": {
+      "actorId": "clerk",
+      "algorithmVersion": "bootstrap-stratified-v1",
+      "captureDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "commandId": "f1-accusation-plan-2",
+      "recordedAt": "2026-12-13T00:35:25.851Z",
+      "seedCommitment": "0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea",
+      "snapshotDigest": "50f7315ad1614215130ae27a84bb2c0d767054870ae16e35eecc49964a303074",
+      "snapshotIds": [
+       "population:1",
+       "office:1",
+       "eligibility:1",
+       "conflicts:1",
+       "rules:1",
+       "participation:2",
+       "assignment:1"
+      ],
+      "sourceDigests": {
+       "assignmentValidation": "19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f",
+       "conflicts": "29d958372458cf5bf0199a3947cd8e0a7a6a11afffae20b66d5440d1b6f2d6ab",
+       "eligibility": "8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5",
+       "office": "b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c",
+       "participation": "e29c03b4fb23500fb00b7f1ce24c0656106f15ba3697dea90cde901e32630236",
+       "population": "595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c",
+       "rules": "242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067"
+      },
+      "sourceVersions": {
+       "assignmentValidation": 1,
+       "conflicts": 1,
+       "eligibility": 1,
+       "office": 1,
+       "participation": 2,
+       "population": 1,
+       "rules": 1
+      },
+      "stage": "ACCUSATION",
+      "type": "SEED_COMMITTED",
+      "version": 2
+     }
+    },
+    "accusationParticipants": [],
+    "version": 3,
+    "decisions": [],
+    "accusedSourceEventId": "impeachment-event:case:f1-accusation-plan:1",
+    "lastAttempt": {
+     "actorId": "clerk",
+     "commandId": "f1-accusation-plan-3",
+     "plan": {
+      "createdAt": "2026-12-13T00:35:25.862Z",
+      "createdBy": "clerk",
+      "discrepancySources": [
+       {
+        "authority": "participation",
+        "snapshotId": "participation:2"
+       }
+      ],
+      "drawAudit": [],
+      "exclusions": [],
+      "reason": "INVALID_PARTICIPATION",
+      "roster": [],
+      "status": "ACCUSATION_INPUT_DISCREPANCY_REVIEW"
+     },
+     "recordedAt": "2026-12-13T00:35:25.862Z",
+     "sourceVersions": {
+      "assignmentValidation": 1,
+      "conflicts": 1,
+      "eligibility": 1,
+      "office": 1,
+      "participation": 2,
+      "population": 1,
+      "rules": 1
+     },
+     "stage": "ACCUSATION",
+     "type": "STAGE_PLANNED",
+     "version": 3
+    },
+    "discrepancy": "INVALID_PARTICIPATION",
+    "inputDiscrepancy": {
+     "stage": "ACCUSATION",
+     "reason": "INVALID_PARTICIPATION",
+     "version": 3,
+     "actorId": "clerk",
+     "sources": [
+      {
+       "authority": "participation",
+       "snapshotId": "participation:2"
+      }
+     ]
+    }
+   }
+  },
+  "f1-trial-capture": {
+   "dump": "BEGIN TRANSACTION;\nCREATE TABLE impeachment_commands (\n        stream TEXT NOT NULL, command_id TEXT NOT NULL, digest TEXT NOT NULL, response TEXT NOT NULL,\n        PRIMARY KEY(stream,command_id));\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-capture','f1-trial-capture-1','9c7276978ceb115915c10efb694d499c4c0022a04a133a1fa83cff3d39b19e37','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-capture\",\"commandId\":\"f1-trial-capture-1\",\"recordedAt\":\"2026-12-13T00:35:25.897Z\",\"type\":\"CASE_OPENED\",\"version\":1}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-capture','f1-trial-capture-2','9cbb17f68417c73a8a4490cd6eccdfcf7755973e8a2a7060ee46a4fcb04b00e5','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-capture\",\"commandId\":\"f1-trial-capture-1\",\"recordedAt\":\"2026-12-13T00:35:25.897Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-capture-2\",\"recordedAt\":\"2026-12-13T00:35:25.902Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"ee538712a646a488da0d33b9957d5155bb91529b7711d2274ed285a2da5715a9\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-capture','f1-trial-capture-3','df45b24ed7330ecf2f7d69208323642f54ce8765105050c945c888c56b5b425b','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-capture\",\"commandId\":\"f1-trial-capture-1\",\"recordedAt\":\"2026-12-13T00:35:25.897Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-capture-2\",\"recordedAt\":\"2026-12-13T00:35:25.902Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"ee538712a646a488da0d33b9957d5155bb91529b7711d2274ed285a2da5715a9\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2},{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-capture-3\",\"plan\":{\"affirmativeThreshold\":2,\"algorithmVersion\":\"bootstrap-stratified-v1\",\"alternates\":[\"p6\",\"p5\",\"p1\",\"p2\",\"p7\",\"p8\"],\"capacity\":8,\"createdAt\":\"2026-12-13T00:35:25.918Z\",\"createdBy\":\"clerk\",\"denominator\":2,\"drawAudit\":[{\"deviation\":12,\"drawIndex\":0,\"hash\":\"05f70692171257b31f362d186bffdb2fc89837bf39107057f62c8f37c7f062ac\",\"identityId\":\"p4\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p4\",\"tier\":\"CIVILIAN\"},{\"deviation\":16,\"drawIndex\":1,\"hash\":\"1a3d29edc0d719e0bc5a933f1769aabdfbdcfafe97723220eeafa79270ee3bc2\",\"identityId\":\"p3\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p3\",\"tier\":\"CIVILIAN\"}],\"exclusions\":[{\"identityId\":\"accused\",\"reasonCodes\":[\"ACCUSED\"],\"reasonSources\":[{\"reasonCode\":\"ACCUSED\",\"sourceEventId\":\"impeachment-event:case:f1-trial-capture:1\"}],\"sourceIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"]}],\"mode\":\"HOUSE_BOOTSTRAP\",\"reasonCodeSnapshotId\":\"assignment:1\",\"revealedSeed\":\"accusation\",\"roster\":[\"p4\",\"p3\"],\"rulesetVersion\":\"r1\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"status\":\"ACCUSATION_EMPANELED\",\"targetSize\":2},\"recordedAt\":\"2026-12-13T00:35:25.918Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-capture','f1-trial-capture-4','abca68ec719c30f80ca3ad2bbe40fe61539c37d7ac23733d5dfc0b4e64d3825a','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-capture\",\"commandId\":\"f1-trial-capture-1\",\"recordedAt\":\"2026-12-13T00:35:25.897Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-capture-2\",\"recordedAt\":\"2026-12-13T00:35:25.902Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"ee538712a646a488da0d33b9957d5155bb91529b7711d2274ed285a2da5715a9\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2},{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-capture-3\",\"plan\":{\"affirmativeThreshold\":2,\"algorithmVersion\":\"bootstrap-stratified-v1\",\"alternates\":[\"p6\",\"p5\",\"p1\",\"p2\",\"p7\",\"p8\"],\"capacity\":8,\"createdAt\":\"2026-12-13T00:35:25.918Z\",\"createdBy\":\"clerk\",\"denominator\":2,\"drawAudit\":[{\"deviation\":12,\"drawIndex\":0,\"hash\":\"05f70692171257b31f362d186bffdb2fc89837bf39107057f62c8f37c7f062ac\",\"identityId\":\"p4\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p4\",\"tier\":\"CIVILIAN\"},{\"deviation\":16,\"drawIndex\":1,\"hash\":\"1a3d29edc0d719e0bc5a933f1769aabdfbdcfafe97723220eeafa79270ee3bc2\",\"identityId\":\"p3\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p3\",\"tier\":\"CIVILIAN\"}],\"exclusions\":[{\"identityId\":\"accused\",\"reasonCodes\":[\"ACCUSED\"],\"reasonSources\":[{\"reasonCode\":\"ACCUSED\",\"sourceEventId\":\"impeachment-event:case:f1-trial-capture:1\"}],\"sourceIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"]}],\"mode\":\"HOUSE_BOOTSTRAP\",\"reasonCodeSnapshotId\":\"assignment:1\",\"revealedSeed\":\"accusation\",\"roster\":[\"p4\",\"p3\"],\"rulesetVersion\":\"r1\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"status\":\"ACCUSATION_EMPANELED\",\"targetSize\":2},\"recordedAt\":\"2026-12-13T00:35:25.918Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3},{\"actorId\":\"clerk\",\"ballotSourceEventId\":\"ballot:ACCUSATION\",\"commandId\":\"f1-trial-capture-4\",\"consequence\":null,\"evidenceReference\":null,\"outcome\":\"CHARGED\",\"recordedAt\":\"2026-12-13T00:35:25.926Z\",\"stage\":\"ACCUSATION\",\"threshold\":2,\"type\":\"STAGE_DECIDED\",\"version\":4,\"yes\":2}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-capture','f1-trial-capture-5','9a6598c2f77daf832ed328f07de36c7dd639311aa9153598437797c156917e04','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-capture\",\"commandId\":\"f1-trial-capture-1\",\"recordedAt\":\"2026-12-13T00:35:25.897Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-capture-2\",\"recordedAt\":\"2026-12-13T00:35:25.902Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"ee538712a646a488da0d33b9957d5155bb91529b7711d2274ed285a2da5715a9\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2},{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-capture-3\",\"plan\":{\"affirmativeThreshold\":2,\"algorithmVersion\":\"bootstrap-stratified-v1\",\"alternates\":[\"p6\",\"p5\",\"p1\",\"p2\",\"p7\",\"p8\"],\"capacity\":8,\"createdAt\":\"2026-12-13T00:35:25.918Z\",\"createdBy\":\"clerk\",\"denominator\":2,\"drawAudit\":[{\"deviation\":12,\"drawIndex\":0,\"hash\":\"05f70692171257b31f362d186bffdb2fc89837bf39107057f62c8f37c7f062ac\",\"identityId\":\"p4\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p4\",\"tier\":\"CIVILIAN\"},{\"deviation\":16,\"drawIndex\":1,\"hash\":\"1a3d29edc0d719e0bc5a933f1769aabdfbdcfafe97723220eeafa79270ee3bc2\",\"identityId\":\"p3\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p3\",\"tier\":\"CIVILIAN\"}],\"exclusions\":[{\"identityId\":\"accused\",\"reasonCodes\":[\"ACCUSED\"],\"reasonSources\":[{\"reasonCode\":\"ACCUSED\",\"sourceEventId\":\"impeachment-event:case:f1-trial-capture:1\"}],\"sourceIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"]}],\"mode\":\"HOUSE_BOOTSTRAP\",\"reasonCodeSnapshotId\":\"assignment:1\",\"revealedSeed\":\"accusation\",\"roster\":[\"p4\",\"p3\"],\"rulesetVersion\":\"r1\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"status\":\"ACCUSATION_EMPANELED\",\"targetSize\":2},\"recordedAt\":\"2026-12-13T00:35:25.918Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3},{\"actorId\":\"clerk\",\"ballotSourceEventId\":\"ballot:ACCUSATION\",\"commandId\":\"f1-trial-capture-4\",\"consequence\":null,\"evidenceReference\":null,\"outcome\":\"CHARGED\",\"recordedAt\":\"2026-12-13T00:35:25.926Z\",\"stage\":\"ACCUSATION\",\"threshold\":2,\"type\":\"STAGE_DECIDED\",\"version\":4,\"yes\":2},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-capture-5\",\"recordedAt\":\"2026-12-13T00:35:25.931Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"ee538712a646a488da0d33b9957d5155bb91529b7711d2274ed285a2da5715a9\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"TRIAL\",\"type\":\"SEED_COMMITTED\",\"version\":5}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-capture','f1-trial-capture-6','9d31f8ac5b5e185a34947b4016bae9936acc901e8ffafe83fcf44a43f61d6eac','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-capture\",\"commandId\":\"f1-trial-capture-1\",\"recordedAt\":\"2026-12-13T00:35:25.897Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-capture-2\",\"recordedAt\":\"2026-12-13T00:35:25.902Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"ee538712a646a488da0d33b9957d5155bb91529b7711d2274ed285a2da5715a9\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2},{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-capture-3\",\"plan\":{\"affirmativeThreshold\":2,\"algorithmVersion\":\"bootstrap-stratified-v1\",\"alternates\":[\"p6\",\"p5\",\"p1\",\"p2\",\"p7\",\"p8\"],\"capacity\":8,\"createdAt\":\"2026-12-13T00:35:25.918Z\",\"createdBy\":\"clerk\",\"denominator\":2,\"drawAudit\":[{\"deviation\":12,\"drawIndex\":0,\"hash\":\"05f70692171257b31f362d186bffdb2fc89837bf39107057f62c8f37c7f062ac\",\"identityId\":\"p4\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p4\",\"tier\":\"CIVILIAN\"},{\"deviation\":16,\"drawIndex\":1,\"hash\":\"1a3d29edc0d719e0bc5a933f1769aabdfbdcfafe97723220eeafa79270ee3bc2\",\"identityId\":\"p3\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p3\",\"tier\":\"CIVILIAN\"}],\"exclusions\":[{\"identityId\":\"accused\",\"reasonCodes\":[\"ACCUSED\"],\"reasonSources\":[{\"reasonCode\":\"ACCUSED\",\"sourceEventId\":\"impeachment-event:case:f1-trial-capture:1\"}],\"sourceIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"]}],\"mode\":\"HOUSE_BOOTSTRAP\",\"reasonCodeSnapshotId\":\"assignment:1\",\"revealedSeed\":\"accusation\",\"roster\":[\"p4\",\"p3\"],\"rulesetVersion\":\"r1\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"status\":\"ACCUSATION_EMPANELED\",\"targetSize\":2},\"recordedAt\":\"2026-12-13T00:35:25.918Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3},{\"actorId\":\"clerk\",\"ballotSourceEventId\":\"ballot:ACCUSATION\",\"commandId\":\"f1-trial-capture-4\",\"consequence\":null,\"evidenceReference\":null,\"outcome\":\"CHARGED\",\"recordedAt\":\"2026-12-13T00:35:25.926Z\",\"stage\":\"ACCUSATION\",\"threshold\":2,\"type\":\"STAGE_DECIDED\",\"version\":4,\"yes\":2},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-capture-5\",\"recordedAt\":\"2026-12-13T00:35:25.931Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"ee538712a646a488da0d33b9957d5155bb91529b7711d2274ed285a2da5715a9\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"TRIAL\",\"type\":\"SEED_COMMITTED\",\"version\":5},{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-capture-6\",\"discrepancySources\":[{\"authority\":\"population\",\"snapshotId\":\"population:1\"}],\"reason\":\"NON_IDEMPOTENT_SOURCE\",\"recordedAt\":\"2026-12-13T00:35:25.934Z\",\"stage\":\"TRIAL\",\"type\":\"INPUT_DISCREPANCY\",\"version\":6}]');\nCREATE TABLE impeachment_events (\n        stream TEXT NOT NULL, version INTEGER NOT NULL, body TEXT NOT NULL,\n        PRIMARY KEY(stream,version));\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-capture',1,'{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-capture\",\"commandId\":\"f1-trial-capture-1\",\"recordedAt\":\"2026-12-13T00:35:25.897Z\",\"type\":\"CASE_OPENED\",\"version\":1}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-capture',2,'{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-capture-2\",\"recordedAt\":\"2026-12-13T00:35:25.902Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"ee538712a646a488da0d33b9957d5155bb91529b7711d2274ed285a2da5715a9\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-capture',3,'{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-capture-3\",\"plan\":{\"affirmativeThreshold\":2,\"algorithmVersion\":\"bootstrap-stratified-v1\",\"alternates\":[\"p6\",\"p5\",\"p1\",\"p2\",\"p7\",\"p8\"],\"capacity\":8,\"createdAt\":\"2026-12-13T00:35:25.918Z\",\"createdBy\":\"clerk\",\"denominator\":2,\"drawAudit\":[{\"deviation\":12,\"drawIndex\":0,\"hash\":\"05f70692171257b31f362d186bffdb2fc89837bf39107057f62c8f37c7f062ac\",\"identityId\":\"p4\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p4\",\"tier\":\"CIVILIAN\"},{\"deviation\":16,\"drawIndex\":1,\"hash\":\"1a3d29edc0d719e0bc5a933f1769aabdfbdcfafe97723220eeafa79270ee3bc2\",\"identityId\":\"p3\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p3\",\"tier\":\"CIVILIAN\"}],\"exclusions\":[{\"identityId\":\"accused\",\"reasonCodes\":[\"ACCUSED\"],\"reasonSources\":[{\"reasonCode\":\"ACCUSED\",\"sourceEventId\":\"impeachment-event:case:f1-trial-capture:1\"}],\"sourceIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"]}],\"mode\":\"HOUSE_BOOTSTRAP\",\"reasonCodeSnapshotId\":\"assignment:1\",\"revealedSeed\":\"accusation\",\"roster\":[\"p4\",\"p3\"],\"rulesetVersion\":\"r1\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"status\":\"ACCUSATION_EMPANELED\",\"targetSize\":2},\"recordedAt\":\"2026-12-13T00:35:25.918Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-capture',4,'{\"actorId\":\"clerk\",\"ballotSourceEventId\":\"ballot:ACCUSATION\",\"commandId\":\"f1-trial-capture-4\",\"consequence\":null,\"evidenceReference\":null,\"outcome\":\"CHARGED\",\"recordedAt\":\"2026-12-13T00:35:25.926Z\",\"stage\":\"ACCUSATION\",\"threshold\":2,\"type\":\"STAGE_DECIDED\",\"version\":4,\"yes\":2}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-capture',5,'{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-capture-5\",\"recordedAt\":\"2026-12-13T00:35:25.931Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"ee538712a646a488da0d33b9957d5155bb91529b7711d2274ed285a2da5715a9\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"TRIAL\",\"type\":\"SEED_COMMITTED\",\"version\":5}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-capture',6,'{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-capture-6\",\"discrepancySources\":[{\"authority\":\"population\",\"snapshotId\":\"population:1\"}],\"reason\":\"NON_IDEMPOTENT_SOURCE\",\"recordedAt\":\"2026-12-13T00:35:25.934Z\",\"stage\":\"TRIAL\",\"type\":\"INPUT_DISCREPANCY\",\"version\":6}');\nCREATE TABLE impeachment_sources (\n        scope TEXT NOT NULL, version INTEGER NOT NULL, snapshot_id TEXT NOT NULL, digest TEXT NOT NULL,\n        PRIMARY KEY(scope,version), UNIQUE(scope,snapshot_id));\nINSERT INTO \"impeachment_sources\" VALUES('population',1,'population:1','595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c');\nINSERT INTO \"impeachment_sources\" VALUES('office',1,'office:1','b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c');\nINSERT INTO \"impeachment_sources\" VALUES('f1-trial-capture:eligibility',1,'eligibility:1','8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5');\nINSERT INTO \"impeachment_sources\" VALUES('f1-trial-capture:conflicts',1,'conflicts:1','35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638');\nINSERT INTO \"impeachment_sources\" VALUES('rules',1,'rules:1','242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067');\nINSERT INTO \"impeachment_sources\" VALUES('f1-trial-capture:participation',1,'participation:1','33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758');\nINSERT INTO \"impeachment_sources\" VALUES('assignmentValidation',1,'assignment:1','19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f');\nCREATE TRIGGER impeachment_events_no_update BEFORE UPDATE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_delete BEFORE DELETE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_replace BEFORE INSERT ON impeachment_events\n        WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_update BEFORE UPDATE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_delete BEFORE DELETE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_replace BEFORE INSERT ON impeachment_commands\n        WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_update BEFORE UPDATE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_delete BEFORE DELETE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_replace BEFORE INSERT ON impeachment_sources\n        WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_event_key BEFORE INSERT ON impeachment_events\n      WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE stream=NEW.stream AND version=NEW.version)\n      BEGIN SELECT RAISE(ABORT,'duplicate event'); END;\nCREATE TRIGGER impeachment_command_key BEFORE INSERT ON impeachment_commands\n      WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE stream=NEW.stream AND command_id=NEW.command_id)\n      BEGIN SELECT RAISE(ABORT,'duplicate command'); END;\nCREATE TRIGGER impeachment_source_key BEFORE INSERT ON impeachment_sources\n      WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE scope=NEW.scope AND (version=NEW.version OR snapshot_id=NEW.snapshot_id))\n      BEGIN SELECT RAISE(ABORT,'duplicate source'); END;\nCOMMIT;",
+   "commands": [
+    {
+     "command": {
+      "type": "OPEN",
+      "caseId": "f1-trial-capture",
+      "commandId": "f1-trial-capture-1",
+      "expectedVersion": 0,
+      "accusedId": "accused"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "cc850e5370f21047024b7c4f213f606ddfa6a3a310c35b517149e8ce9cac4714"
+    },
+    {
+     "command": {
+      "type": "COMMIT_SEED",
+      "caseId": "f1-trial-capture",
+      "commandId": "f1-trial-capture-2",
+      "expectedVersion": 1,
+      "seedCommitment": "d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "131ca549e3dbb4584391f09d64966037057237dc7d5ee107a2e9c1e76a7ed6e7"
+    },
+    {
+     "command": {
+      "type": "ENTER_STAGE",
+      "caseId": "f1-trial-capture",
+      "commandId": "f1-trial-capture-3",
+      "expectedVersion": 2,
+      "seed": "accusation"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "55c44b26db7ce23e2cd2adc95d417fb9d78cef1b7d8a18d15b57f0c0c5ed6b55"
+    },
+    {
+     "command": {
+      "type": "CLOSE_STAGE",
+      "caseId": "f1-trial-capture",
+      "commandId": "f1-trial-capture-4",
+      "expectedVersion": 3
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "063c1d7cd6a323102a3b611c51a7d5a30364b9931a9fc78233145323138ebb0b"
+    },
+    {
+     "command": {
+      "type": "COMMIT_SEED",
+      "caseId": "f1-trial-capture",
+      "commandId": "f1-trial-capture-5",
+      "expectedVersion": 4,
+      "seedCommitment": "0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "9aed90bc475309409d7fbc4e51c9af75c9c8989d687e49896b67c7d1244d6d3a"
+    },
+    {
+     "command": {
+      "type": "ENTER_STAGE",
+      "caseId": "f1-trial-capture",
+      "commandId": "f1-trial-capture-6",
+      "expectedVersion": 5,
+      "seed": "initial"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "3d4969301cc77d3f4a9f7e73fcb13291664f304a6e84e0af9a2ab8d5b2e198ed"
+    }
+   ],
+   "state": {
+    "caseId": "f1-trial-capture",
+    "accusedId": "accused",
+    "status": "TRIAL_INPUT_DISCREPANCY_REVIEW",
+    "stage": "TRIAL",
+    "panels": {
+     "ACCUSATION": {
+      "affirmativeThreshold": 2,
+      "algorithmVersion": "bootstrap-stratified-v1",
+      "alternates": [
+       "p6",
+       "p5",
+       "p1",
+       "p2",
+       "p7",
+       "p8"
+      ],
+      "capacity": 8,
+      "createdAt": "2026-12-13T00:35:25.918Z",
+      "createdBy": "clerk",
+      "denominator": 2,
+      "drawAudit": [
+       {
+        "deviation": 12,
+        "drawIndex": 0,
+        "hash": "05f70692171257b31f362d186bffdb2fc89837bf39107057f62c8f37c7f062ac",
+        "identityId": "p4",
+        "result": "ASSIGNED",
+        "sourceEventId": "validation:p4",
+        "tier": "CIVILIAN"
+       },
+       {
+        "deviation": 16,
+        "drawIndex": 1,
+        "hash": "1a3d29edc0d719e0bc5a933f1769aabdfbdcfafe97723220eeafa79270ee3bc2",
+        "identityId": "p3",
+        "result": "ASSIGNED",
+        "sourceEventId": "validation:p3",
+        "tier": "CIVILIAN"
+       }
+      ],
+      "exclusions": [
+       {
+        "identityId": "accused",
+        "reasonCodes": [
+         "ACCUSED"
+        ],
+        "reasonSources": [
+         {
+          "reasonCode": "ACCUSED",
+          "sourceEventId": "impeachment-event:case:f1-trial-capture:1"
+         }
+        ],
+        "sourceIds": [
+         "population:1",
+         "office:1",
+         "eligibility:1",
+         "conflicts:1",
+         "rules:1",
+         "participation:1",
+         "assignment:1"
+        ]
+       }
+      ],
+      "mode": "HOUSE_BOOTSTRAP",
+      "reasonCodeSnapshotId": "assignment:1",
+      "revealedSeed": "accusation",
+      "roster": [
+       "p4",
+       "p3"
+      ],
+      "rulesetVersion": "r1",
+      "seedCommitment": "d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb",
+      "snapshotIds": [
+       "population:1",
+       "office:1",
+       "eligibility:1",
+       "conflicts:1",
+       "rules:1",
+       "participation:1",
+       "assignment:1"
+      ],
+      "sourceVersions": {
+       "assignmentValidation": 1,
+       "conflicts": 1,
+       "eligibility": 1,
+       "office": 1,
+       "participation": 1,
+       "population": 1,
+       "rules": 1
+      },
+      "status": "ACCUSATION_EMPANELED",
+      "targetSize": 2
+     }
+    },
+    "commitments": {
+     "ACCUSATION": {
+      "actorId": "clerk",
+      "algorithmVersion": "bootstrap-stratified-v1",
+      "captureDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "commandId": "f1-trial-capture-2",
+      "recordedAt": "2026-12-13T00:35:25.902Z",
+      "seedCommitment": "d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb",
+      "snapshotDigest": "ee538712a646a488da0d33b9957d5155bb91529b7711d2274ed285a2da5715a9",
+      "snapshotIds": [
+       "population:1",
+       "office:1",
+       "eligibility:1",
+       "conflicts:1",
+       "rules:1",
+       "participation:1",
+       "assignment:1"
+      ],
+      "sourceDigests": {
+       "assignmentValidation": "19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f",
+       "conflicts": "35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638",
+       "eligibility": "8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5",
+       "office": "b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c",
+       "participation": "33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758",
+       "population": "595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c",
+       "rules": "242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067"
+      },
+      "sourceVersions": {
+       "assignmentValidation": 1,
+       "conflicts": 1,
+       "eligibility": 1,
+       "office": 1,
+       "participation": 1,
+       "population": 1,
+       "rules": 1
+      },
+      "stage": "ACCUSATION",
+      "type": "SEED_COMMITTED",
+      "version": 2
+     },
+     "TRIAL": {
+      "actorId": "clerk",
+      "algorithmVersion": "bootstrap-stratified-v1",
+      "captureDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "commandId": "f1-trial-capture-5",
+      "recordedAt": "2026-12-13T00:35:25.931Z",
+      "seedCommitment": "0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea",
+      "snapshotDigest": "ee538712a646a488da0d33b9957d5155bb91529b7711d2274ed285a2da5715a9",
+      "snapshotIds": [
+       "population:1",
+       "office:1",
+       "eligibility:1",
+       "conflicts:1",
+       "rules:1",
+       "participation:1",
+       "assignment:1"
+      ],
+      "sourceDigests": {
+       "assignmentValidation": "19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f",
+       "conflicts": "35bc92fa36f08ec9d3074c8fba19dd2eaa488228a43c11680a5afe0e14cbb638",
+       "eligibility": "8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5",
+       "office": "b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c",
+       "participation": "33edc117a9bc5a4188b3fd1de14b1fb0fc81614d85f819126b3c3d2ce7d86758",
+       "population": "595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c",
+       "rules": "242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067"
+      },
+      "sourceVersions": {
+       "assignmentValidation": 1,
+       "conflicts": 1,
+       "eligibility": 1,
+       "office": 1,
+       "participation": 1,
+       "population": 1,
+       "rules": 1
+      },
+      "stage": "TRIAL",
+      "type": "SEED_COMMITTED",
+      "version": 5
+     }
+    },
+    "accusationParticipants": [
+     "p4",
+     "p3"
+    ],
+    "version": 6,
+    "decisions": [
+     {
+      "actorId": "clerk",
+      "ballotSourceEventId": "ballot:ACCUSATION",
+      "commandId": "f1-trial-capture-4",
+      "consequence": null,
+      "evidenceReference": null,
+      "outcome": "CHARGED",
+      "recordedAt": "2026-12-13T00:35:25.926Z",
+      "stage": "ACCUSATION",
+      "threshold": 2,
+      "type": "STAGE_DECIDED",
+      "version": 4,
+      "yes": 2
+     }
+    ],
+    "accusedSourceEventId": "impeachment-event:case:f1-trial-capture:1",
+    "lastAttempt": {
+     "actorId": "clerk",
+     "commandId": "f1-trial-capture-3",
+     "plan": {
+      "affirmativeThreshold": 2,
+      "algorithmVersion": "bootstrap-stratified-v1",
+      "alternates": [
+       "p6",
+       "p5",
+       "p1",
+       "p2",
+       "p7",
+       "p8"
+      ],
+      "capacity": 8,
+      "createdAt": "2026-12-13T00:35:25.918Z",
+      "createdBy": "clerk",
+      "denominator": 2,
+      "drawAudit": [
+       {
+        "deviation": 12,
+        "drawIndex": 0,
+        "hash": "05f70692171257b31f362d186bffdb2fc89837bf39107057f62c8f37c7f062ac",
+        "identityId": "p4",
+        "result": "ASSIGNED",
+        "sourceEventId": "validation:p4",
+        "tier": "CIVILIAN"
+       },
+       {
+        "deviation": 16,
+        "drawIndex": 1,
+        "hash": "1a3d29edc0d719e0bc5a933f1769aabdfbdcfafe97723220eeafa79270ee3bc2",
+        "identityId": "p3",
+        "result": "ASSIGNED",
+        "sourceEventId": "validation:p3",
+        "tier": "CIVILIAN"
+       }
+      ],
+      "exclusions": [
+       {
+        "identityId": "accused",
+        "reasonCodes": [
+         "ACCUSED"
+        ],
+        "reasonSources": [
+         {
+          "reasonCode": "ACCUSED",
+          "sourceEventId": "impeachment-event:case:f1-trial-capture:1"
+         }
+        ],
+        "sourceIds": [
+         "population:1",
+         "office:1",
+         "eligibility:1",
+         "conflicts:1",
+         "rules:1",
+         "participation:1",
+         "assignment:1"
+        ]
+       }
+      ],
+      "mode": "HOUSE_BOOTSTRAP",
+      "reasonCodeSnapshotId": "assignment:1",
+      "revealedSeed": "accusation",
+      "roster": [
+       "p4",
+       "p3"
+      ],
+      "rulesetVersion": "r1",
+      "seedCommitment": "d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb",
+      "snapshotIds": [
+       "population:1",
+       "office:1",
+       "eligibility:1",
+       "conflicts:1",
+       "rules:1",
+       "participation:1",
+       "assignment:1"
+      ],
+      "sourceVersions": {
+       "assignmentValidation": 1,
+       "conflicts": 1,
+       "eligibility": 1,
+       "office": 1,
+       "participation": 1,
+       "population": 1,
+       "rules": 1
+      },
+      "status": "ACCUSATION_EMPANELED",
+      "targetSize": 2
+     },
+     "recordedAt": "2026-12-13T00:35:25.918Z",
+     "sourceVersions": {
+      "assignmentValidation": 1,
+      "conflicts": 1,
+      "eligibility": 1,
+      "office": 1,
+      "participation": 1,
+      "population": 1,
+      "rules": 1
+     },
+     "stage": "ACCUSATION",
+     "type": "STAGE_PLANNED",
+     "version": 3
+    },
+    "accusationPanelSourceEventId": "impeachment-event:case:f1-trial-capture:3",
+    "discrepancy": "NON_IDEMPOTENT_SOURCE",
+    "inputDiscrepancy": {
+     "stage": "TRIAL",
+     "reason": "NON_IDEMPOTENT_SOURCE",
+     "version": 6,
+     "actorId": "clerk",
+     "sources": [
+      {
+       "authority": "population",
+       "snapshotId": "population:1"
+      }
+     ]
+    }
+   }
+  },
+  "f1-trial-plan": {
+   "dump": "BEGIN TRANSACTION;\nCREATE TABLE impeachment_commands (\n        stream TEXT NOT NULL, command_id TEXT NOT NULL, digest TEXT NOT NULL, response TEXT NOT NULL,\n        PRIMARY KEY(stream,command_id));\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-plan','f1-trial-plan-1','9e6d92cd52283afb41cbf7ae9a8ce19f17c0d23d839bd165736aacbd7ba2ba53','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-plan\",\"commandId\":\"f1-trial-plan-1\",\"recordedAt\":\"2026-12-13T00:35:25.996Z\",\"type\":\"CASE_OPENED\",\"version\":1}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-plan','f1-trial-plan-2','e63e8567168e5a9fdad2891f2fa94dcebe3a3a49cc203d5ce1caa3f93e6e3ff9','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-plan\",\"commandId\":\"f1-trial-plan-1\",\"recordedAt\":\"2026-12-13T00:35:25.996Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-plan-2\",\"recordedAt\":\"2026-12-13T00:35:26.005Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"71483b182a41c3e6d19fbf1a02ca0b342d5613052fdaf5a8ec4cec7cb672e405\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"ddb6a218885c90a8c9328a1194dbd1192f8e424743d6648bfd9ad3e3bea5ac93\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-plan','f1-trial-plan-3','11e060d8f64987c6985bbea49dcf09513164d122d7133a7d151a8b846e73f348','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-plan\",\"commandId\":\"f1-trial-plan-1\",\"recordedAt\":\"2026-12-13T00:35:25.996Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-plan-2\",\"recordedAt\":\"2026-12-13T00:35:26.005Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"71483b182a41c3e6d19fbf1a02ca0b342d5613052fdaf5a8ec4cec7cb672e405\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"ddb6a218885c90a8c9328a1194dbd1192f8e424743d6648bfd9ad3e3bea5ac93\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2},{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-plan-3\",\"plan\":{\"affirmativeThreshold\":2,\"algorithmVersion\":\"bootstrap-stratified-v1\",\"alternates\":[\"p3\",\"p2\",\"p6\",\"p7\",\"p5\",\"p4\"],\"capacity\":8,\"createdAt\":\"2026-12-13T00:35:26.018Z\",\"createdBy\":\"clerk\",\"denominator\":2,\"drawAudit\":[{\"deviation\":12,\"drawIndex\":0,\"hash\":\"67580cd8d8e6a51d7b9843af8b7acf4b872a45afb0651acbb11afc6aad3017ff\",\"identityId\":\"p8\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p8\",\"tier\":\"CIVILIAN\"},{\"deviation\":16,\"drawIndex\":1,\"hash\":\"282197fbe9cde6d10f7689302f88e12ce9730a7f4d8b40b27d7a5dcae0c54b4b\",\"identityId\":\"p1\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p1\",\"tier\":\"CIVILIAN\"}],\"exclusions\":[{\"identityId\":\"accused\",\"reasonCodes\":[\"ACCUSED\"],\"reasonSources\":[{\"reasonCode\":\"ACCUSED\",\"sourceEventId\":\"impeachment-event:case:f1-trial-plan:1\"}],\"sourceIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"]}],\"mode\":\"HOUSE_BOOTSTRAP\",\"reasonCodeSnapshotId\":\"assignment:1\",\"revealedSeed\":\"accusation\",\"roster\":[\"p8\",\"p1\"],\"rulesetVersion\":\"r1\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"status\":\"ACCUSATION_EMPANELED\",\"targetSize\":2},\"recordedAt\":\"2026-12-13T00:35:26.018Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-plan','f1-trial-plan-4','245e6acfdb230b13ba96417562116d1f00dc5bf1879b8456ec6d93b7119be771','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-plan\",\"commandId\":\"f1-trial-plan-1\",\"recordedAt\":\"2026-12-13T00:35:25.996Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-plan-2\",\"recordedAt\":\"2026-12-13T00:35:26.005Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"71483b182a41c3e6d19fbf1a02ca0b342d5613052fdaf5a8ec4cec7cb672e405\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"ddb6a218885c90a8c9328a1194dbd1192f8e424743d6648bfd9ad3e3bea5ac93\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2},{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-plan-3\",\"plan\":{\"affirmativeThreshold\":2,\"algorithmVersion\":\"bootstrap-stratified-v1\",\"alternates\":[\"p3\",\"p2\",\"p6\",\"p7\",\"p5\",\"p4\"],\"capacity\":8,\"createdAt\":\"2026-12-13T00:35:26.018Z\",\"createdBy\":\"clerk\",\"denominator\":2,\"drawAudit\":[{\"deviation\":12,\"drawIndex\":0,\"hash\":\"67580cd8d8e6a51d7b9843af8b7acf4b872a45afb0651acbb11afc6aad3017ff\",\"identityId\":\"p8\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p8\",\"tier\":\"CIVILIAN\"},{\"deviation\":16,\"drawIndex\":1,\"hash\":\"282197fbe9cde6d10f7689302f88e12ce9730a7f4d8b40b27d7a5dcae0c54b4b\",\"identityId\":\"p1\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p1\",\"tier\":\"CIVILIAN\"}],\"exclusions\":[{\"identityId\":\"accused\",\"reasonCodes\":[\"ACCUSED\"],\"reasonSources\":[{\"reasonCode\":\"ACCUSED\",\"sourceEventId\":\"impeachment-event:case:f1-trial-plan:1\"}],\"sourceIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"]}],\"mode\":\"HOUSE_BOOTSTRAP\",\"reasonCodeSnapshotId\":\"assignment:1\",\"revealedSeed\":\"accusation\",\"roster\":[\"p8\",\"p1\"],\"rulesetVersion\":\"r1\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"status\":\"ACCUSATION_EMPANELED\",\"targetSize\":2},\"recordedAt\":\"2026-12-13T00:35:26.018Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3},{\"actorId\":\"clerk\",\"ballotSourceEventId\":\"ballot:ACCUSATION\",\"commandId\":\"f1-trial-plan-4\",\"consequence\":null,\"evidenceReference\":null,\"outcome\":\"CHARGED\",\"recordedAt\":\"2026-12-13T00:35:26.026Z\",\"stage\":\"ACCUSATION\",\"threshold\":2,\"type\":\"STAGE_DECIDED\",\"version\":4,\"yes\":2}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-plan','f1-trial-plan-5','8221fbfa1b410d0943eee4134f844275da78fa186d9ea9748eecc1ee4a2d4dda','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-plan\",\"commandId\":\"f1-trial-plan-1\",\"recordedAt\":\"2026-12-13T00:35:25.996Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-plan-2\",\"recordedAt\":\"2026-12-13T00:35:26.005Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"71483b182a41c3e6d19fbf1a02ca0b342d5613052fdaf5a8ec4cec7cb672e405\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"ddb6a218885c90a8c9328a1194dbd1192f8e424743d6648bfd9ad3e3bea5ac93\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2},{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-plan-3\",\"plan\":{\"affirmativeThreshold\":2,\"algorithmVersion\":\"bootstrap-stratified-v1\",\"alternates\":[\"p3\",\"p2\",\"p6\",\"p7\",\"p5\",\"p4\"],\"capacity\":8,\"createdAt\":\"2026-12-13T00:35:26.018Z\",\"createdBy\":\"clerk\",\"denominator\":2,\"drawAudit\":[{\"deviation\":12,\"drawIndex\":0,\"hash\":\"67580cd8d8e6a51d7b9843af8b7acf4b872a45afb0651acbb11afc6aad3017ff\",\"identityId\":\"p8\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p8\",\"tier\":\"CIVILIAN\"},{\"deviation\":16,\"drawIndex\":1,\"hash\":\"282197fbe9cde6d10f7689302f88e12ce9730a7f4d8b40b27d7a5dcae0c54b4b\",\"identityId\":\"p1\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p1\",\"tier\":\"CIVILIAN\"}],\"exclusions\":[{\"identityId\":\"accused\",\"reasonCodes\":[\"ACCUSED\"],\"reasonSources\":[{\"reasonCode\":\"ACCUSED\",\"sourceEventId\":\"impeachment-event:case:f1-trial-plan:1\"}],\"sourceIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"]}],\"mode\":\"HOUSE_BOOTSTRAP\",\"reasonCodeSnapshotId\":\"assignment:1\",\"revealedSeed\":\"accusation\",\"roster\":[\"p8\",\"p1\"],\"rulesetVersion\":\"r1\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"status\":\"ACCUSATION_EMPANELED\",\"targetSize\":2},\"recordedAt\":\"2026-12-13T00:35:26.018Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3},{\"actorId\":\"clerk\",\"ballotSourceEventId\":\"ballot:ACCUSATION\",\"commandId\":\"f1-trial-plan-4\",\"consequence\":null,\"evidenceReference\":null,\"outcome\":\"CHARGED\",\"recordedAt\":\"2026-12-13T00:35:26.026Z\",\"stage\":\"ACCUSATION\",\"threshold\":2,\"type\":\"STAGE_DECIDED\",\"version\":4,\"yes\":2},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-plan-5\",\"recordedAt\":\"2026-12-13T00:35:26.039Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"2a78c2ef0fe7203540f341d1c6b8de1ae70610f7f625fe3ca08ab2d9dcf581ab\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:2\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"cbdbf307f6db528697359aa35a7d765bec0c174734024bc798698272f6ee2c69\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":2,\"population\":1,\"rules\":1},\"stage\":\"TRIAL\",\"type\":\"SEED_COMMITTED\",\"version\":5}]');\nINSERT INTO \"impeachment_commands\" VALUES('case:f1-trial-plan','f1-trial-plan-6','18cc3339b3bba5e37638264e2ead54cea7dc865f9300c0228de4fd67d147f778','[{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-plan\",\"commandId\":\"f1-trial-plan-1\",\"recordedAt\":\"2026-12-13T00:35:25.996Z\",\"type\":\"CASE_OPENED\",\"version\":1},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-plan-2\",\"recordedAt\":\"2026-12-13T00:35:26.005Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"71483b182a41c3e6d19fbf1a02ca0b342d5613052fdaf5a8ec4cec7cb672e405\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"ddb6a218885c90a8c9328a1194dbd1192f8e424743d6648bfd9ad3e3bea5ac93\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2},{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-plan-3\",\"plan\":{\"affirmativeThreshold\":2,\"algorithmVersion\":\"bootstrap-stratified-v1\",\"alternates\":[\"p3\",\"p2\",\"p6\",\"p7\",\"p5\",\"p4\"],\"capacity\":8,\"createdAt\":\"2026-12-13T00:35:26.018Z\",\"createdBy\":\"clerk\",\"denominator\":2,\"drawAudit\":[{\"deviation\":12,\"drawIndex\":0,\"hash\":\"67580cd8d8e6a51d7b9843af8b7acf4b872a45afb0651acbb11afc6aad3017ff\",\"identityId\":\"p8\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p8\",\"tier\":\"CIVILIAN\"},{\"deviation\":16,\"drawIndex\":1,\"hash\":\"282197fbe9cde6d10f7689302f88e12ce9730a7f4d8b40b27d7a5dcae0c54b4b\",\"identityId\":\"p1\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p1\",\"tier\":\"CIVILIAN\"}],\"exclusions\":[{\"identityId\":\"accused\",\"reasonCodes\":[\"ACCUSED\"],\"reasonSources\":[{\"reasonCode\":\"ACCUSED\",\"sourceEventId\":\"impeachment-event:case:f1-trial-plan:1\"}],\"sourceIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"]}],\"mode\":\"HOUSE_BOOTSTRAP\",\"reasonCodeSnapshotId\":\"assignment:1\",\"revealedSeed\":\"accusation\",\"roster\":[\"p8\",\"p1\"],\"rulesetVersion\":\"r1\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"status\":\"ACCUSATION_EMPANELED\",\"targetSize\":2},\"recordedAt\":\"2026-12-13T00:35:26.018Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3},{\"actorId\":\"clerk\",\"ballotSourceEventId\":\"ballot:ACCUSATION\",\"commandId\":\"f1-trial-plan-4\",\"consequence\":null,\"evidenceReference\":null,\"outcome\":\"CHARGED\",\"recordedAt\":\"2026-12-13T00:35:26.026Z\",\"stage\":\"ACCUSATION\",\"threshold\":2,\"type\":\"STAGE_DECIDED\",\"version\":4,\"yes\":2},{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-plan-5\",\"recordedAt\":\"2026-12-13T00:35:26.039Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"2a78c2ef0fe7203540f341d1c6b8de1ae70610f7f625fe3ca08ab2d9dcf581ab\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:2\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"cbdbf307f6db528697359aa35a7d765bec0c174734024bc798698272f6ee2c69\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":2,\"population\":1,\"rules\":1},\"stage\":\"TRIAL\",\"type\":\"SEED_COMMITTED\",\"version\":5},{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-plan-6\",\"plan\":{\"createdAt\":\"2026-12-13T00:35:26.055Z\",\"createdBy\":\"clerk\",\"discrepancySources\":[{\"authority\":\"participation\",\"snapshotId\":\"participation:2\"}],\"drawAudit\":[],\"exclusions\":[],\"reason\":\"INVALID_PARTICIPATION\",\"roster\":[],\"status\":\"TRIAL_INPUT_DISCREPANCY_REVIEW\"},\"recordedAt\":\"2026-12-13T00:35:26.055Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":2,\"population\":1,\"rules\":1},\"stage\":\"TRIAL\",\"type\":\"STAGE_PLANNED\",\"version\":6}]');\nCREATE TABLE impeachment_events (\n        stream TEXT NOT NULL, version INTEGER NOT NULL, body TEXT NOT NULL,\n        PRIMARY KEY(stream,version));\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-plan',1,'{\"accusedId\":\"accused\",\"actorId\":\"clerk\",\"caseId\":\"f1-trial-plan\",\"commandId\":\"f1-trial-plan-1\",\"recordedAt\":\"2026-12-13T00:35:25.996Z\",\"type\":\"CASE_OPENED\",\"version\":1}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-plan',2,'{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-plan-2\",\"recordedAt\":\"2026-12-13T00:35:26.005Z\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotDigest\":\"71483b182a41c3e6d19fbf1a02ca0b342d5613052fdaf5a8ec4cec7cb672e405\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"ddb6a218885c90a8c9328a1194dbd1192f8e424743d6648bfd9ad3e3bea5ac93\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"SEED_COMMITTED\",\"version\":2}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-plan',3,'{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-plan-3\",\"plan\":{\"affirmativeThreshold\":2,\"algorithmVersion\":\"bootstrap-stratified-v1\",\"alternates\":[\"p3\",\"p2\",\"p6\",\"p7\",\"p5\",\"p4\"],\"capacity\":8,\"createdAt\":\"2026-12-13T00:35:26.018Z\",\"createdBy\":\"clerk\",\"denominator\":2,\"drawAudit\":[{\"deviation\":12,\"drawIndex\":0,\"hash\":\"67580cd8d8e6a51d7b9843af8b7acf4b872a45afb0651acbb11afc6aad3017ff\",\"identityId\":\"p8\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p8\",\"tier\":\"CIVILIAN\"},{\"deviation\":16,\"drawIndex\":1,\"hash\":\"282197fbe9cde6d10f7689302f88e12ce9730a7f4d8b40b27d7a5dcae0c54b4b\",\"identityId\":\"p1\",\"result\":\"ASSIGNED\",\"sourceEventId\":\"validation:p1\",\"tier\":\"CIVILIAN\"}],\"exclusions\":[{\"identityId\":\"accused\",\"reasonCodes\":[\"ACCUSED\"],\"reasonSources\":[{\"reasonCode\":\"ACCUSED\",\"sourceEventId\":\"impeachment-event:case:f1-trial-plan:1\"}],\"sourceIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"]}],\"mode\":\"HOUSE_BOOTSTRAP\",\"reasonCodeSnapshotId\":\"assignment:1\",\"revealedSeed\":\"accusation\",\"roster\":[\"p8\",\"p1\"],\"rulesetVersion\":\"r1\",\"seedCommitment\":\"d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:1\",\"assignment:1\"],\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"status\":\"ACCUSATION_EMPANELED\",\"targetSize\":2},\"recordedAt\":\"2026-12-13T00:35:26.018Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":1,\"population\":1,\"rules\":1},\"stage\":\"ACCUSATION\",\"type\":\"STAGE_PLANNED\",\"version\":3}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-plan',4,'{\"actorId\":\"clerk\",\"ballotSourceEventId\":\"ballot:ACCUSATION\",\"commandId\":\"f1-trial-plan-4\",\"consequence\":null,\"evidenceReference\":null,\"outcome\":\"CHARGED\",\"recordedAt\":\"2026-12-13T00:35:26.026Z\",\"stage\":\"ACCUSATION\",\"threshold\":2,\"type\":\"STAGE_DECIDED\",\"version\":4,\"yes\":2}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-plan',5,'{\"actorId\":\"clerk\",\"algorithmVersion\":\"bootstrap-stratified-v1\",\"captureDigest\":\"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"commandId\":\"f1-trial-plan-5\",\"recordedAt\":\"2026-12-13T00:35:26.039Z\",\"seedCommitment\":\"0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea\",\"snapshotDigest\":\"2a78c2ef0fe7203540f341d1c6b8de1ae70610f7f625fe3ca08ab2d9dcf581ab\",\"snapshotIds\":[\"population:1\",\"office:1\",\"eligibility:1\",\"conflicts:1\",\"rules:1\",\"participation:2\",\"assignment:1\"],\"sourceDigests\":{\"assignmentValidation\":\"19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f\",\"conflicts\":\"8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe\",\"eligibility\":\"8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5\",\"office\":\"b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c\",\"participation\":\"cbdbf307f6db528697359aa35a7d765bec0c174734024bc798698272f6ee2c69\",\"population\":\"595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c\",\"rules\":\"242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067\"},\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":2,\"population\":1,\"rules\":1},\"stage\":\"TRIAL\",\"type\":\"SEED_COMMITTED\",\"version\":5}');\nINSERT INTO \"impeachment_events\" VALUES('case:f1-trial-plan',6,'{\"actorId\":\"clerk\",\"commandId\":\"f1-trial-plan-6\",\"plan\":{\"createdAt\":\"2026-12-13T00:35:26.055Z\",\"createdBy\":\"clerk\",\"discrepancySources\":[{\"authority\":\"participation\",\"snapshotId\":\"participation:2\"}],\"drawAudit\":[],\"exclusions\":[],\"reason\":\"INVALID_PARTICIPATION\",\"roster\":[],\"status\":\"TRIAL_INPUT_DISCREPANCY_REVIEW\"},\"recordedAt\":\"2026-12-13T00:35:26.055Z\",\"sourceVersions\":{\"assignmentValidation\":1,\"conflicts\":1,\"eligibility\":1,\"office\":1,\"participation\":2,\"population\":1,\"rules\":1},\"stage\":\"TRIAL\",\"type\":\"STAGE_PLANNED\",\"version\":6}');\nCREATE TABLE impeachment_sources (\n        scope TEXT NOT NULL, version INTEGER NOT NULL, snapshot_id TEXT NOT NULL, digest TEXT NOT NULL,\n        PRIMARY KEY(scope,version), UNIQUE(scope,snapshot_id));\nINSERT INTO \"impeachment_sources\" VALUES('population',1,'population:1','595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c');\nINSERT INTO \"impeachment_sources\" VALUES('office',1,'office:1','b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c');\nINSERT INTO \"impeachment_sources\" VALUES('f1-trial-plan:eligibility',1,'eligibility:1','8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5');\nINSERT INTO \"impeachment_sources\" VALUES('f1-trial-plan:conflicts',1,'conflicts:1','8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe');\nINSERT INTO \"impeachment_sources\" VALUES('rules',1,'rules:1','242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067');\nINSERT INTO \"impeachment_sources\" VALUES('f1-trial-plan:participation',1,'participation:1','ddb6a218885c90a8c9328a1194dbd1192f8e424743d6648bfd9ad3e3bea5ac93');\nINSERT INTO \"impeachment_sources\" VALUES('assignmentValidation',1,'assignment:1','19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f');\nINSERT INTO \"impeachment_sources\" VALUES('f1-trial-plan:participation',2,'participation:2','cbdbf307f6db528697359aa35a7d765bec0c174734024bc798698272f6ee2c69');\nCREATE TRIGGER impeachment_events_no_update BEFORE UPDATE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_delete BEFORE DELETE ON impeachment_events\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_events_no_replace BEFORE INSERT ON impeachment_events\n        WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_update BEFORE UPDATE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_delete BEFORE DELETE ON impeachment_commands\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_commands_no_replace BEFORE INSERT ON impeachment_commands\n        WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_update BEFORE UPDATE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_delete BEFORE DELETE ON impeachment_sources\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_sources_no_replace BEFORE INSERT ON impeachment_sources\n        WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE rowid=NEW.rowid)\n        BEGIN SELECT RAISE(ABORT,'append-only journal'); END;\nCREATE TRIGGER impeachment_event_key BEFORE INSERT ON impeachment_events\n      WHEN EXISTS (SELECT 1 FROM impeachment_events WHERE stream=NEW.stream AND version=NEW.version)\n      BEGIN SELECT RAISE(ABORT,'duplicate event'); END;\nCREATE TRIGGER impeachment_command_key BEFORE INSERT ON impeachment_commands\n      WHEN EXISTS (SELECT 1 FROM impeachment_commands WHERE stream=NEW.stream AND command_id=NEW.command_id)\n      BEGIN SELECT RAISE(ABORT,'duplicate command'); END;\nCREATE TRIGGER impeachment_source_key BEFORE INSERT ON impeachment_sources\n      WHEN EXISTS (SELECT 1 FROM impeachment_sources WHERE scope=NEW.scope AND (version=NEW.version OR snapshot_id=NEW.snapshot_id))\n      BEGIN SELECT RAISE(ABORT,'duplicate source'); END;\nCOMMIT;",
+   "commands": [
+    {
+     "command": {
+      "type": "OPEN",
+      "caseId": "f1-trial-plan",
+      "commandId": "f1-trial-plan-1",
+      "expectedVersion": 0,
+      "accusedId": "accused"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "adf5e32556924d3fa98a5ed31c6232b6d4fbe77d8e07f457451f3889cde086dc"
+    },
+    {
+     "command": {
+      "type": "COMMIT_SEED",
+      "caseId": "f1-trial-plan",
+      "commandId": "f1-trial-plan-2",
+      "expectedVersion": 1,
+      "seedCommitment": "d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "e210cabd9516a848e85ddad97ec561a02c0f7cc335d474c11b857fe153663df2"
+    },
+    {
+     "command": {
+      "type": "ENTER_STAGE",
+      "caseId": "f1-trial-plan",
+      "commandId": "f1-trial-plan-3",
+      "expectedVersion": 2,
+      "seed": "accusation"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "22a7c6371f8061dea11b876a8a94e8c1e591ff7e2aba63a5daab7456cd161cd8"
+    },
+    {
+     "command": {
+      "type": "CLOSE_STAGE",
+      "caseId": "f1-trial-plan",
+      "commandId": "f1-trial-plan-4",
+      "expectedVersion": 3
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "6d97cc39beeb271b6dc09e9937ce57112a11a90636fb68abe3c9fad2e087b911"
+    },
+    {
+     "command": {
+      "type": "COMMIT_SEED",
+      "caseId": "f1-trial-plan",
+      "commandId": "f1-trial-plan-5",
+      "expectedVersion": 4,
+      "seedCommitment": "0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "a08d4ffea9bde064096f7390c39d1343924145d45d6ff243b30dd8512f606054"
+    },
+    {
+     "command": {
+      "type": "ENTER_STAGE",
+      "caseId": "f1-trial-plan",
+      "commandId": "f1-trial-plan-6",
+      "expectedVersion": 5,
+      "seed": "initial"
+     },
+     "principal": {
+      "id": "clerk"
+     },
+     "stateDigest": "71ccd60f7c5faa4f73d771c41d9a7b640b1211a86c17954d7180ebfd4b0c0e84"
+    }
+   ],
+   "state": {
+    "caseId": "f1-trial-plan",
+    "accusedId": "accused",
+    "status": "TRIAL_INPUT_DISCREPANCY_REVIEW",
+    "stage": "TRIAL",
+    "panels": {
+     "ACCUSATION": {
+      "affirmativeThreshold": 2,
+      "algorithmVersion": "bootstrap-stratified-v1",
+      "alternates": [
+       "p3",
+       "p2",
+       "p6",
+       "p7",
+       "p5",
+       "p4"
+      ],
+      "capacity": 8,
+      "createdAt": "2026-12-13T00:35:26.018Z",
+      "createdBy": "clerk",
+      "denominator": 2,
+      "drawAudit": [
+       {
+        "deviation": 12,
+        "drawIndex": 0,
+        "hash": "67580cd8d8e6a51d7b9843af8b7acf4b872a45afb0651acbb11afc6aad3017ff",
+        "identityId": "p8",
+        "result": "ASSIGNED",
+        "sourceEventId": "validation:p8",
+        "tier": "CIVILIAN"
+       },
+       {
+        "deviation": 16,
+        "drawIndex": 1,
+        "hash": "282197fbe9cde6d10f7689302f88e12ce9730a7f4d8b40b27d7a5dcae0c54b4b",
+        "identityId": "p1",
+        "result": "ASSIGNED",
+        "sourceEventId": "validation:p1",
+        "tier": "CIVILIAN"
+       }
+      ],
+      "exclusions": [
+       {
+        "identityId": "accused",
+        "reasonCodes": [
+         "ACCUSED"
+        ],
+        "reasonSources": [
+         {
+          "reasonCode": "ACCUSED",
+          "sourceEventId": "impeachment-event:case:f1-trial-plan:1"
+         }
+        ],
+        "sourceIds": [
+         "population:1",
+         "office:1",
+         "eligibility:1",
+         "conflicts:1",
+         "rules:1",
+         "participation:1",
+         "assignment:1"
+        ]
+       }
+      ],
+      "mode": "HOUSE_BOOTSTRAP",
+      "reasonCodeSnapshotId": "assignment:1",
+      "revealedSeed": "accusation",
+      "roster": [
+       "p8",
+       "p1"
+      ],
+      "rulesetVersion": "r1",
+      "seedCommitment": "d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb",
+      "snapshotIds": [
+       "population:1",
+       "office:1",
+       "eligibility:1",
+       "conflicts:1",
+       "rules:1",
+       "participation:1",
+       "assignment:1"
+      ],
+      "sourceVersions": {
+       "assignmentValidation": 1,
+       "conflicts": 1,
+       "eligibility": 1,
+       "office": 1,
+       "participation": 1,
+       "population": 1,
+       "rules": 1
+      },
+      "status": "ACCUSATION_EMPANELED",
+      "targetSize": 2
+     }
+    },
+    "commitments": {
+     "ACCUSATION": {
+      "actorId": "clerk",
+      "algorithmVersion": "bootstrap-stratified-v1",
+      "captureDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "commandId": "f1-trial-plan-2",
+      "recordedAt": "2026-12-13T00:35:26.005Z",
+      "seedCommitment": "d9e1b42544e50b7bdd36f11202b7b459d4d551882d4c44ef12627cb0b8baa5fb",
+      "snapshotDigest": "71483b182a41c3e6d19fbf1a02ca0b342d5613052fdaf5a8ec4cec7cb672e405",
+      "snapshotIds": [
+       "population:1",
+       "office:1",
+       "eligibility:1",
+       "conflicts:1",
+       "rules:1",
+       "participation:1",
+       "assignment:1"
+      ],
+      "sourceDigests": {
+       "assignmentValidation": "19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f",
+       "conflicts": "8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe",
+       "eligibility": "8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5",
+       "office": "b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c",
+       "participation": "ddb6a218885c90a8c9328a1194dbd1192f8e424743d6648bfd9ad3e3bea5ac93",
+       "population": "595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c",
+       "rules": "242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067"
+      },
+      "sourceVersions": {
+       "assignmentValidation": 1,
+       "conflicts": 1,
+       "eligibility": 1,
+       "office": 1,
+       "participation": 1,
+       "population": 1,
+       "rules": 1
+      },
+      "stage": "ACCUSATION",
+      "type": "SEED_COMMITTED",
+      "version": 2
+     },
+     "TRIAL": {
+      "actorId": "clerk",
+      "algorithmVersion": "bootstrap-stratified-v1",
+      "captureDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "commandId": "f1-trial-plan-5",
+      "recordedAt": "2026-12-13T00:35:26.039Z",
+      "seedCommitment": "0c6c204581a7c57b498f52678bb9e91af6b4c5a4e215e98cb1e2e8c03dc14eea",
+      "snapshotDigest": "2a78c2ef0fe7203540f341d1c6b8de1ae70610f7f625fe3ca08ab2d9dcf581ab",
+      "snapshotIds": [
+       "population:1",
+       "office:1",
+       "eligibility:1",
+       "conflicts:1",
+       "rules:1",
+       "participation:2",
+       "assignment:1"
+      ],
+      "sourceDigests": {
+       "assignmentValidation": "19ab8e3b958171c5a7ee3a910f4315d16e931d6fdb00b81ee845c0991160bd0f",
+       "conflicts": "8d9b3ec0d8f87ee6771a000e237de2f0c40f6c142baa666145f269626e1fa6fe",
+       "eligibility": "8f093e530e5f279f4bb9a62638321c6d17c9a97f3da37e94c0587ad5b5c5e4c5",
+       "office": "b4fc6750658d290ece831af4aaec7e0c358e682fa09288af13749149e788061c",
+       "participation": "cbdbf307f6db528697359aa35a7d765bec0c174734024bc798698272f6ee2c69",
+       "population": "595ab8035c1516d75da624d6662705425ed851e8cd5da713d15d307fdc1c578c",
+       "rules": "242ccd2dce169d5fb7f2915300d580e6f58f17e04098421095818d767c7fe067"
+      },
+      "sourceVersions": {
+       "assignmentValidation": 1,
+       "conflicts": 1,
+       "eligibility": 1,
+       "office": 1,
+       "participation": 2,
+       "population": 1,
+       "rules": 1
+      },
+      "stage": "TRIAL",
+      "type": "SEED_COMMITTED",
+      "version": 5
+     }
+    },
+    "accusationParticipants": [
+     "p8",
+     "p1"
+    ],
+    "version": 6,
+    "decisions": [
+     {
+      "actorId": "clerk",
+      "ballotSourceEventId": "ballot:ACCUSATION",
+      "commandId": "f1-trial-plan-4",
+      "consequence": null,
+      "evidenceReference": null,
+      "outcome": "CHARGED",
+      "recordedAt": "2026-12-13T00:35:26.026Z",
+      "stage": "ACCUSATION",
+      "threshold": 2,
+      "type": "STAGE_DECIDED",
+      "version": 4,
+      "yes": 2
+     }
+    ],
+    "accusedSourceEventId": "impeachment-event:case:f1-trial-plan:1",
+    "lastAttempt": {
+     "actorId": "clerk",
+     "commandId": "f1-trial-plan-6",
+     "plan": {
+      "createdAt": "2026-12-13T00:35:26.055Z",
+      "createdBy": "clerk",
+      "discrepancySources": [
+       {
+        "authority": "participation",
+        "snapshotId": "participation:2"
+       }
+      ],
+      "drawAudit": [],
+      "exclusions": [],
+      "reason": "INVALID_PARTICIPATION",
+      "roster": [],
+      "status": "TRIAL_INPUT_DISCREPANCY_REVIEW"
+     },
+     "recordedAt": "2026-12-13T00:35:26.055Z",
+     "sourceVersions": {
+      "assignmentValidation": 1,
+      "conflicts": 1,
+      "eligibility": 1,
+      "office": 1,
+      "participation": 2,
+      "population": 1,
+      "rules": 1
+     },
+     "stage": "TRIAL",
+     "type": "STAGE_PLANNED",
+     "version": 6
+    },
+    "accusationPanelSourceEventId": "impeachment-event:case:f1-trial-plan:3",
+    "discrepancy": "INVALID_PARTICIPATION",
+    "inputDiscrepancy": {
+     "stage": "TRIAL",
+     "reason": "INVALID_PARTICIPATION",
+     "version": 6,
+     "actorId": "clerk",
+     "sources": [
+      {
+       "authority": "participation",
+       "snapshotId": "participation:2"
+      }
+     ]
+    }
    }
   }
  }
