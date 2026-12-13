@@ -1546,6 +1546,86 @@ class SourceCapturePortTest(ServiceCase):
             service.execute(command, Fixture.credential(command))
         self.assertEqual(len(f.store.load("case:case")), 1)
 
+    def trusted(self, f, *events):
+        """Add events to the case journal as a trusted writer would (no service checks)."""
+        f.store.transact(
+            {
+                "stream": "case:case",
+                "commandId": f"trusted{len(f.store.load('case:case'))}",
+                "expectedVersion": len(f.store.load("case:case")),
+            },
+            {"id": "clerk"},
+            lambda history, database: list(events),
+        )
+
+    def test_a_retry_needs_a_new_source_version_even_when_unversioned_data_changed(self):
+        f = self.fixture(snapshot(7))
+        f.run("OPEN", accusedId="accused")
+        self.assertEqual(f.empanel()["status"], "WAITING_FOR_INDEPENDENT_PARTICIPANTS")
+        before = f.store.load("case:case")
+        f.s["auxiliary"] = {"value": 1}
+        self.assertEqual(
+            self.code(lambda: f.run("COMMIT_SEED", seedCommitment=seed_commitment("retry"))), "SOURCE_VERSION_UNCHANGED"
+        )
+        self.assertEqual(f.store.load("case:case"), before)
+
+    def test_a_commitment_without_capture_or_source_digests_names_the_capture(self):
+        # The JavaScript compares captureDigest only when the commitment has one, and names the capture whenever
+        # no named source changed or there are no source digests to compare with.
+        capture = [{"authority": "compositionCapture", "snapshotId": None, "snapshotIdStatus": "MISSING"}]
+        for leave_out in ["captureDigest", "sourceDigests"]:
+            with self.subTest(leave_out=leave_out):
+                f = self.fixture()
+                f.run("OPEN", accusedId="accused")
+                commitment = {
+                    "type": "SEED_COMMITTED",
+                    "stage": "ACCUSATION",
+                    "seedCommitment": seed_commitment("seed"),
+                    "snapshotDigest": "0" * 64,
+                    "sourceDigests": {name: digest(f.s[name]) for name in SOURCE_NAMES},
+                    "captureDigest": digest({}),
+                }
+                del commitment[leave_out]
+                self.trusted(f, commitment)
+                self.assertEqual(self.held(f, "ENTER_STAGE", seed="seed"), ("STALE_COMMITTED_SNAPSHOT", capture))
+
+    def test_a_review_adapter_whose_assess_cannot_be_read_fails_before_any_receipt(self):
+        class Review:
+            @property
+            def assess(self):
+                raise RuntimeError("unreadable")
+
+        f = self.fixture(review=Review())
+        f.run("OPEN", accusedId="accused")
+        f.s["office"]["offices"] = None
+        f.empanel()
+        before = f.store.load("case:case")
+        with self.assertRaisesRegex(RuntimeError, "unreadable"):
+            f.run("RESOLVE_REVIEW")
+        self.assertEqual(f.store.load("case:case"), before)
+
+    def test_a_malformed_case_journal_is_attributed_to_the_case_snapshot(self):
+        # A frozen accusation roster with an unusable identifier, written by a trusted writer, reaches the trial
+        # planner as the case journal's defect, cited by the case's version when the stage is entered.
+        f = self.fixture()
+        f.run("OPEN", accusedId="accused")
+        self.trusted(
+            f,
+            {
+                "type": "STAGE_PLANNED",
+                "stage": "ACCUSATION",
+                "plan": {"status": "ACCUSATION_EMPANELED", "roster": [" p1"]},
+            },
+            {"type": "STAGE_DECIDED", "stage": "ACCUSATION", "outcome": "CHARGED"},
+        )
+        f.run("COMMIT_SEED", seedCommitment=seed_commitment("trial"))
+        state = f.run("ENTER_STAGE", seed="trial")
+        self.assertEqual(state["status"], "TRIAL_INPUT_DISCREPANCY_REVIEW")
+        self.assertEqual(state["discrepancy"], "INVALID_PARTICIPATION")
+        self.assertEqual(
+            state["inputDiscrepancy"]["sources"], [{"authority": "caseJournal", "snapshotId": "case:case:4"}]
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
