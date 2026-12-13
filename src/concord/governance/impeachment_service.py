@@ -71,9 +71,9 @@ Deliberate differences from the JavaScript version:
   value: JavaScript read a class instance's fields (its ``authoritySources``
   or ``snapshotId``, say), so it could report another check first or cite the
   instance's snapshot ID. JavaScript also accepted two things refused here: an
-  array subclass anywhere (its ``canonical`` takes any array), and a class
-  instance as an auxiliary field (it copied the field into a plain object
-  before checking it).
+  array subclass wherever its ``canonical`` checks one (it takes any array),
+  and a class instance as an auxiliary field (it copied the field into a plain
+  object before checking it).
 * The capture must be a plain ``dict``: anything else, a ``dict`` subclass or
   an awaitable included, is ``SYNCHRONOUS_SNAPSHOT_REQUIRED``, as JavaScript
   treats a promise or a value that is not an object. JavaScript also took a
@@ -494,7 +494,8 @@ def _copy_source(authority: str, raw: Any) -> Any:
     def read() -> Any:
         contributors = _field(raw, "authoritySources") if type(raw) is dict else MISSING
         if contributors is not MISSING and contributors is not None:
-            if type(contributors) is list or _scalar(type(contributors)):
+            # JavaScript's shape check: not an object, or any array (a subclass included).
+            if issubclass(type(contributors), list) or _scalar(type(contributors)):
                 input_discrepancy("INVALID_AUTHORITY_SOURCES", [source_reference(authority, _id_only(raw))])
             if type(contributors) is dict:
                 for name, own in _javascript_items(contributors):
@@ -724,11 +725,14 @@ class BootstrapImpeachmentService:
             # A source left out stays out, as JavaScript's undefined; the store then refuses it.
             snapshot[name] = copied if copied is MISSING else source_data(name, raw, lambda c=copied: _nested_once(c))
         # Unknown auxiliary fields are not silently exempt from source-data validation.
+        # Read now, as JavaScript reads them here: an adapter that ran since may have changed the capture.
         for name, value in _javascript_items(captured):
-            if name in SOURCE_NAMES:
+            if type(name) is str and name in SOURCE_NAMES:
                 continue
 
-            def auxiliary(value: Any = value) -> Any:
+            def auxiliary(name: Any = name, value: Any = value) -> Any:
+                if type(name) is not str:
+                    fail("INVALID_JSON")
                 _strict_canonical([value])  # as it sits one level inside the snapshot
                 return copy.deepcopy(value)
 

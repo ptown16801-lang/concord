@@ -1681,6 +1681,45 @@ class SourceCapturePortTest(ServiceCase):
         self.assertEqual(untouched(lambda: self.code(lambda: r.run("RESOLVE_REVIEW"))), "INDEPENDENT_REVIEW_REQUIRED")
         self.assertEqual(r.store.load("case:case"), before)
 
+    def test_a_key_added_to_the_capture_by_a_later_adapter_is_still_a_journaled_hold(self):
+        # JavaScript reads the auxiliary keys after the code-list adapter has run, so the service checks them then.
+        for key in [7, HostileKey()]:
+            with self.subTest(key=type(key).__name__):
+                capture = snapshot()
+                f = self.fixture()
+                f.sources.capture = lambda state, database, capture=capture: capture
+
+                def codes(state, database, capture=capture, key=key):
+                    capture[key] = 1
+                    return snapshot()["assignmentValidation"]
+
+                f.sources.assignment_reason_codes = codes
+                f.run("OPEN", accusedId="accused")
+                missing = [{"authority": "compositionCapture", "snapshotId": None, "snapshotIdStatus": "MISSING"}]
+                self.assertEqual(self.held(f), ("MALFORMED_SOURCE_SNAPSHOT", missing))
+                f.sources.capture = lambda state, database, f=f: copy.deepcopy(f.s)
+                f.sources.assignment_reason_codes = lambda state, database, f=f: copy.deepcopy(
+                    f.s["assignmentValidation"]
+                )
+                self.assertEqual(
+                    self.code(lambda f=f: f.run("COMMIT_SEED", seedCommitment=seed_commitment("x"))),
+                    "INDEPENDENT_REVIEW_REQUIRED",
+                )
+
+    def test_authority_sources_that_are_a_list_fail_the_shape_check_as_in_javascript(self):
+        class Rows(list):
+            pass
+
+        for contributors in [[], Rows(), "x", 5]:
+            with self.subTest(contributors=type(contributors).__name__):
+                f = self.fixture()
+                f.s["population"]["authoritySources"] = contributors
+                f.run("OPEN", accusedId="accused")
+                self.assertEqual(
+                    self.held(f),
+                    ("INVALID_AUTHORITY_SOURCES", [{"authority": "population", "snapshotId": "population:1"}]),
+                )
+
     def test_a_capture_key_that_is_not_text_is_a_malformed_capture(self):
         f = self.fixture()
         f.sources.capture = lambda state, database: {**copy.deepcopy(f.s), 7: "seven", "snapshotId": "capture:7"}
