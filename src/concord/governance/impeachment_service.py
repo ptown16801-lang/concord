@@ -63,9 +63,11 @@ Deliberate differences from the JavaScript version:
 * An adapter's answer is plain JSON data throughout: ``dict`` (with text
   keys), ``list``, ``str``, ``int``, ``float``, ``bool`` and ``None``, each of
   exactly that type. Only actual types are looked at, so the service runs none
-  of an answer's code. An answer that is itself a native coroutine that has
-  not started is closed; a coroutine inside an answer is refused with it but
-  left as it is (Python may warn that it was never awaited). Anything else fails where JavaScript's
+  of an answer's code, and checks only the parts it uses (the capture's own
+  ``assignmentValidation`` field, say, is ignored, as in JavaScript). An
+  answer that is itself a native coroutine that has not started is closed; a
+  coroutine inside a part the service checks is refused with it but left as it
+  is (Python may warn that it was never awaited). Anything else fails where JavaScript's
   ``canonical`` runs, as a class instance fails there: in a named source, a
   contributing authority or an auxiliary field it is
   ``MALFORMED_SOURCE_SNAPSHOT`` for that authority; in an assignment

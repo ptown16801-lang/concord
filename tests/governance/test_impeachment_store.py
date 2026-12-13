@@ -288,6 +288,18 @@ class ImpeachmentStorePortTest(StoreCase):
         self.store.database.execute("COMMIT")
         self.assertEqual(len(self.rows("impeachment_sources")), 1)
         self.assertEqual(self.store.load("s"), [])
+        # The connection never commits on its own: Python's commit() and rollback() leave a caller's transaction
+        # open, so the caller ends it in SQL, as in JavaScript.
+        for method in ["commit", "rollback"]:
+            with self.subTest(method=method):
+                self.store.database.execute("BEGIN")
+                getattr(self.store.database, method)()
+                self.assertTrue(self.store.database.in_transaction)
+                self.store.database.execute("ROLLBACK")
+        self.assertEqual(
+            self.store.transact({"stream": "s", "commandId": "c", "expectedVersion": 0}, CLERK, one("A"))[0]["type"],
+            "A",
+        )
 
     def test_only_a_durable_file_is_accepted(self):
         self.assertEqual(self.code(lambda: ImpeachmentStore(":memory:")), "DURABLE_STORE_REQUIRED")

@@ -34,7 +34,9 @@ Deliberate differences from the JavaScript version:
   store reads rows through its own cursors. So an adapter handed the
   connection inside a transaction can run a script without ending the
   transaction, or set a ``row_factory`` without changing the store's rows, as
-  with JavaScript's SQLite.
+  with JavaScript's SQLite. In turn, Python's ``commit()`` and ``rollback()``
+  do nothing on it: a caller that opens its own transaction on
+  ``database`` ends it with SQL ``COMMIT`` or ``ROLLBACK``, as in JavaScript.
 * The limits of ``canonical`` apply to everything journaled (see
   ``bootstrap_impeachment``). A stream holding a JavaScript event nested more
   than 62 levels deep can be read but not extended (the recorded answer adds
