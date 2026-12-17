@@ -1190,6 +1190,21 @@ This replaces only the Research Library parts of three entries. [CON-001](#CON-0
 
 Concord's application code and its tests will be written in Python from now on. The repository's decision and check tooling stays JavaScript for now. The existing JavaScript code dates from the planning phase; it stays in place until it is replaced, and a Python replacement carries over its tests and contracts rather than being taken as equivalent. This decision does not claim that any code has been ported or retired. Outside code is adopted, adapted or rewritten in Python case by case, subject to its licence and the owner's approval.
 
+<a id="CON-101"></a>
+### CON-101 — Linear's agent answers Linear questions only
+
+- Status: Accepted
+- Scope: Use of Linear's agent (@linear)
+- Acceptance: Owner, in chat, 2026-12-16 (CON-074)
+- Acceptance date: 2026-12-16
+- Sources: [OWNER-LINEAR-AGENT-20261216](docs/decisions/sources/OWNER-LINEAR-AGENT-20261216.md)
+- Supersedes: None
+- Implementation: No code change.
+- Verification: Author's checks only.
+- Rationale: Owner decision.
+
+Ask Linear's agent only about Linear itself. Coding and design decisions go to the owner.
+
 ## Unresolved evidence and preserved history
 
 <a id="CON-080"></a>

@@ -4166,5 +4166,16 @@
     "relationship": "Records the owner decision behind CON-100.",
     "snapshot": "docs/decisions/sources/OWNER-PYTHON-20261127.md",
     "sha256": "644d898eeca3dd92d938ee6a0034411b9f0d80b0857f653b15b69c6c1355dd60"
+  },
+  "OWNER-LINEAR-AGENT-20261216": {
+    "title": "Owner decision: Linear's agent answers Linear questions only",
+    "location": "docs/decisions/sources/OWNER-LINEAR-AGENT-20261216.md",
+    "version": "Sanitized summary of owner decisions, 2026-12-13 and 2026-12-16",
+    "date": "2026-12-16",
+    "classification": "Sanitized summary of a direct owner decision made in private chats; not unchanged original",
+    "scope": "Use of Linear's agent in Concord work only",
+    "relationship": "Records the owner decision behind CON-101 and the removal of CONCORD-WF-002.",
+    "snapshot": "docs/decisions/sources/OWNER-LINEAR-AGENT-20261216.md",
+    "sha256": "7e72996ec9f715074c4ffe61b500c51b38f5ef67ff86f8117cb880ed8c03b7f5"
   }
 }
