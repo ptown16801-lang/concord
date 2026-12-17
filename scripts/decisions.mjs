@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { resolve, dirname, relative } from 'node:path';
+import { resolve, dirname, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -8,6 +8,11 @@ import { execFileSync } from 'node:child_process';
 export const digest = text => createHash('sha256').update(text).digest('hex');
 const idPattern = /^(?:CON-\d{3}|ECON-\d{2}|DEC-\d{3}|CONCORD-WF-\d{3})$/;
 const fields = ['Status', 'Scope', 'Acceptance', 'Acceptance date', 'Sources', 'Supersedes', 'Implementation', 'Verification', 'Rationale'];
+// DECISION-LEDGER.md holds provenance fields for current entries and the full text of retired ones.
+const masterFields = ['Status', 'Scope', 'Supersedes'];
+export const ledgerName = 'DECISION-LEDGER.md';
+// A stable anchor sits directly above its own heading.
+const anchored = (text, id) => ['\n', '\r\n'].some(eol => text.includes(`<a id="${id}"></a>${eol}### ${id} — `));
 export function parseMaster(text) {
   const entries = [];
   const headings = [...text.matchAll(/^### (\S+) — (.+)$/gm)];
@@ -25,17 +30,52 @@ export function parseMaster(text) {
   }
   return entries;
 }
-export function validate(text, sources, root, { allowMissingSummary = false } = {}) {
+// Merge master entries with ledger records: a ledger record for a master ID adds its provenance
+// fields; a ledger-only ID is a retired or unsettled entry kept in full as history.
+export function mergeEntries(text, ledger = '') {
+  const master = parseMaster(text), extra = ledger ? parseMaster(ledger) : [];
+  const errors = [], byId = new Map();
+  for (const e of master) {
+    if (ledger) for (const f of Object.keys(e.meta)) if (!masterFields.includes(f)) errors.push(`${e.id} field ${f} belongs in ${ledgerName}`);
+    if (ledger && e.meta.Status !== 'Accepted') errors.push(`${e.id} with status ${e.meta.Status || 'missing'} belongs in ${ledgerName}`);
+    if (byId.has(e.id)) errors.push(`Duplicate ID ${e.id}`);
+    byId.set(e.id, { ...e, meta: { ...e.meta }, home: 'master' });
+  }
+  const ledgerSeen = new Set();
+  for (const r of extra) {
+    if (ledgerSeen.has(r.id)) { errors.push(`Duplicate ID ${r.id} in ${ledgerName}`); continue; }
+    ledgerSeen.add(r.id);
+    if (ledger && !anchored(ledger, r.id)) errors.push(`${r.id} missing stable anchor in ${ledgerName}`);
+    const e = byId.get(r.id);
+    if (!e) {
+      // A current decision lives in DECISIONS.md; the ledger keeps only retired or unsettled entries in full.
+      if (!['Superseded', 'Proposed', 'Unresolved'].includes(r.meta.Status)) errors.push(`${r.id} with status ${r.meta.Status || 'missing'} must be in DECISIONS.md`);
+      byId.set(r.id, { ...r, home: 'ledger' }); continue;
+    }
+    if (r.title !== e.title) errors.push(`${r.id} ledger title does not match DECISIONS.md`);
+    for (const [f, v] of Object.entries(r.meta)) {
+      if (masterFields.includes(f) || f in e.meta) errors.push(`${r.id} field ${f} repeated in ${ledgerName}`);
+      else e.meta[f] = v;
+    }
+  }
+  return { entries: [...byId.values()], errors };
+}
+export function validate(text, sources, root, { allowMissingSummary = false, ledger = '' } = {}) {
   const errors = [];
   let entries;
-  try { entries = parseMaster(text); } catch (e) { return [e.message]; }
+  try {
+    const merged = mergeEntries(text, ledger);
+    entries = merged.entries;
+    errors.push(...merged.errors);
+  } catch (e) { return [e.message]; }
   if (!entries.length) errors.push('No decisions found');
+  else if (!entries.some(e => e.home === 'master')) errors.push('No current decisions in DECISIONS.md');
   const ids = new Set();
   for (const e of entries) {
     if (!idPattern.test(e.id)) errors.push(`Malformed ID ${e.id}`);
     if (ids.has(e.id)) errors.push(`Duplicate ID ${e.id}`);
     ids.add(e.id);
-    if (!text.includes(`<a id="${e.id}"></a>`)) errors.push(`${e.id} missing stable anchor`);
+    if (!anchored(e.home === 'ledger' ? ledger : text, e.id)) errors.push(`${e.id} missing stable anchor`);
     for (const f of fields) if (!e.meta[f]) errors.push(`${e.id} missing ${f}`);
     if (!['Accepted', 'Proposed', 'Superseded', 'Unresolved'].includes(e.meta.Status)) errors.push(`${e.id} invalid status`);
     if (e.meta.Status === 'Accepted' && /^Unavailable:/i.test(e.meta.Acceptance || '')) errors.push(`${e.id} Accepted without acceptance evidence`);
@@ -74,11 +114,23 @@ export function validate(text, sources, root, { allowMissingSummary = false } = 
     active.delete(id); visited.add(id);
   }
   for (const id of ids) visit(id);
-  // Only master links are live navigation. Frozen source documents retain their original historical links.
-  for (const [, raw] of text.matchAll(/\]\(([^)]+)\)/g)) {
+  for (const [fileText, file] of [[text, 'DECISIONS.md'], [ledger, ledgerName]]) {
+    const seenAnchors = new Set();
+    for (const [, id] of fileText.matchAll(/<a id="([^"]+)"><\/a>/g)) {
+      if (seenAnchors.has(id)) errors.push(`Duplicate anchor ${id} in ${file}`);
+      seenAnchors.add(id);
+    }
+  }
+  // Only master and ledger links are live navigation. Frozen source documents retain their original historical links.
+  const homeIds = home => new Set(entries.filter(e => e.home === home).map(e => e.id));
+  for (const [fileText, file] of [[text, 'DECISIONS.md'], [ledger, ledgerName]]) for (const [, raw] of fileText.matchAll(/\]\(([^)]+)\)/g)) {
     if (/^https?:\/\//.test(raw)) continue; // no network checks, including private links
     const [path, anchor] = raw.split('#');
-    if ((!path || path === 'DECISIONS.md') && anchor && /^(CON|ECON|DEC)-/.test(anchor) && !ids.has(anchor)) errors.push(`Broken decision reference ${anchor}`);
+    const target = !path ? file : posix.normalize(path);
+    if ((target === 'DECISIONS.md' || target === ledgerName) && anchor && /^(CON|ECON|DEC|CONCORD-WF)-/.test(anchor)) {
+      const known = target === 'DECISIONS.md' ? homeIds('master') : new Set(parseMaster(ledger).map(e => e.id));
+      if (!known.has(anchor)) errors.push(`Broken decision reference ${anchor}`);
+    }
     if (path && root) {
       if (relative(root, resolve(root, path)).startsWith('..')) errors.push(`Local link outside repository ${path}`);
       else if (!existsSync(resolve(root, path)) && !(allowMissingSummary && path === 'CURRENT_DECISIONS.md')) errors.push(`Broken local link ${path}`);
@@ -86,14 +138,15 @@ export function validate(text, sources, root, { allowMissingSummary = false } = 
   }
   return [...new Set(errors)];
 }
-export function generateSummary(text) {
+export function generateSummary(text, ledger = '') {
   const entries = parseMaster(text);
   return `# Current Concord decisions — generated navigation\n\n` +
     `DO NOT EDIT. The sole master is [DECISIONS.md](DECISIONS.md) on designated integration branch \`Develo\` in \`ptown16801-lang/concord\`.\n` +
     `This summary describes the decision file in this checkout. Read entry scope, acceptance and implementation limits; publication does not establish acceptance or deployment.\n\n` +
     `Master SHA-256 (exact UTF-8 bytes): \`${digest(text)}\`\n\n` +
+    (ledger ? `Provenance and retired entries: [${ledgerName}](${ledgerName}), SHA-256 \`${digest(ledger)}\`.\n\n` : '') +
     `Coverage: ${text.match(/coverage (\d{4}-\d{2}-\d{2})/)?.[1] || 'Unavailable'}. This is source coverage, not a fresh remote read.\n` +
-    `Resolve the containing source commit with \`git log -1 --format=%H -- DECISIONS.md\`; the content digest is not a commit ID.\n\n` +
+    `Resolve the containing source commit with \`git log -1 --format=%H -- DECISIONS.md${ledger ? ' ' + ledgerName : ''}\`; the content digest is not a commit ID.\n\n` +
     `| ID | Status | Decision |\n| --- | --- | --- |\n` +
     entries.map(e => `| [${e.id}](DECISIONS.md#${e.id}) | ${e.meta.Status} | ${e.title.replaceAll('|', '\\|')} |`).join('\n') + '\n';
 }
@@ -123,22 +176,25 @@ export function preflight(root, expectedHead, expectedCanonical, offline = false
 function main() {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const text = readFileSync(resolve(root, 'DECISIONS.md'), 'utf8');
+  if (!existsSync(resolve(root, ledgerName))) throw new Error(`Missing ${ledgerName}: provenance and retired entries live there`);
+  const ledger = readFileSync(resolve(root, ledgerName), 'utf8');
+  if (!parseMaster(ledger).length) throw new Error(`${ledgerName} has no records`);
   const sources = JSON.parse(readFileSync(resolve(root, 'docs/decisions/sources.json'), 'utf8'));
   const [command = 'check', ...args] = process.argv.slice(2);
   if (command === 'generate') {
-    const errors = validate(text, sources, root, { allowMissingSummary: true });
+    const errors = validate(text, sources, root, { allowMissingSummary: true, ledger });
     if (errors.length) throw new Error(errors.join('\n'));
-    writeFileSync(resolve(root, 'CURRENT_DECISIONS.md'), generateSummary(text));
-    console.log('Generated CURRENT_DECISIONS.md from master bytes');
+    writeFileSync(resolve(root, 'CURRENT_DECISIONS.md'), generateSummary(text, ledger));
+    console.log('Generated CURRENT_DECISIONS.md from master and ledger bytes');
   } else if (command === 'check') {
-    const errors = validate(text, sources, root);
-    if (!existsSync(resolve(root, 'CURRENT_DECISIONS.md')) || readFileSync(resolve(root, 'CURRENT_DECISIONS.md'), 'utf8') !== generateSummary(text)) errors.push('Generated summary drift: run npm run decisions:generate');
+    const errors = validate(text, sources, root, { ledger });
+    if (!existsSync(resolve(root, 'CURRENT_DECISIONS.md')) || readFileSync(resolve(root, 'CURRENT_DECISIONS.md'), 'utf8') !== generateSummary(text, ledger)) errors.push('Generated summary drift: run npm run decisions:generate');
     if (errors.length) throw new Error(errors.join('\n'));
-    console.log(`${parseMaster(text).length} decisions and ${Object.keys(sources).length} source records valid; summary matches`);
+    console.log(`${parseMaster(text).length} current and ${mergeEntries(text, ledger).entries.length - parseMaster(text).length} ledger-only decisions and ${Object.keys(sources).length} source records valid; summary matches`);
   } else if (command === 'disposition') {
     const event = JSON.parse(readFileSync(args[0] || process.env.GITHUB_EVENT_PATH, 'utf8'));
     if (!event.pull_request) throw new Error('PR event required');
-    const errors = validateDisposition(event.pull_request.body, new Set(parseMaster(text).map(e => e.id)));
+    const errors = validateDisposition(event.pull_request.body, new Set(mergeEntries(text, ledger).entries.map(e => e.id)));
     if (errors.length) throw new Error(errors.join('\n'));
     console.log('PR decision-impact disposition present; semantic accuracy requires review');
   } else if (command === 'preflight') {

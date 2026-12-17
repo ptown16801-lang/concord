@@ -39,7 +39,9 @@ owner without adopting them.
 
 An authorized record change identifies precise operative text, status, scope,
 acceptance source/date (or explicit unavailability), rationale, superseded IDs,
-and distinct implementation and verification states.
+and distinct implementation and verification states. In `DECISIONS.md` an entry keeps
+only its status, scope, supersession and operative text; its other fields go in its
+`DECISION-LEDGER.md` record. Retired and unsettled entries move to the ledger in full.
 A proposal remains Proposed until actual acceptance. Use Unresolved for a narrow
 unknown; ordinary delegated engineering choices need no invented owner gate.
 Do not add entries for routine implementation details. An unchanged decision gets
@@ -112,11 +114,11 @@ Owner decision, 2026-11-07.
 ## Derived summaries and handoffs
 
 `npm run decisions:generate` writes CURRENT_DECISIONS.md deterministically from the
-exact master bytes. Its SHA-256 identifies content, not a Git commit. The source
+exact master and ledger bytes. Its SHA-256 identifies content, not a Git commit. The source
 containing commit is separately resolvable with:
 
 ```sh
-git log -1 --format=%H -- DECISIONS.md
+git log -1 --format=%H -- DECISIONS.md DECISION-LEDGER.md
 ```
 
 This avoids a self-referential hash/commit scheme. A generated summary carries a

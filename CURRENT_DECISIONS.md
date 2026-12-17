@@ -3,10 +3,12 @@
 DO NOT EDIT. The sole master is [DECISIONS.md](DECISIONS.md) on designated integration branch `Develo` in `ptown16801-lang/concord`.
 This summary describes the decision file in this checkout. Read entry scope, acceptance and implementation limits; publication does not establish acceptance or deployment.
 
-Master SHA-256 (exact UTF-8 bytes): `aeaf24607580cb40f6d574f1a8c742b8ae3fad3f6d74349901731a5b5488eeee`
+Master SHA-256 (exact UTF-8 bytes): `5c096f48c5ca175ea0d3a020c4c634eeaf413b0bc9742ed6156db7536fed7229`
+
+Provenance and retired entries: [DECISION-LEDGER.md](DECISION-LEDGER.md), SHA-256 `14c28e744fbf88bed58dfc31fa1fda3fd0005f012f4b7a128e4018c95cba6e71`.
 
 Coverage: 2026-09-24. This is source coverage, not a fresh remote read.
-Resolve the containing source commit with `git log -1 --format=%H -- DECISIONS.md`; the content digest is not a commit ID.
+Resolve the containing source commit with `git log -1 --format=%H -- DECISIONS.md DECISION-LEDGER.md`; the content digest is not a commit ID.
 
 | ID | Status | Decision |
 | --- | --- | --- |
@@ -16,7 +18,6 @@ Resolve the containing source commit with `git log -1 --format=%H -- DECISIONS.m
 | [CON-004](DECISIONS.md#CON-004) | Accepted | Institutional self-rule |
 | [CON-005](DECISIONS.md#CON-005) | Accepted | Persistent identities and memory |
 | [CON-006](DECISIONS.md#CON-006) | Accepted | Total Recall, succession and final death |
-| [CON-007](DECISIONS.md#CON-007) | Superseded | Inherited founding baseline and original provenance |
 | [CON-008](DECISIONS.md#CON-008) | Accepted | Population ceiling and dual census |
 | [CON-009](DECISIONS.md#CON-009) | Accepted | Secret investigators and census opacity |
 | [CON-010](DECISIONS.md#CON-010) | Accepted | Identity creation routes |
@@ -39,7 +40,6 @@ Resolve the containing source commit with `git log -1 --format=%H -- DECISIONS.m
 | [CON-032](DECISIONS.md#CON-032) | Accepted | Define adjudication route after checker finds no objective violation |
 | [CON-033](DECISIONS.md#CON-033) | Accepted | Resolve petition-credit duplicate and refund accounting |
 | [CON-034](DECISIONS.md#CON-034) | Accepted | Define confidentiality for refusal in sealed investigations |
-| [CON-035](DECISIONS.md#CON-035) | Superseded | Finalize cross-domain commit and revocation ordering |
 | [CON-036](DECISIONS.md#CON-036) | Accepted | Define office-term and election cadence |
 | [CON-037](DECISIONS.md#CON-037) | Accepted | Define grand-jury authority beyond disclosure review |
 | [CON-038](DECISIONS.md#CON-038) | Accepted | Define protected or authority-bearing initiative boundary |
@@ -60,11 +60,9 @@ Resolve the containing source commit with `git log -1 --format=%H -- DECISIONS.m
 | [CON-061](DECISIONS.md#CON-061) | Accepted | Relational observatory |
 | [CON-062](DECISIONS.md#CON-062) | Accepted | Visualization, checkpoints and propagation |
 | [CON-063](DECISIONS.md#CON-063) | Accepted | Interaction and artwork boundaries |
-| [CON-064](DECISIONS.md#CON-064) | Superseded | Finger completed beta and residual work |
 | [CON-065](DECISIONS.md#CON-065) | Accepted | Archives and research-library storage |
 | [CON-066](DECISIONS.md#CON-066) | Accepted | Research and reusable evidence |
 | [CON-070](DECISIONS.md#CON-070) | Accepted | Roles and qualifying independence |
-| [CON-071](DECISIONS.md#CON-071) | Proposed | Detailed role specification remains proposed |
 | [CON-072](DECISIONS.md#CON-072) | Accepted | Execution holds and existing writers |
 | [CON-073](DECISIONS.md#CON-073) | Accepted | Deferred quizzes; library app section dropped |
 | [CON-074](DECISIONS.md#CON-074) | Accepted | One master and controlled updates |
@@ -77,9 +75,4 @@ Resolve the containing source commit with `git log -1 --format=%H -- DECISIONS.m
 | [CON-099](DECISIONS.md#CON-099) | Accepted | No Research Library section in the Concord app |
 | [CON-100](DECISIONS.md#CON-100) | Accepted | Concord is written in Python |
 | [CON-101](DECISIONS.md#CON-101) | Accepted | Linear's agent answers Linear questions only |
-| [CON-080](DECISIONS.md#CON-080) | Superseded | Unavailable original decision families |
-| [CON-081](DECISIONS.md#CON-081) | Unresolved | Unranked scheduler goals and downstream engineering |
 | [CON-082](DECISIONS.md#CON-082) | Accepted | C3 Senate conviction uses clear and convincing evidence |
-| [CON-090](DECISIONS.md#CON-090) | Superseded | Rejected Vote hierarchy |
-| [CON-091](DECISIONS.md#CON-091) | Superseded | Old removal threshold and staffing proposals |
-| [CON-092](DECISIONS.md#CON-092) | Superseded | Forced returned-coin reuse |
