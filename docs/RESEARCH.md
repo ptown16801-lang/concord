@@ -30,6 +30,8 @@ The [local propagation pilot](https://github.com/ptown16801-lang/concord/blob/d7
 
 The Research Library design separates bibliographic identity from attached files and keeps citation, semantic, authorship, and other relationship layers inspectable. Some bounded work has been reported complete. The Concord app will have no Research Library section; the papers are kept in folders, and the earlier library-page design is history ([CON-099](../DECISIONS.md#CON-099)). Quiz work remains deferred.
 
+The reading, code-review and synthesis rounds of 2026 are published in [research/](../research/README.md) (owner decision, 2026-12-01); they are research and decide nothing.
+
 The [Generative Agents analysis](GENERATIVE_AGENTS_ANALYSIS.md) provides related literature analysis and proposed directions. External research, recommendations, replicated experiments, and Concord-specific results require separate evidence.
 
 See [development status](PROJECT_STATUS.md) before treating any research artifact as an integrated capability.

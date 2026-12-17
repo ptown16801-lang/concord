@@ -1,0 +1,37 @@
+task_id,role,inputs,status,attempts,notes
+R-GOV-193,repo_reader,"GOV-193 repository, paper and pinned note",promoted,1,"Attempt 1 start 2026-11-28T06:35:38Z | Attempt 1 return 2026-11-28T06:40:47Z | moved .tmp/R-GOV-193/R-GOV-193.md -> repos/R-GOV-193.md
+R-GOV-193: PROMOTED"
+R-GOV-196,repo_reader,"GOV-196 repository, paper and pinned note",promoted,1,"Attempt 1 start 2026-11-28T06:35:38Z | Attempt 1 return 2026-11-28T06:41:20Z | moved .tmp/R-GOV-196/R-GOV-196.md -> repos/R-GOV-196.md
+R-GOV-196: PROMOTED"
+R-GOV-203,repo_reader,"GOV-203 repository, paper and pinned note",promoted,1,"Attempt 1 start 2026-11-28T06:35:38Z | Attempt 1 return 2026-11-28T06:42:34Z | moved .tmp/R-GOV-203/R-GOV-203.md -> repos/R-GOV-203.md
+R-GOV-203: PROMOTED"
+R-GOV-270,repo_reader,"GOV-270 repository, paper and pinned note",promoted,1,"Attempt 1 start 2026-11-28T06:35:38Z | Attempt 1 return 2026-11-28T06:41:43Z | moved .tmp/R-GOV-270/R-GOV-270.md -> repos/R-GOV-270.md
+R-GOV-270: PROMOTED"
+V-1,verify,R-GOV-193,promoted,1,"Attempt 1 start 2026-11-28T06:40:58Z | Attempt 1 return 2026-11-28T06:45:08Z | moved .tmp/V-1/V-1.md -> verify/V-1.md
+V-1: PROMOTED"
+V-2,verify,R-GOV-196,promoted,1,"Attempt 1 start 2026-11-28T06:41:30Z | Attempt 1 return 2026-11-28T06:44:35Z | moved .tmp/V-2/V-2.md -> verify/V-2.md
+V-2: PROMOTED"
+V-3,verify,R-GOV-203,promoted,1,"Attempt 1 start 2026-11-28T06:42:45Z | Attempt 1 return 2026-11-28T06:48:04Z | moved .tmp/V-3/V-3.md -> verify/V-3.md
+V-3: PROMOTED"
+V-4,verify,R-GOV-270,promoted,1,"Attempt 1 start 2026-11-28T06:41:53Z | Attempt 1 return 2026-11-28T06:47:02Z | moved .tmp/V-4/V-4.md -> verify/V-4.md
+V-4: PROMOTED"
+F-GOV-193,repo_reader,"R-GOV-193, V-1",promoted,1,"Attempt 1 start 2026-11-28T06:45:19Z | Attempt 1 return 2026-11-28T06:46:35Z | moved repos/R-GOV-193.md -> archive/R-GOV-193.v1.md
+moved .tmp/F-GOV-193/R-GOV-193.md -> repos/R-GOV-193.md
+F-GOV-193: PROMOTED"
+F-GOV-196,repo_reader,"R-GOV-196, V-2",promoted,1,"Attempt 1 start 2026-11-28T06:44:45Z | Attempt 1 return 2026-11-28T06:45:28Z | moved repos/R-GOV-196.md -> archive/R-GOV-196.v1.md
+moved .tmp/F-GOV-196/R-GOV-196.md -> repos/R-GOV-196.md
+F-GOV-196: PROMOTED"
+F-GOV-203,repo_reader,"R-GOV-203, V-3",promoted,1,"Attempt 1 start 2026-11-28T06:48:15Z | Attempt 1 return 2026-11-28T06:50:38Z | moved repos/R-GOV-203.md -> archive/R-GOV-203.v1.md
+moved .tmp/F-GOV-203/R-GOV-203.md -> repos/R-GOV-203.md
+F-GOV-203: PROMOTED"
+F-GOV-270,repo_reader,"R-GOV-270, V-4",promoted,1,"Attempt 1 start 2026-11-28T06:47:20Z | Attempt 1 return 2026-11-28T06:49:04Z | moved repos/R-GOV-270.md -> archive/R-GOV-270.v1.md
+moved .tmp/F-GOV-270/R-GOV-270.md -> repos/R-GOV-270.md
+F-GOV-270: PROMOTED"
+XV-1,verify,"R-GOV-193, V-1, archive and correction",promoted,1,"Attempt 1 start 2026-11-28T06:46:45Z | Attempt 1 return 2026-11-28T06:47:46Z | moved .tmp/XV-1/XV-1.md -> verify/XV-1.md
+XV-1: PROMOTED"
+XV-2,verify,"R-GOV-196, V-2, archive and correction",promoted,1,"Attempt 1 start 2026-11-28T06:45:39Z | Attempt 1 return 2026-11-28T06:46:24Z | moved .tmp/XV-2/XV-2.md -> verify/XV-2.md
+XV-2: PROMOTED"
+XV-3,verify,"R-GOV-203, V-3, archive and correction",promoted,1,"Attempt 1 start 2026-11-28T06:50:52Z | Attempt 1 return 2026-11-28T06:52:38Z | moved .tmp/XV-3/XV-3.md -> verify/XV-3.md
+XV-3: PROMOTED"
+XV-4,verify,"R-GOV-270, V-4, archive and correction",promoted,1,"Attempt 1 start 2026-11-28T06:49:17Z | Attempt 1 return 2026-11-28T06:51:35Z | moved .tmp/XV-4/XV-4.md -> verify/XV-4.md
+XV-4: PROMOTED"

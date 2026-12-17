@@ -1,0 +1,78 @@
+task_id,role,inputs,status,attempts,notes
+R-GOV-333,repo_reader,GOV-333__GovSim,promoted,2,Checker passed on retry after correcting two citation ranges
+R-GOV-366,repo_reader,GOV-366-GOV-374-GOV-382__Emergence-World,promoted,1,Checker passed on first attempt
+V-1,verify,R-GOV-333 and R-GOV-366,promoted,1,Checker passed on first attempt
+F-GOV-333,repo_reader,R-GOV-333 and V-1,promoted,1,Pilot correction | started approximately 2026-11-20T01:19:15+00:00 | PASS 2026-11-20T01:22:06+00:00
+F-GOV-366,repo_reader,R-GOV-366 and V-1,promoted,1,Pilot correction | started approximately 2026-11-20T01:19:15+00:00 | PASS 2026-11-20T01:21:26+00:00
+XV-1,verify,F-GOV-333 and F-GOV-366,promoted,1,Awaiting pilot corrections | started 2026-11-20T01:22:14+00:00 | PASS 2026-11-20T01:24:24+00:00
+R-GOV-325,repo_reader,GOV-325__habermas_machine,promoted,1,GOV-325 at 7923b71966c1 | started 2026-11-20T01:24:43+00:00 | PASS 2026-11-20T01:28:31+00:00
+R-GOV-326,repo_reader,GOV-326__GEDI,promoted,1,GOV-326 at 0b13dc8c0204 | started 2026-11-20T01:24:43+00:00 | PASS 2026-11-20T01:28:11+00:00
+R-GOV-327,repo_reader,GOV-327__decision-protocols,promoted,1,GOV-327 at fd6f7c4146c2 | started 2026-11-20T01:24:43+00:00 | PASS 2026-11-20T01:28:16+00:00
+R-GOV-329,repo_reader,GOV-329__generative_agents,promoted,2,GOV-329 at fe05a71d3e4e | started 2026-11-20T01:24:43+00:00 | PASS 2026-11-20T01:30:33+00:00 | started 2026-11-20T02:20:08+00:00 | PASS 2026-11-20T02:20:08+00:00 | Repromoted after layout-only repair to restore all rows to one table
+R-GOV-330,repo_reader,GOV-330__concordia,promoted,1,GOV-330 at 15169db65cb0 | started 2026-11-20T01:30:53+00:00 | PASS 2026-11-20T01:36:58+00:00
+R-GOV-331,repo_reader,GOV-331__LLM_voting,promoted,1,GOV-331 at 409d41c322f7 | started 2026-11-20T01:30:53+00:00 | PASS 2026-11-20T01:36:17+00:00
+R-GOV-337,repo_reader,GOV-337-GOV-370__AgentSociety,promoted,2,GOV-337;GOV-370 at a4882a712a57 | started 2026-11-20T01:30:53+00:00 | PASS 2026-11-20T01:39:51+00:00 | started 2026-11-20T02:20:20+00:00 | PASS 2026-11-20T02:20:26+00:00 | Repromoted after layout-only repair to restore all rows to one table
+R-GOV-338,repo_reader,GOV-338__RepuNet,promoted,1,GOV-338 at a2d7bc616356 | started 2026-11-20T01:30:54+00:00 | PASS 2026-11-20T01:35:35+00:00
+R-GOV-339,repo_reader,GOV-339__PoliCon,promoted,1,GOV-339 at e881161d028e | started 2026-11-20T01:40:12+00:00 | PASS 2026-11-20T01:44:42+00:00
+R-GOV-340,repo_reader,GOV-340__european_parliament_simulation,promoted,1,GOV-340 at be58babab354 | started 2026-11-20T01:40:12+00:00 | PASS 2026-11-20T01:43:42+00:00
+R-GOV-342,repo_reader,GOV-342__NomicLaw,promoted,1,GOV-342 at 883e891296ba | started 2026-11-20T01:40:12+00:00 | PASS 2026-11-20T01:45:29+00:00
+R-GOV-343,repo_reader,GOV-343__debate-or-vote,promoted,1,GOV-343 at 82c929ea773d | started 2026-11-20T01:40:12+00:00 | PASS 2026-11-20T01:44:29+00:00
+R-GOV-344,repo_reader,GOV-344__GUARDIAN,promoted,1,GOV-344 at 1e2b5e6d295f | started 2026-11-20T01:45:52+00:00 | PASS 2026-11-20T01:52:13+00:00
+R-GOV-354,repo_reader,GOV-354__OpenClaw-Agents-on-Moltbook,promoted,1,GOV-354 at 15af2b339bdf | started 2026-11-20T01:45:52+00:00 | PASS 2026-11-20T01:49:38+00:00
+R-GOV-355,repo_reader,GOV-355__MoltNet,promoted,1,GOV-355 at 4149fb1fdfa3 | started 2026-11-20T01:45:52+00:00 | PASS 2026-11-20T01:48:51+00:00
+R-GOV-357,repo_reader,GOV-357__terralingua,promoted,1,GOV-357 at 14728e826bcb | started 2026-11-20T01:45:52+00:00 | PASS 2026-11-20T01:53:02+00:00
+R-GOV-362,repo_reader,GOV-362__soul.py,promoted,2,GOV-362 at b4f54d409cc0 | started 2026-11-20T01:53:23+00:00 | PASS 2026-11-20T01:57:09+00:00 | started 2026-11-20T02:20:32+00:00 | PASS 2026-11-20T02:20:47+00:00 | Repromoted after layout-only repair to restore all rows to one table
+R-GOV-363,repo_reader,GOV-363__GovSimElect,promoted,1,GOV-363 at 8cf0aba9efe0 | started 2026-11-20T01:53:23+00:00 | PASS 2026-11-20T01:58:43+00:00
+R-GOV-367,repo_reader,GOV-367__Civil-Court,promoted,1,GOV-367 at bb723d7a1cf2 | started 2026-11-20T01:53:23+00:00 | PASS 2026-11-20T01:57:27+00:00
+R-GOV-372,repo_reader,GOV-372__institutional-representation-abm,promoted,1,GOV-372 at 8f1e087e3e78 | started 2026-11-20T01:53:23+00:00 | PASS 2026-11-20T01:58:19+00:00
+R-GOV-373,repo_reader,GOV-373__loop-back-authority-llm-agents,promoted,1,GOV-373 at 6f26a97cafb0 | started 2026-11-20T01:59:08+00:00 | PASS 2026-11-20T02:03:36+00:00
+R-GOV-376,repo_reader,GOV-376__MegaBike-2D-zenodo,promoted,1,GOV-376 at Release_V1 | started 2026-11-20T01:59:08+00:00 | PASS 2026-11-20T02:04:50+00:00
+R-GOV-381,repo_reader,GOV-381__agentvillage,promoted,1,GOV-381 at 7edb6d9c6375 | started 2026-11-20T01:59:08+00:00 | PASS 2026-11-20T02:03:56+00:00
+R-GOV-349,repo_reader,GOV-349__Law-in-Silico,promoted,1,GOV-349 at 40be9886ea79 | started 2026-11-20T01:59:08+00:00 | PASS 2026-11-20T02:05:10+00:00
+R-GOV-379,repo_reader,GOV-379__VoteSim,promoted,1,GOV-379 at c389c9af5579 | started 2026-11-20T02:05:18+00:00 | PASS 2026-11-20T02:11:53+00:00
+S,synth,Promoted reports and pinned Concord inputs,promoted,1,Awaiting verification and correction | started 2026-11-20T02:48:16+00:00 | PASS 2026-11-20T02:54:22+00:00
+V-2,verify,R-GOV-325 and R-GOV-326 and R-GOV-327,promoted,1,Awaiting repository review stage | started 2026-11-20T02:12:22+00:00 | PASS 2026-11-20T02:19:12+00:00
+V-3,verify,R-GOV-329 and R-GOV-330,promoted,2,Awaiting repository review stage | started 2026-11-20T02:12:22+00:00 | check failed 2026-11-20T02:19:34+00:00 ERROR: V-3: R-GOV-329 has no row A1.22 ERROR: V-3: R-GOV-329 has no row A1.23 ERROR: V-3: R-GOV-329 has no row A1.24 ERROR: V-3: R-GOV-329 has no row A1.25 | started 2026-11-20T02:20:21+00:00 | PASS 2026-11-20T02:20:38+00:00
+V-4,verify,R-GOV-331 and R-GOV-337 and R-GOV-338,promoted,1,Awaiting repository review stage | started 2026-11-20T02:12:22+00:00 | PASS 2026-11-20T02:22:00+00:00
+V-5,verify,R-GOV-339 and R-GOV-340 and R-GOV-342,promoted,1,Awaiting repository review stage | started 2026-11-20T02:12:22+00:00 | PASS 2026-11-20T02:20:14+00:00
+V-6,verify,R-GOV-343 and R-GOV-344 and R-GOV-354,promoted,1,Awaiting repository review stage | started 2026-11-20T02:19:21+00:00 | PASS 2026-11-20T02:26:01+00:00
+V-7,verify,R-GOV-355 and R-GOV-357 and R-GOV-362,promoted,1,Awaiting repository review stage | started 2026-11-20T02:20:47+00:00 | PASS 2026-11-20T02:27:44+00:00
+V-8,verify,R-GOV-363 and R-GOV-367 and R-GOV-372,promoted,1,Awaiting repository review stage | started 2026-11-20T02:22:08+00:00 | PASS 2026-11-20T02:30:06+00:00
+V-9,verify,R-GOV-373 and R-GOV-376 and R-GOV-381,promoted,1,Awaiting repository review stage | started 2026-11-20T02:26:10+00:00 | PASS 2026-11-20T02:34:28+00:00
+V-10,verify,R-GOV-349 and R-GOV-379,promoted,1,Awaiting repository review stage | started 2026-11-20T02:27:51+00:00 | PASS 2026-11-20T02:34:10+00:00
+F-GOV-379,repo_reader,R-GOV-379 and V-10,promoted,1,Flagged rows A1.41 A1.4 A1.33 B7 | started 2026-11-20T02:40:07+00:00 | PASS 2026-11-20T02:41:23+00:00
+F-GOV-326,repo_reader,R-GOV-326 and V-2,promoted,1,Flagged rows A1.18 A1.23 B7 | started 2026-11-20T02:34:52+00:00 | PASS 2026-11-20T02:35:28+00:00
+F-GOV-327,repo_reader,R-GOV-327 and V-2,promoted,1,Flagged rows A1.26 | started 2026-11-20T02:34:52+00:00 | PASS 2026-11-20T02:35:15+00:00
+F-GOV-329,repo_reader,R-GOV-329 and V-3,promoted,1,Flagged rows A1.2 A1.13 A1.16 B2 B6 | started 2026-11-20T02:34:53+00:00 | PASS 2026-11-20T02:36:11+00:00
+F-GOV-330,repo_reader,R-GOV-330 and V-3,promoted,1,Flagged rows A1.13 A1.26 A1.28 B5 | started 2026-11-20T02:34:53+00:00 | PASS 2026-11-20T02:36:04+00:00
+F-GOV-331,repo_reader,R-GOV-331 and V-4,promoted,1,Flagged rows A24 A26 | started 2026-11-20T02:35:23+00:00 | PASS 2026-11-20T02:36:23+00:00
+F-GOV-337,repo_reader,R-GOV-337 and V-4,promoted,1,Flagged rows A1.5 A1.16 A1.18 A1.19 A1.42 B5 B9 | started 2026-11-20T02:35:35+00:00 | PASS 2026-11-20T02:37:44+00:00
+F-GOV-338,repo_reader,R-GOV-338 and V-4,promoted,1,Flagged rows A3 A23 B3 | started 2026-11-20T02:36:11+00:00 | PASS 2026-11-20T02:37:34+00:00
+F-GOV-339,repo_reader,R-GOV-339 and V-5,promoted,1,Flagged rows A1.1 A1.14 A1.22 B6 B9 | started 2026-11-20T02:36:18+00:00 | PASS 2026-11-20T02:37:05+00:00
+F-GOV-340,repo_reader,R-GOV-340 and V-5,promoted,1,Flagged rows A1.13 B2 B6 | started 2026-11-20T02:36:31+00:00 | PASS 2026-11-20T02:37:18+00:00
+F-GOV-342,repo_reader,R-GOV-342 and V-5,promoted,1,Flagged rows A29 | started 2026-11-20T02:37:12+00:00 | PASS 2026-11-20T02:37:43+00:00
+F-GOV-343,repo_reader,R-GOV-343 and V-6,promoted,1,Flagged rows A1.28 A1.29 A1.34 | started 2026-11-20T02:37:27+00:00 | PASS 2026-11-20T02:38:15+00:00
+F-GOV-344,repo_reader,R-GOV-344 and V-6,promoted,1,Flagged rows A1.8 A1.9 A1.18 A1.28 B1 B2 B3 B4 B6 B9 | started 2026-11-20T02:37:44+00:00 | PASS 2026-11-20T02:39:10+00:00
+F-GOV-354,repo_reader,R-GOV-354 and V-6,promoted,1,Flagged rows A1.1 A1.12 | started 2026-11-20T02:37:57+00:00 | PASS 2026-11-20T02:38:26+00:00
+F-GOV-357,repo_reader,R-GOV-357 and V-7,promoted,1,Flagged rows A18 A39 B8 B9 | started 2026-11-20T02:37:57+00:00 | PASS 2026-11-20T02:39:22+00:00
+F-GOV-362,repo_reader,R-GOV-362 and V-7,promoted,1,Flagged rows A1.7 B2 B5 B6 | started 2026-11-20T02:38:23+00:00 | PASS 2026-11-20T02:39:22+00:00
+F-GOV-363,repo_reader,R-GOV-363 and V-8,promoted,1,Flagged rows A1.21 B6 | started 2026-11-20T02:38:34+00:00 | PASS 2026-11-20T02:39:36+00:00
+F-GOV-372,repo_reader,R-GOV-372 and V-8,promoted,1,Flagged rows A1.24 | started 2026-11-20T02:39:22+00:00 | PASS 2026-11-20T02:39:44+00:00
+F-GOV-373,repo_reader,R-GOV-373 and V-9,promoted,1,Flagged rows A1.18 B3 | started 2026-11-20T02:39:22+00:00 | PASS 2026-11-20T02:40:01+00:00
+F-GOV-376,repo_reader,R-GOV-376 and V-9,promoted,1,Flagged rows A1.14 A1.15 A1.24 B6 B8 | started 2026-11-20T02:39:30+00:00 | PASS 2026-11-20T02:40:40+00:00
+F-GOV-381,repo_reader,R-GOV-381 and V-9,promoted,1,Flagged rows A1.9 B1 B2 B3 B6 B7 B8 | started 2026-11-20T02:39:44+00:00 | PASS 2026-11-20T02:40:50+00:00
+F-GOV-349,repo_reader,R-GOV-349 and V-10,promoted,1,Flagged rows B8 B9 | started 2026-11-20T02:39:51+00:00 | PASS 2026-11-20T02:40:33+00:00
+XV-2,verify,R-GOV-326 and R-GOV-327 and R-GOV-329,promoted,1,326 A1.18 A1.23 B7 | 327 A1.26 | 329 A1.2 A1.13 A1.16 B2 B6 | started 2026-11-20T02:41:51+00:00 | PASS 2026-11-20T02:43:29+00:00
+XV-3,verify,R-GOV-330 and R-GOV-331 and R-GOV-337,promoted,1,330 A1.13 A1.26 A1.28 B5 | 331 A24 A26 | 337 A1.5 A1.16 A1.18 A1.19 A1.42 B5 B9 | started 2026-11-20T02:41:51+00:00 | PASS 2026-11-20T02:46:11+00:00
+XV-4,verify,R-GOV-338 and R-GOV-339 and R-GOV-340,promoted,1,338 A3 A23 B3 | 339 A1.1 A1.14 A1.22 B6 B9 | 340 A1.13 B2 B6 | started 2026-11-20T02:41:51+00:00 | PASS 2026-11-20T02:43:47+00:00
+XV-5,verify,R-GOV-342 and R-GOV-343 and R-GOV-344,promoted,1,342 A29 | 343 A1.28 A1.29 A1.34 | 344 A1.8 A1.9 A1.18 A1.28 B1 B2 B3 B4 B6 B9 | started 2026-11-20T02:41:51+00:00 | PASS 2026-11-20T02:44:41+00:00
+XV-6,verify,R-GOV-349 and R-GOV-354 and R-GOV-357,promoted,1,349 B8 B9 | 354 A1.1 A1.12 | 357 A18 A39 B8 B9 | started 2026-11-20T02:43:37+00:00 | PASS 2026-11-20T02:45:36+00:00
+XV-7,verify,R-GOV-362 and R-GOV-363 and R-GOV-372,promoted,1,362 A1.7 B2 B5 B6 | 363 A1.21 B6 | 372 A1.24 | started 2026-11-20T02:43:55+00:00 | PASS 2026-11-20T02:45:25+00:00
+XV-8,verify,R-GOV-373 and R-GOV-376 and R-GOV-379,promoted,1,373 A1.18 B3 | 376 A1.14 A1.15 A1.24 B6 B8 | 379 A1.4 A1.33 A1.41 B7 | started 2026-11-20T02:44:50+00:00 | PASS 2026-11-20T02:47:56+00:00
+XV-9,verify,R-GOV-381,promoted,1,381 A1.9 B1 B2 B3 B6 B7 B8 | started 2026-11-20T02:45:33+00:00 | PASS 2026-11-20T02:47:11+00:00
+VS-1,verify,SYNTHESIS-round3.md and inputs/VS-units.csv,promoted,1,started 2026-11-22T00:47:00+00:00 | PASS 2026-11-22T00:51:56+00:00
+VS-2,verify,SYNTHESIS-round3.md and inputs/VS-units.csv,promoted,1,started 2026-11-22T00:47:00+00:00 | PASS 2026-11-22T00:52:12+00:00
+VS-3,verify,SYNTHESIS-round3.md and inputs/VS-units.csv,promoted,1,started 2026-11-22T00:47:00+00:00 | PASS 2026-11-22T00:54:16+00:00
+VS-4,verify,SYNTHESIS-round3.md and inputs/VS-units.csv,promoted,1,started 2026-11-22T00:47:00+00:00 | PASS 2026-11-22T00:52:01+00:00
+FS,synth,SYNTHESIS-round3.md and VS-1 to VS-4,promoted,1,started 2026-11-22T00:59:57+00:00 | PASS 2026-11-22T01:01:48+00:00
+XVS-1,verify,Promoted FS and correction ledger,promoted,1,started 2026-11-22T01:01:55+00:00 | PASS 2026-11-22T01:04:35+00:00
