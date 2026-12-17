@@ -11,6 +11,7 @@ test('allows explicit unavailable historical date without inventing one',()=>ass
 test('rejects duplicate/malformed IDs and malformed heading',()=>{
  assert.match(validate(entry()+entry(),source).join(),/Duplicate ID/);
  assert.match(validate(entry('CON-1'),source).join(),/Malformed ID/);
+ assert.match(validate(entry('CON-['),source).join(),/Malformed ID/);
  assert.match(validate(entry().replace(' — ',' - '),source).join(),/Malformed decision heading/);
 });
 test('rejects status, missing source/acceptance fields and unsupported acceptance',()=>{

@@ -12,7 +12,7 @@ const fields = ['Status', 'Scope', 'Acceptance', 'Acceptance date', 'Sources', '
 const masterFields = ['Status', 'Scope', 'Supersedes'];
 export const ledgerName = 'DECISION-LEDGER.md';
 // A stable anchor sits directly above its own heading.
-const anchored = (text, id) => new RegExp(`<a id="${id}"></a>\\r?\\n### ${id} — `).test(text);
+const anchored = (text, id) => ['\n', '\r\n'].some(eol => text.includes(`<a id="${id}"></a>${eol}### ${id} — `));
 export function parseMaster(text) {
   const entries = [];
   const headings = [...text.matchAll(/^### (\S+) — (.+)$/gm)];
