@@ -72,9 +72,11 @@ Deliberate differences from the JavaScript version:
   ``MALFORMED_SOURCE_SNAPSHOT`` for that authority; in an assignment
   validation, ``MALFORMED_SOURCE_SNAPSHOT`` for ``assignmentValidation``; in a
   receipt, the receipt's refusal (``INVALID_BALLOT_RECEIPT``,
-  ``INVALID_EVIDENCE_ATTESTATION`` or ``INDEPENDENT_REVIEW_REQUIRED``), as is an
-  ``int`` beyond 2**53 - 1 anywhere in a receipt (JavaScript held it as a
-  double and accepted it). Nothing is read from such a
+  ``INVALID_EVIDENCE_ATTESTATION`` or ``INDEPENDENT_REVIEW_REQUIRED``). So is
+  an ``int`` beyond 2**53 - 1 anywhere in a receipt: as everywhere in the
+  port, it stands for an integer JavaScript cannot hold as a number (a
+  ``BigInt``, which its ``canonical`` refuses too); write a ``float`` for a
+  value JavaScript would hold as a double. Nothing is read from such a
   value: JavaScript read a class instance's fields (its ``authoritySources``
   or ``snapshotId``, say), so it could report another check first or cite the
   instance's snapshot ID. JavaScript also accepted two things refused here: an
@@ -181,17 +183,11 @@ Deliberate differences from the JavaScript version:
   used when a credential is checked, and one that cannot be used refuses that
   principal's every credential as ``UNAUTHORIZED``. ``principals`` must be a
   ``dict`` (JavaScript took any object).
-* A signature must be standard base64 for exactly 64 bytes, written the one
-  canonical way: 88 characters ending in ``==``, the last group's unused bits
-  zero. JavaScript's decoder also accepted the URL-safe alphabet, missing
-  padding, unused bits set, whitespace and other characters (skipped), and
-  anything after the first ``=``. Both accept the canonical spelling of the
-  same signature.
 * The signed text is ``canonical`` of the command, which here refuses an
-  ``int`` beyond 2**53 - 1, half of a surrogate pair and nesting more than 62
-  levels deep: such a command is ``UNAUTHORIZED`` even with a signature
-  JavaScript accepted over its own text (a rounded number, the replacement
-  character). PyNaCl (libsodium) also refuses a few crafted keys and
+  ``int`` beyond 2**53 - 1 (see the receipt note above), a surrogate pair held
+  as two separate code points, and nesting more than 62 levels deep: such a
+  command is ``UNAUTHORIZED`` even with a signature JavaScript would accept
+  over its own text for it. PyNaCl (libsodium) also refuses a few crafted keys and
   signatures built on small-order points that Node (OpenSSL) accepts; none
   can be made from a real key pair without the private key.
 * Error wording is not part of the contract; error codes are.
@@ -199,7 +195,6 @@ Deliberate differences from the JavaScript version:
 
 from __future__ import annotations
 
-import base64
 import copy
 import inspect
 import math
@@ -238,8 +233,9 @@ from concord.validation import _JS_WHITESPACE, MAX_SAFE_INTEGER, attributable
 
 _TERMINAL = ("CHARGE_REJECTED", "ACQUITTED", "CONVICTED")
 _VOTES = ("YES", "NO", "ABSTAIN")
-# Standard base64 for 64 bytes, written the one canonical way (the last group's unused bits are zero).
-_SIGNATURE = re.compile("[A-Za-z0-9+/]{85}[AQgw]==")
+# Node's base64 alphabet: standard and URL-safe characters both count.
+_BASE64 = {ord(c): n for n, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")}
+_BASE64.update({ord("-"): 62, ord("_"): 63})
 # JavaScript's StringToNumber: decimal, or 0x / 0o / 0b whole numbers (no sign), or Infinity.
 _DECIMAL = re.compile(r"[+-]?(?:Infinity|(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)", re.ASCII)
 _RADIX = re.compile(r"0(?:[xX][0-9a-fA-F]+|[oO][0-7]+|[bB][01]+)", re.ASCII)
@@ -447,6 +443,27 @@ def replay_impeachment(events: list) -> dict:
 # --- the signed-command authenticator ----------------------------------------------
 
 
+def _node_base64(text: str) -> bytes:
+    """``Buffer.from(text, "base64")`` as Node 22 and 24 decode it: each UTF-16 code unit is read by its low byte;
+    a byte outside the standard and URL-safe alphabets is skipped; decoding stops at the first ``=``; and only
+    whole bytes are kept (unused bits at the end are ignored)."""
+    units = text.encode("utf-16-le", "surrogatepass")[::2]
+    decoded = bytearray()
+    bits = width = 0
+    for unit in units:
+        if unit == 0x3D:
+            break
+        value = _BASE64.get(unit)
+        if value is None:
+            continue
+        bits, width = (bits << 6) | value, width + 6
+        if width >= 8:
+            width -= 8
+            decoded.append(bits >> width)
+            bits &= (1 << width) - 1
+    return bytes(decoded)
+
+
 def _permissions(value: Any) -> list:
     """``new Set(permissions)``: a list's items, a text's characters, or none for a value left out."""
     if value is None or value is MISSING:
@@ -460,7 +477,7 @@ def create_command_authenticator(principals: dict) -> Callable[[Any, Any], dict]
     ``principals`` maps each principal's ID to ``{"publicKey": key, "permissions": [command types]}``. The returned
     ``authenticate(command, credential)`` gives ``{"id": principalId}`` when the credential's ``principalId`` is
     configured, the command's ``type`` is one of its permissions, and its ``signature`` is the base64 Ed25519
-    signature of the command's canonical text; anything else is ``UNAUTHORIZED``.
+    signature of the command's canonical text (read as Node reads base64); anything else is ``UNAUTHORIZED``.
     """
     if not isinstance(principals, dict):
         raise TypeError("principals must be a dict")
@@ -478,9 +495,8 @@ def create_command_authenticator(principals: dict) -> Callable[[Any, Any], dict]
         valid = False
         try:
             key = authority[0] if type(authority[0]) is VerifyKey else VerifyKey(authority[0])
-            if _SIGNATURE.fullmatch(signature):
-                key.verify(canonical(command).encode("utf-8"), base64.b64decode(signature, validate=True))
-                valid = True
+            key.verify(canonical(command).encode("utf-8"), _node_base64(signature))
+            valid = True
         except Exception:  # noqa: BLE001, S110 - reject invalid keys, signatures and commands, as JavaScript does
             pass
         if not valid:

@@ -1031,18 +1031,6 @@ class ImpeachmentServicePortTest(ServiceCase):
             {"principalId": "clerk"},
             {"principalId": "clerk", "signature": other},
             {"principalId": "clerk", "signature": good.encode("ascii")},
-            # Other spellings of the right signature: URL-safe, unpadded, spaced, with trailing text, and a last
-            # group whose unused bits are set. JavaScript's decoder accepted them all.
-            {"principalId": "clerk", "signature": good.replace("+", "-").replace("/", "_") + "-_"},
-            {"principalId": "clerk", "signature": good.rstrip("=")},
-            {"principalId": "clerk", "signature": f"{good[:10]} {good[10:]}"},
-            {"principalId": "clerk", "signature": good + "AAAA"},
-            {
-                "principalId": "clerk",
-                "signature": good[:85]
-                + "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"["AQgw".index(good[85]) * 16 + 1]
-                + "==",
-            },
             *({"principalId": "clerk", "signature": s} for s in ["\u00e9", "", None, 7, "fake", good[:-4]]),
         ]
         for credential in refused:
@@ -1053,6 +1041,24 @@ class ImpeachmentServicePortTest(ServiceCase):
                     else (lambda c=credential: clerk.execute(command, c))
                 )
                 self.assertEqual(self.code(call), "UNAUTHORIZED")
+        # Base64 is read as Node reads it, so these other spellings of the right signature are accepted as in
+        # JavaScript: URL-safe, unpadded, spaced, with characters outside the alphabet or text after the padding, a
+        # last group whose unused bits are set, and characters read by their low byte (U+0141 is "A").
+        unused_bits = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"[
+            "AQgw".index(good[85]) * 16 + 1
+        ]
+        for spelling in [
+            good.replace("+", "-").replace("/", "_"),
+            good.rstrip("="),
+            f"{good[:10]} \n{good[10:]}",
+            f"{good[:10]}!*\u00e9{good[10:]}",
+            good + "AAAA",
+            good[:85] + unused_bits + "==",
+            good.replace("A", "\u0141"),
+        ]:
+            with self.subTest(spelling=spelling):
+                accepted = {"principalId": "clerk", "signature": spelling}
+                self.assertEqual(authenticate(command, accepted), {"id": "clerk"})
         # The signature binds every field of the command, and only the command's own type is checked.
         self.assertEqual(
             self.code(
@@ -1102,10 +1108,21 @@ class ImpeachmentServicePortTest(ServiceCase):
             self.code(lambda: authenticate(read, {"principalId": "clerk", "signature": _signature(KEY, read)})),
             "UNAUTHORIZED",
         )
-        # A command canonical refuses is refused, even with a signature over JavaScript's text for it.
-        for odd in [{**command, "n": 2**53}, {**command, "accusedId": "\ud800"}]:
+        # A command canonical refuses is refused, even with a signature over the text JavaScript signs for it: an
+        # int beyond 2**53 - 1 (a BigInt in the port's terms; the signature is over the double), or a surrogate
+        # pair held as two code points (the signature is over the character).
+        for odd, javascript in [
+            ({**command, "n": 2**53}, {**command, "n": float(2**53)}),
+            ({**command, "accusedId": "\ud83d\ude00"}, {**command, "accusedId": "\U0001f600"}),
+        ]:
             with self.subTest(odd=odd):
-                self.assertEqual(self.code(lambda o=odd: authenticate(o, credential)), "UNAUTHORIZED")
+                signed = {"principalId": "clerk", "signature": _signature(KEY, javascript)}
+                self.assertEqual(authenticate(javascript, signed), {"id": "clerk"})
+                self.assertEqual(self.code(lambda o=odd, c=signed: authenticate(o, c)), "UNAUTHORIZED")
+        # Half of a surrogate pair is written as JavaScript writes it, so it is signed and accepted as there.
+        lone = {**command, "accusedId": "\ud800"}
+        lone_credential = {"principalId": "clerk", "signature": _signature(KEY, lone)}
+        self.assertEqual(authenticate(lone, lone_credential), {"id": "clerk"})
 
     # --- the checks every other command passes first ------------------------------------------------------
 
