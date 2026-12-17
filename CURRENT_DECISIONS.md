@@ -3,7 +3,7 @@
 DO NOT EDIT. The sole master is [DECISIONS.md](DECISIONS.md) on designated integration branch `Develo` in `ptown16801-lang/concord`.
 This summary describes the decision file in this checkout. Read entry scope, acceptance and implementation limits; publication does not establish acceptance or deployment.
 
-Master SHA-256 (exact UTF-8 bytes): `6e366f5448f5f1350b481a32ff9fec72ff1fd8046cb7b682ca250f9ed56a4039`
+Master SHA-256 (exact UTF-8 bytes): `aeaf24607580cb40f6d574f1a8c742b8ae3fad3f6d74349901731a5b5488eeee`
 
 Coverage: 2026-09-24. This is source coverage, not a fresh remote read.
 Resolve the containing source commit with `git log -1 --format=%H -- DECISIONS.md`; the content digest is not a commit ID.
@@ -68,7 +68,6 @@ Resolve the containing source commit with `git log -1 --format=%H -- DECISIONS.m
 | [CON-072](DECISIONS.md#CON-072) | Accepted | Execution holds and existing writers |
 | [CON-073](DECISIONS.md#CON-073) | Accepted | Deferred quizzes; library app section dropped |
 | [CON-074](DECISIONS.md#CON-074) | Accepted | One master and controlled updates |
-| [CONCORD-WF-002](DECISIONS.md#CONCORD-WF-002) | Accepted | Consult Linear before large decisions |
 | [CON-093](DECISIONS.md#CON-093) | Accepted | Manual spending approval and included subscription use |
 | [CON-094](DECISIONS.md#CON-094) | Accepted | Isolated execution for separately authorized Claude advice |
 | [CON-095](DECISIONS.md#CON-095) | Accepted | Moltbook repository placement and participant boundaries |
@@ -77,6 +76,7 @@ Resolve the containing source commit with `git log -1 --format=%H -- DECISIONS.m
 | [CON-098](DECISIONS.md#CON-098) | Accepted | Missing historical originals are not required |
 | [CON-099](DECISIONS.md#CON-099) | Accepted | No Research Library section in the Concord app |
 | [CON-100](DECISIONS.md#CON-100) | Accepted | Concord is written in Python |
+| [CON-101](DECISIONS.md#CON-101) | Accepted | Linear's agent answers Linear questions only |
 | [CON-080](DECISIONS.md#CON-080) | Superseded | Unavailable original decision families |
 | [CON-081](DECISIONS.md#CON-081) | Unresolved | Unranked scheduler goals and downstream engineering |
 | [CON-082](DECISIONS.md#CON-082) | Accepted | C3 Senate conviction uses clear and convincing evidence |

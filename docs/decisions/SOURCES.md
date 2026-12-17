@@ -266,7 +266,6 @@ Historical workstation, session and local-discovery inventories are retained pri
 | LOCAL-RESEARCH | [Public record](evidence/LOCAL-RESEARCH.md) | private-original-public-notice | Local review / research / delivery; not new policy acceptance |
 | LOCAL-REVIEW | [Public record](evidence/LOCAL-REVIEW.md) | private-original-public-notice | Local review / research / delivery; not new policy acceptance |
 | LOCAL-WORKFLOW-CONTINUATION | [Public record](evidence/LOCAL-WORKFLOW-CONTINUATION.md) | private-original-public-notice | Mixed: local proposal checkpoint and recorded owner consultation instruction |
-| OWNER-LINEAR-CONSULT | [Public record](evidence/OWNER-LINEAR-CONSULT.md) | private-original-public-notice | Direct owner instruction |
 | OWNER-TASK | [Public record](evidence/OWNER-TASK.md) | private-original-public-notice | Direct current owner instruction |
 | REPAIR-C3-STANDARD-20261022 | [Public record](sources/REPAIR-C3-STANDARD-20261022.md) | public-sanitized-summary | Sanitized reconciliation derivative; not unchanged original or new adoption |
 | REPAIR-CLAUDE-ISOLATION-20261022 | [Public record](sources/REPAIR-CLAUDE-ISOLATION-20261022.md) | public-sanitized-summary | Sanitized reconciliation derivative; not unchanged original or new adoption |
@@ -276,5 +275,6 @@ Historical workstation, session and local-discovery inventories are retained pri
 | OWNER-RECORDS-AND-FOUNDING-20261114 | [Public record](sources/OWNER-RECORDS-AND-FOUNDING-20261114.md) | public-sanitized-summary | Sanitized summary of owner decisions; not unchanged original |
 | OWNER-RESEARCH-LIBRARY-20261125 | [Public record](sources/OWNER-RESEARCH-LIBRARY-20261125.md) | public-sanitized-summary | Sanitized summary of an owner decision; not unchanged original |
 | OWNER-PYTHON-20261127 | [Public record](sources/OWNER-PYTHON-20261127.md) | public-sanitized-summary | Sanitized summary of an owner decision; not unchanged original |
+| OWNER-LINEAR-AGENT-20261216 | [Public record](sources/OWNER-LINEAR-AGENT-20261216.md) | public-sanitized-summary | Sanitized summary of an owner decision; not unchanged original |
 | REPAIR-REGISTER-PUBLICATION-20261022 | [Public record](sources/REPAIR-REGISTER-PUBLICATION-20261022.md) | public-sanitized-summary | Sanitized reconciliation derivative; not unchanged original or new adoption |
 | REPAIR-SPENDING-20261022 | [Public record](sources/REPAIR-SPENDING-20261022.md) | public-sanitized-summary | Sanitized reconciliation derivative; not unchanged original or new adoption |

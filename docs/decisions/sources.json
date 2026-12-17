@@ -4033,30 +4033,14 @@
     "version": "4a44f4fb49867f6bf51560bd1ea55f32500574a3",
     "date": "2026-09-24",
     "classification": "Mixed: local proposal checkpoint and recorded owner consultation instruction",
-    "scope": "CON-071; CONCORD-WF-001 and CONCORD-WF-002",
+    "scope": "CON-071; CONCORD-WF-001",
     "relationship": "New local commits after b332c23; no remote containing ref found at audit. Later advisory response separately retained. Earlier project-identity text is not adopted.",
     "inspection": "Exact sections 9–10 and work-start record from pinned commit; all changed paths/blob IDs/digests indexed without merging producer work.",
     "retrieved": "2026-09-24T23:12:42.756568+00:00",
     "snapshot": "docs/decisions/evidence/LOCAL-WORKFLOW-CONTINUATION.md",
-    "sha256": "1c8c56bafc8faa72b1a085825bc9dbc08860dffc93133f7b66c3473fac806a04",
+    "sha256": "6b53a860a3ba1b8e62862d466259a4a5f9358160136004bc7e48558961411c39",
     "originalSha256": "73928191f278c337daccb76a65d24cda017f89f97b0040da12a105158900f3f9",
     "originalGitBlob": "a8f0d47272a7ef99aaff96df5f9204885850fcb3",
-    "publication": "private-original-public-notice"
-  },
-  "OWNER-LINEAR-CONSULT": {
-    "title": "Owner instruction: consult Linear before large decisions",
-    "location": "docs/decisions/evidence/OWNER-LINEAR-CONSULT.md",
-    "version": "Original provenance retained privately; public record identified by source ID and original content digest.",
-    "date": "2026-09-24T23:06:28.813Z",
-    "classification": "Direct owner instruction",
-    "scope": "CONCORD-WF-002; material decisions on Concord work",
-    "relationship": "Later instruction preserved as CONCORD-WF-002 in local commit 4a44f4f; does not adopt the draft or authorize previously prohibited execution.",
-    "inspection": "Scoped user message only; no unrelated session content or private reasoning.",
-    "retrieved": "2026-09-24T23:12:42.756568+00:00",
-    "snapshot": "docs/decisions/evidence/OWNER-LINEAR-CONSULT.md",
-    "sha256": "210c0b505a570b947bfc6a2424545b831884720722a0142127448dc56ac9bfd5",
-    "originalSha256": "373082efc2b8f118243b8c6a1705c0416f16cb4678d42ea38d54c5012b0b76f6",
-    "originalGitBlob": "d0d717dbf514c9fbce7c5b576b38669e87a1b65d",
     "publication": "private-original-public-notice"
   },
   "GH-PR41-3D8D8A0": {
@@ -4182,5 +4166,16 @@
     "relationship": "Records the owner decision behind CON-100.",
     "snapshot": "docs/decisions/sources/OWNER-PYTHON-20261127.md",
     "sha256": "644d898eeca3dd92d938ee6a0034411b9f0d80b0857f653b15b69c6c1355dd60"
+  },
+  "OWNER-LINEAR-AGENT-20261216": {
+    "title": "Owner decision: Linear's agent answers Linear questions only",
+    "location": "docs/decisions/sources/OWNER-LINEAR-AGENT-20261216.md",
+    "version": "Sanitized summary of owner decisions, 2026-12-13 and 2026-12-16",
+    "date": "2026-12-16",
+    "classification": "Sanitized summary of a direct owner decision made in private chats; not unchanged original",
+    "scope": "Use of Linear's agent in Concord work only",
+    "relationship": "Records the owner decision behind CON-101 and the removal of CONCORD-WF-002.",
+    "snapshot": "docs/decisions/sources/OWNER-LINEAR-AGENT-20261216.md",
+    "sha256": "7e72996ec9f715074c4ffe61b500c51b38f5ef67ff86f8117cb880ed8c03b7f5"
   }
 }

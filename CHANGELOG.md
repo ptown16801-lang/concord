@@ -14,6 +14,10 @@ without repeating or merging it. See `docs/decisions/RECONCILIATION_AUDIT_2026-0
 
 This file consolidates the implementation history that was previously split across divergent Finger branches and pull-request descriptions. Historical branches/commits remain available as provenance; this log records the reconciled state rather than rewriting those histories.
 
+## 2026-12-16 — Decision register
+
+- 2026-12-16: Removed CONCORD-WF-002 "Consult Linear before large decisions" (owner: incorrect; replaced by CON-101).
+
 ## 2026-11-10 — AGT governance sandbox
 
 ### Added
