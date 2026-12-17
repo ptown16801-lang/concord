@@ -2,20 +2,24 @@
 
 ``DurableEligibilityTest`` carries over, one for one, the tests in
 ``test/bootstrap-impeachment.test.js`` that exercise ``DurableEligibility``
-without the impeachment service (see ``tests/PORT_MAP.csv``); the signed-command
-authenticator is replaced by a stand-in that binds a credential to its command.
+without the impeachment service (see ``tests/PORT_MAP.csv``), with the
+signed-command authenticator and a test key, as the JavaScript fixture uses.
 ``DurableEligibilityPortTest`` and ``CaptureRegistryInputsTest`` cover what the
 JavaScript file reached only through the service, a database written by the
 JavaScript, and the Python-only rules.
 """
 
+import base64
 import copy
+import hashlib
 import os
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+
+from nacl.signing import SigningKey
 
 from concord.governance import impeachment_authorities, impeachment_store
 from concord.governance.bootstrap_impeachment import (
@@ -33,6 +37,7 @@ from concord.governance.impeachment_authorities import (
     DurableEligibility,
     capture_registry_inputs,
 )
+from concord.governance.impeachment_service import create_command_authenticator
 from concord.governance.impeachment_store import ImpeachmentStore
 from concord.javascript import parse_json
 from concord.population import PopulationRegistry
@@ -46,15 +51,19 @@ JAN_2 = "2026-01-02T00:00:00.000Z"
 TIMES = {n: f"2026-01-0{n}T00:00:00.000Z" for n in range(1, 6)}
 
 
-def authenticate(command, credential):
-    """Stand-in for the signed-command authenticator: the credential must name a principal and match the command."""
-    if not isinstance(credential, dict) or credential.get("commandDigest") != digest(command):
-        raise BootstrapImpeachmentError("UNAUTHORIZED")
-    return {"id": credential["principalId"]}
+# Test keys, not secrets: one Ed25519 key per principal, made from its name.
+KEYS = {
+    name: SigningKey(hashlib.sha256(f"test key for {name}".encode()).digest())
+    for name in ("clerk", "court", "someone-else")
+}
+authenticate = create_command_authenticator(
+    {name: {"publicKey": key.verify_key, "permissions": ["ELIGIBILITY"]} for name, key in KEYS.items()}
+)
 
 
 def credential(command, principal_id="clerk"):
-    return {"principalId": principal_id, "commandDigest": digest(command)}
+    signature = KEYS[principal_id].sign(canonical(command).encode("utf-8")).signature
+    return {"principalId": principal_id, "signature": base64.b64encode(signature).decode("ascii")}
 
 
 class DurableCase(unittest.TestCase):
@@ -565,7 +574,7 @@ class DurableEligibilityPortTest(DurableCase):
         for cred in [
             None,
             {},
-            {"principalId": "clerk", "commandDigest": "wrong"},
+            {"principalId": "clerk", "signature": "wrong"},
             credential({**command, "commandId": "other"}),
         ]:
             with self.subTest(cred=cred):

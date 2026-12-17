@@ -1,5 +1,4 @@
-"""The bootstrap impeachment service, parts 1 and 2 of 3, ported from
-``src/governance/impeachment-service.js``.
+"""The bootstrap impeachment service, ported from ``src/governance/impeachment-service.js``.
 
 A case is one journal stream, ``case:<caseId>``, in the impeachment store.
 ``replay_impeachment`` rebuilds a case's state from its events.
@@ -8,26 +7,25 @@ reads the case (``READ``) or answers the command inside one store transaction:
 a repeated command gets its recorded answer, and every refusal leaves the
 journal unchanged.
 
-Part 1 ported ``replayImpeachment`` for every event type, the service's
-constructor checks, ``OPEN`` and ``READ``, the checks every other command
-passes first (a case that exists, ``CASE_TERMINAL``, and the independent-review
-hold), and ``UNKNOWN_COMMAND``. Part 2 adds ``COMMIT_SEED`` and
-``ENTER_STAGE``: the source capture (seven named sources, one of them the
-assignment adapter's code list, each remembered by the store, per authority
-where a source is built from several; and any auxiliary fields, which are
-hashed with the snapshot but not remembered), the seed commitment and
-reveal, the panel calculator, the second capture that catches a change during
-assignment, and the source holds: a discrepancy in a capture, in the
-commitment check or in the second capture is journaled as an
-``INPUT_DISCREPANCY`` event, and one the calculator finds as the
-``STAGE_PLANNED`` event's plan with a review status (both hold the case). It also adds ``RESOLVE_REVIEW`` while a
-source hold is open, with the review adapter's receipt. Not yet ported (part
-3): ``CLOSE_STAGE``, ballot and evidence receipts, ``POST_FREEZE_WAIT`` and
-``RESOLVE_REVIEW`` with no source hold open (post-freeze review). Such a
-command that passes the shared checks raises ``NotImplementedError`` inside
-the transaction, so nothing is written; a repeat of one the JavaScript already
-answered still gets the recorded answer. ``createCommandAuthenticator`` is not
-ported: it needs a signature library, which the owner has not chosen.
+The commands: ``OPEN`` and ``READ``; ``COMMIT_SEED`` and ``ENTER_STAGE``
+(the source capture, seven named sources, one of them the assignment
+adapter's code list, each remembered by the store, per authority where a
+source is built from several, and any auxiliary fields, which are hashed with
+the snapshot but not remembered; the seed commitment and reveal; the panel
+calculator; the second capture that catches a change during assignment; and
+the source holds: a discrepancy in a capture, in the commitment check or in
+the second capture is journaled as an ``INPUT_DISCREPANCY`` event, and one the
+calculator finds as the ``STAGE_PLANNED`` event's plan with a review status,
+both holding the case); ``CLOSE_STAGE`` (the ballot authority's receipt, the
+vote count against the frozen threshold, and at trial the evidence
+authority's attestation); ``POST_FREEZE_WAIT`` (the post-freeze hold, opened
+on an independent review's receipt); and ``RESOLVE_REVIEW``, which releases a
+source hold or the post-freeze hold on the review adapter's receipt. Every
+other command is ``UNKNOWN_COMMAND``, after the checks every write passes
+first (a case that exists, ``CASE_TERMINAL``, and the source hold).
+``create_command_authenticator`` checks an Ed25519 signature over the
+command's canonical text, with PyNaCl, against keys and permissions from
+trusted configuration.
 
 Records keep the JavaScript field names (``caseId``, ``accusedSourceEventId``),
 and events are written as the JavaScript writes them, so either language can
@@ -57,7 +55,8 @@ Deliberate differences from the JavaScript version:
   called as in JavaScript, inside the store's transaction, with that
   transaction's ``sqlite3.Connection`` as ``database``:
   ``capture(state, database)``, ``assignment_reason_codes(state, database)``,
-  ``validate_assignment(identity_id, stage, snapshot, database)`` and
+  ``validate_assignment(identity_id, stage, snapshot, database)``,
+  ``ballots.close(state, database)``, ``evidence.assess(state, database)`` and
   ``review.assess(state, command_type, database)``, each given its own copy of
   the case state or snapshot.
 * An adapter's answer is plain JSON data throughout: ``dict`` (with text
@@ -72,7 +71,14 @@ Deliberate differences from the JavaScript version:
   contributing authority or an auxiliary field it is
   ``MALFORMED_SOURCE_SNAPSHOT`` for that authority; in an assignment
   validation, ``MALFORMED_SOURCE_SNAPSHOT`` for ``assignmentValidation``; in a
-  review receipt, ``INDEPENDENT_REVIEW_REQUIRED``. Nothing is read from such a
+  receipt, the receipt's refusal (``INVALID_BALLOT_RECEIPT``,
+  ``INVALID_EVIDENCE_ATTESTATION`` or ``INDEPENDENT_REVIEW_REQUIRED``). So is
+  an ``int`` outside JavaScript's safe-integer range (beyond 2**53 - 1)
+  anywhere in a receipt: as everywhere in the port, it stands for a
+  ``BigInt``, which JavaScript's ``canonical`` refuses too. A value
+  JavaScript would hold as a double is a ``float``; an adapter that reads
+  JSON gets the values JavaScript sees with ``concord.javascript.parse_json``.
+  Nothing is read from such a
   value: JavaScript read a class instance's fields (its ``authoritySources``
   or ``snapshotId``, say), so it could report another check first or cite the
   instance's snapshot ID. JavaScript also accepted two things refused here: an
@@ -104,8 +110,8 @@ Deliberate differences from the JavaScript version:
 * Each named source and auxiliary field must be nested at most 63 levels deep
   (one fewer than ``canonical`` takes, as the whole snapshot is hashed with it
   one level down); a deeper one is ``MALFORMED_SOURCE_SNAPSHOT`` for its
-  authority. A review receipt nested more than 64 levels deep is refused as
-  ``INDEPENDENT_REVIEW_REQUIRED``. JavaScript took about 3,000 levels in both.
+  authority. A receipt nested more than 64 levels deep is refused with the
+  receipt's refusal. JavaScript took about 3,000 levels in both.
 * The store's and the calculator's own differences apply to the sources (see
   their notes). For example, a source version written ``1.0`` is an
   ``INVALID_SOURCE_VERSION`` hold here (JavaScript accepted it), and a
@@ -171,6 +177,23 @@ Deliberate differences from the JavaScript version:
   instead, as the note on the store and calculator above says, and in a
   review receipt (a ``reviewerId``, say) the receipt is refused
   (``INDEPENDENT_REVIEW_REQUIRED``) and the hold stays open.
+* ``create_command_authenticator`` takes each principal's ``publicKey`` as a
+  ``nacl.signing.VerifyKey`` or the 32 bytes of a raw Ed25519 public key
+  (JavaScript: a Node key object or any key form Node reads), and its
+  ``permissions`` as a ``list`` of text (text alone stands for its
+  characters, as in JavaScript's ``Set``). As in JavaScript, a key is first
+  used when a credential is checked, and one that cannot be used refuses that
+  principal's every credential as ``UNAUTHORIZED``. ``principals`` must be a
+  ``dict`` (JavaScript took any object).
+* The signed text is ``canonical`` of the command, which here refuses an
+  ``int`` beyond 2**53 - 1 (see the receipt note above), a surrogate pair held
+  as two separate code points, and a field nested more than 63 levels below
+  the command (more than 64 containers, counting the command): such a command
+  is ``UNAUTHORIZED`` even with a signature JavaScript would accept over its
+  own text for it. One that writes is refused a level sooner, as the note on
+  writes above says. PyNaCl (libsodium) also refuses a few crafted keys and
+  signatures built on small-order points that Node (OpenSSL) accepts; none
+  can be made from a real key pair without the private key.
 * Error wording is not part of the contract; error codes are.
 """
 
@@ -183,6 +206,8 @@ import re
 import types
 from collections.abc import Callable
 from typing import Any
+
+from nacl.signing import VerifyKey
 
 from concord.governance.bootstrap_impeachment import (
     ALGORITHM_VERSION,
@@ -208,11 +233,16 @@ from concord.governance.bootstrap_impeachment import (
 )
 from concord.governance.impeachment_store import _now
 from concord.javascript import is_index_key, to_string
-from concord.validation import MAX_SAFE_INTEGER, attributable
+from concord.validation import _JS_WHITESPACE, MAX_SAFE_INTEGER, attributable
 
 _TERMINAL = ("CHARGE_REJECTED", "ACQUITTED", "CONVICTED")
-# Commands whose own steps are part 3 of the port. RESOLVE_REVIEW is ported only while a source hold is open.
-_NOT_YET_PORTED = ("CLOSE_STAGE", "POST_FREEZE_WAIT", "RESOLVE_REVIEW")
+_VOTES = ("YES", "NO", "ABSTAIN")
+# Node's base64 alphabet: standard and URL-safe characters both count.
+_BASE64 = {ord(c): n for n, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")}
+_BASE64.update({ord("-"): 62, ord("_"): 63})
+# JavaScript's StringToNumber: decimal, or 0x / 0o / 0b whole numbers (no sign), or Infinity.
+_DECIMAL = re.compile(r"[+-]?(?:Infinity|(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)", re.ASCII)
+_RADIX = re.compile(r"0(?:[xX][0-9a-fA-F]+|[oO][0-7]+|[bB][01]+)", re.ASCII)
 _SEED_COMMITMENT = re.compile("[a-f0-9]{64}")
 # Eligibility role decisions, conflicts and participation are case-specific.
 _CASE_SCOPED = ("eligibility", "conflicts", "participation")
@@ -279,6 +309,47 @@ def _unique(values: list) -> list:
             seen.add(marker)
             kept.append(0.0 if isinstance(value, float) and value == 0 else value)
     return kept
+
+
+def _to_number(value: Any) -> int | float:
+    """JavaScript's ``Number(value)`` for plain JSON data, as a comparison converts it: ``MISSING`` and an object
+    are NaN; a list is converted through its text, as JavaScript's ``ToPrimitive`` does."""
+    if value is MISSING:
+        return math.nan
+    if value is None or value is False:
+        return 0
+    if value is True:
+        return 1
+    if _is_number(value):
+        return value
+    if isinstance(value, list):
+        value = to_string(value)
+    if not isinstance(value, str):
+        to_string(value)  # an object with its own ``toString`` cannot be converted (TypeError), as in JavaScript
+        return math.nan
+    text = value.strip("".join(_JS_WHITESPACE))
+    if text == "":
+        return 0
+    if _DECIMAL.fullmatch(text):
+        return float(text.replace("Infinity", "inf"))
+    if _RADIX.fullmatch(text):
+        return int(text, 0)
+    return math.nan
+
+
+def _at_least(count: int, threshold: Any) -> bool:
+    """``count >= threshold`` as JavaScript compares a number with any value; NaN compares false."""
+    number = _to_number(threshold)
+    return not (isinstance(number, float) and math.isnan(number)) and count >= number
+
+
+def _roster_has(roster: Any, identity_id: str) -> bool:
+    """``roster.includes(identityId)``: a list's items, or a text's substrings; anything else has no ``includes``."""
+    if isinstance(roster, list):
+        return _includes(roster, identity_id)
+    if isinstance(roster, str):
+        return identity_id in roster
+    raise TypeError("roster.includes is not a function")
 
 
 # --- replay -------------------------------------------------------------------
@@ -371,6 +442,72 @@ def replay_impeachment(events: list) -> dict:
         elif not _same(kind, "CASE_OPENED"):
             fail("UNKNOWN_EVENT")
     return state
+
+
+# --- the signed-command authenticator ----------------------------------------------
+
+
+def _node_base64(text: str) -> bytes:
+    """``Buffer.from(text, "base64")`` as Node 22 and 24 decode it: each UTF-16 code unit is read by its low byte;
+    a byte outside the standard and URL-safe alphabets is skipped; decoding stops at the first ``=``; and only
+    whole bytes are kept (unused bits at the end are ignored)."""
+    units = text.encode("utf-16-le", "surrogatepass")[::2]
+    decoded = bytearray()
+    bits = width = 0
+    for unit in units:
+        if unit == 0x3D:
+            break
+        value = _BASE64.get(unit)
+        if value is None:
+            continue
+        bits, width = (bits << 6) | value, width + 6
+        if width >= 8:
+            width -= 8
+            decoded.append(bits >> width)
+            bits &= (1 << width) - 1
+    return bytes(decoded)
+
+
+def _permissions(value: Any) -> list:
+    """``new Set(permissions)``: a list's items, a text's characters, or none for a value left out."""
+    if value is None or value is MISSING:
+        return []
+    return _unique(_spread(value))
+
+
+def create_command_authenticator(principals: dict) -> Callable[[Any, Any], dict]:
+    """Keys and permissions come from trusted configuration, never from the command.
+
+    ``principals`` maps each principal's ID to ``{"publicKey": key, "permissions": [command types]}``. The returned
+    ``authenticate(command, credential)`` gives ``{"id": principalId}`` when the credential's ``principalId`` is
+    configured, the command's ``type`` is one of its permissions, and its ``signature`` is the base64 Ed25519
+    signature of the command's canonical text (read as Node reads base64); anything else is ``UNAUTHORIZED``.
+    """
+    if not isinstance(principals, dict):
+        raise TypeError("principals must be a dict")
+    trusted = {
+        require_id(principal_id): (_get(principal, "publicKey"), _permissions(_get(principal, "permissions")))
+        for principal_id, principal in principals.items()
+    }
+
+    def authenticate(command: Any, credential: Any) -> dict:
+        principal_id = _opt(credential, "principalId")
+        authority = trusted.get(principal_id) if type(principal_id) is str else None
+        signature = MISSING if authority is None else _get(credential, "signature")
+        if authority is None or not _includes(authority[1], _get(command, "type")) or type(signature) is not str:
+            fail("UNAUTHORIZED")
+        valid = False
+        try:
+            key = authority[0] if type(authority[0]) is VerifyKey else VerifyKey(authority[0])
+            key.verify(canonical(command).encode("utf-8"), _node_base64(signature))
+            valid = True
+        except Exception:  # noqa: BLE001, S110 - reject invalid keys, signatures and commands, as JavaScript does
+            pass
+        if not valid:
+            fail("UNAUTHORIZED")
+        return {"id": principal_id}
+
+    return authenticate
 
 
 # --- the service ----------------------------------------------------------------
@@ -631,12 +768,12 @@ class BootstrapImpeachmentService:
                             "discrepancySources": error.discrepancy_sources,
                         }
                     ]
+            if _same(kind, "CLOSE_STAGE"):
+                return self._close_stage(state, database)
             if _same(kind, "RESOLVE_REVIEW") and _truthy(state.get("inputDiscrepancy", MISSING)):
                 return self._resolve_source_hold(state, database, kind)
-            if _includes(list(_NOT_YET_PORTED), kind):
-                raise NotImplementedError(
-                    f"{kind} is not yet ported to Python (CON-100); the JavaScript service answers it"
-                )
+            if _same(kind, "POST_FREEZE_WAIT") or _same(kind, "RESOLVE_REVIEW"):
+                return self._post_freeze_review(state, database, kind)
             fail("UNKNOWN_COMMAND")
 
         history = self._store.transact({**command, "stream": stream}, principal, reducer)
@@ -652,6 +789,106 @@ class BootstrapImpeachmentService:
             return receipt
         except Exception:  # noqa: BLE001 - JavaScript's bare catch: any failure is a refused receipt
             fail(_RECEIPT_REFUSAL[authority])
+
+    def _close_stage(self, state: dict, database: Any) -> list:
+        stage = state["stage"]
+        panel = state["panels"].get(stage, MISSING)
+        if not _same(state["status"], f"{stage}_EMPANELED") or not _truthy(panel):
+            fail("WRONG_STAGE")
+        if not _truthy(_adapter(self._ballots, "close")):
+            fail("BALLOT_AUTHORITY_REQUIRED")
+        receipt = self._receipt("ballots", lambda: self._ballots.close(_javascript_copy(state), database))
+        if (
+            type(receipt) is not dict
+            or _promise(receipt)
+            or not _same(receipt.get("caseId", MISSING), state["caseId"])
+            or not _same(receipt.get("stage", MISSING), stage)
+            or not _same(receipt.get("panelDigest", MISSING), digest(panel))
+            or receipt.get("closed", MISSING) is not True
+            or not attributable(receipt.get("sourceEventId", MISSING))
+            or type(receipt.get("ballots", MISSING)) is not list
+        ):
+            fail("INVALID_BALLOT_RECEIPT")
+        voters: list = []
+        yes = 0
+        for ballot in receipt["ballots"]:
+            identity_id = _get(ballot, "identityId") if _truthy(ballot) else MISSING
+            if (
+                not _truthy(ballot)
+                or not attributable(identity_id)
+                or not _roster_has(_get(panel, "roster"), identity_id)
+                or identity_id in voters
+                or not _includes(list(_VOTES), _get(ballot, "vote"))
+            ):
+                fail("INVALID_BALLOT_RECEIPT")
+            voters.append(identity_id)
+            if _same(_get(ballot, "vote"), "YES"):
+                yes += 1
+        if receipt.get("quorumSatisfied", MISSING) is not True:
+            fail("QUORUM_NOT_SATISFIED")
+        threshold = _get(panel, "affirmativeThreshold")
+        passed = _at_least(yes, threshold)
+        evidence_reference = None
+        if passed and stage == "TRIAL":
+            if not _truthy(_adapter(self._evidence, "assess")):
+                fail("EVIDENCE_AUTHORITY_REQUIRED")
+            proof = self._receipt("evidence", lambda: self._evidence.assess(_javascript_copy(state), database))
+            if (
+                type(proof) is not dict
+                or _promise(proof)
+                or not _same(proof.get("caseId", MISSING), state["caseId"])
+                or ("stage" in proof and not _same(proof["stage"], stage))
+                or not _same(proof.get("panelDigest", MISSING), digest(panel))
+                or not _same(proof.get("standard", MISSING), "CLEAR_AND_CONVINCING")
+                or type(proof.get("satisfied", MISSING)) is not bool
+                or not attributable(proof.get("sourceEventId", MISSING))
+            ):
+                fail("INVALID_EVIDENCE_ATTESTATION")
+            passed = proof["satisfied"]
+            evidence_reference = proof["sourceEventId"]
+        if stage == "ACCUSATION":
+            outcome = "CHARGED" if passed else "CHARGE_REJECTED"
+        else:
+            outcome = "CONVICTED" if passed else "ACQUITTED"
+        return [
+            {
+                "type": "STAGE_DECIDED",
+                "stage": stage,
+                "outcome": outcome,
+                "yes": yes,
+                "threshold": threshold,
+                "ballotSourceEventId": receipt["sourceEventId"],
+                "evidenceReference": evidence_reference,
+                # Explicit handoff, not execution of removal, disqualification or appellate powers.
+                "consequence": "REMOVAL_REQUIRED_APPEAL_AVAILABLE" if outcome == "CONVICTED" else None,
+            }
+        ]
+
+    def _post_freeze_review(self, state: dict, database: Any, kind: Any) -> list:
+        stage = state["stage"]
+        if _same(kind, "POST_FREEZE_WAIT") and not _same(state["status"], f"{stage}_EMPANELED"):
+            fail("WRONG_STAGE")
+        if _same(kind, "RESOLVE_REVIEW") and not _same(state["status"], "POST_FREEZE_REVIEW"):
+            fail("WRONG_STAGE")
+        if not callable(_adapter(self._review, "assess")):
+            fail("INDEPENDENT_REVIEW_REQUIRED")
+        receipt = self._receipt("review", lambda: self._review.assess(_javascript_copy(state), kind, database))
+        if (
+            type(receipt) is not dict
+            or _promise(receipt)
+            or not _same(receipt.get("caseId", MISSING), state["caseId"])
+            or ("stage" in receipt and not _same(receipt["stage"], stage))
+            or (
+                "panelDigest" in receipt
+                and not _same(receipt["panelDigest"], digest(state["panels"].get(stage, MISSING)))
+            )
+            or not attributable(receipt.get("sourceEventId", MISSING))
+            or receipt.get("independentlyAuthorized", MISSING) is not True
+            or receipt.get("conflictDiscoveryAlone", MISSING) is not False
+        ):
+            fail("INDEPENDENT_REVIEW_REQUIRED")
+        event = "POST_FREEZE_WAIT" if _same(kind, "POST_FREEZE_WAIT") else "REVIEW_RESOLVED"
+        return [{"type": event, "sourceEventId": receipt["sourceEventId"]}]
 
     def _resolve_source_hold(self, state: dict, database: Any, kind: Any) -> list:
         if not callable(_adapter(self._review, "assess")):
