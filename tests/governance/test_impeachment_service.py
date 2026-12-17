@@ -1119,6 +1119,18 @@ class ImpeachmentServicePortTest(ServiceCase):
                 signed = {"principalId": "clerk", "signature": _signature(KEY, javascript)}
                 self.assertEqual(authenticate(javascript, signed), {"id": "clerk"})
                 self.assertEqual(self.code(lambda o=odd, c=signed: authenticate(o, c)), "UNAUTHORIZED")
+        # A field may be nested 63 levels below the command; one level more is refused.
+        for depth, accepted in [(63, True), (64, False)]:
+            nested = "x"
+            for _ in range(depth):
+                nested = [nested]
+            deep = {**command, "type": "OPEN", "nested": nested}
+            with self.subTest(depth=depth):
+                if accepted:
+                    signed = {"principalId": "clerk", "signature": _signature(KEY, deep)}
+                    self.assertEqual(authenticate(deep, signed), {"id": "clerk"})
+                else:
+                    self.assertEqual(self.code(lambda d=deep: authenticate(d, credential)), "UNAUTHORIZED")
         # Half of a surrogate pair is written as JavaScript writes it, so it is signed and accepted as there.
         lone = {**command, "accusedId": "\ud800"}
         lone_credential = {"principalId": "clerk", "signature": _signature(KEY, lone)}

@@ -187,9 +187,11 @@ Deliberate differences from the JavaScript version:
   ``dict`` (JavaScript took any object).
 * The signed text is ``canonical`` of the command, which here refuses an
   ``int`` beyond 2**53 - 1 (see the receipt note above), a surrogate pair held
-  as two separate code points, and nesting more than 62 levels deep: such a
-  command is ``UNAUTHORIZED`` even with a signature JavaScript would accept
-  over its own text for it. PyNaCl (libsodium) also refuses a few crafted keys and
+  as two separate code points, and a field nested more than 63 levels below
+  the command (more than 64 containers, counting the command): such a command
+  is ``UNAUTHORIZED`` even with a signature JavaScript would accept over its
+  own text for it. One that writes is refused a level sooner, as the note on
+  writes above says. PyNaCl (libsodium) also refuses a few crafted keys and
   signatures built on small-order points that Node (OpenSSL) accepts; none
   can be made from a real key pair without the private key.
 * Error wording is not part of the contract; error codes are.
