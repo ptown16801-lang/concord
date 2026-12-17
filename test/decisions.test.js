@@ -96,3 +96,17 @@ test('splits entries between the slim master and the ledger',()=>{
  assert.deepEqual(validate(slim('CON-001')+'[x](DECISION-LEDGER.md#CON-002)',source,undefined,{ledger:prov('CON-001')+full}),[]);
  assert.match(validate(slim('CON-001'),source,undefined,{ledger:prov('CON-001')+full+full}).join(),/Duplicate ID CON-002/);
 });
+
+test('rejects current decisions hidden in the ledger, duplicate or unanchored records and broken ledger links',()=>{
+ const slim=id=>`<a id="${id}"></a>\n### ${id} — Example\n\n- Status: Accepted\n- Scope: Test\n- Supersedes: None\n\nOperative wording.\n`;
+ const prov=(id,anchor=true)=>`${anchor?`<a id="${id}"></a>\n`:''}### ${id} — Example\n\n- Acceptance: Owner message\n- Acceptance date: 2026-12-17\n- Sources: [S](source.md)\n- Implementation: None\n- Verification: Evidence only\n- Rationale: Example\n`;
+ assert.match(validate(slim('CON-001'),source,undefined,{ledger:prov('CON-001')+entry('CON-002')}).join(),/CON-002 with status Accepted must be in DECISIONS.md/);
+ assert.match(validate('',source,undefined,{ledger:entry('CON-002','Superseded')}).join(),/No current decisions/);
+ const half=`<a id="CON-001"></a>\n### CON-001 — Example\n\n- Acceptance: Owner message\n- Acceptance date: 2026-12-17\n- Sources: [S](source.md)\n`;
+ const rest=`<a id="CON-001"></a>\n### CON-001 — Example\n\n- Implementation: None\n- Verification: Evidence only\n- Rationale: Example\n`;
+ assert.match(validate(slim('CON-001'),source,undefined,{ledger:half+rest}).join(),/Duplicate ID CON-001/);
+ assert.match(validate(slim('CON-001'),source,undefined,{ledger:prov('CON-001',false)}).join(),/missing stable anchor in DECISION-LEDGER/);
+ assert.match(validate(slim('CON-001')+'[x](./DECISIONS.md#CON-007)',source,undefined,{ledger:prov('CON-001')}).join(),/Broken decision reference CON-007/);
+ assert.match(validate(slim('CON-001')+'[x](#CONCORD-WF-999)',source,undefined,{ledger:prov('CON-001')}).join(),/Broken decision reference CONCORD-WF-999/);
+ assert.notEqual(generateSummary(slim('CON-001'),prov('CON-001')),generateSummary(slim('CON-001'),prov('CON-001').replace('Example\n\n- Acceptance','Example\n\n- Acceptance').replace('Owner message','Owner chat')));
+});

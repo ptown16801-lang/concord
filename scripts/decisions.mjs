@@ -38,10 +38,17 @@ export function mergeEntries(text, ledger = '') {
     if (byId.has(e.id)) errors.push(`Duplicate ID ${e.id}`);
     byId.set(e.id, { ...e, meta: { ...e.meta }, home: 'master' });
   }
+  const ledgerSeen = new Set();
   for (const r of extra) {
+    if (ledgerSeen.has(r.id)) { errors.push(`Duplicate ID ${r.id} in ${ledgerName}`); continue; }
+    ledgerSeen.add(r.id);
+    if (ledger && !ledger.includes(`<a id="${r.id}"></a>`)) errors.push(`${r.id} missing stable anchor in ${ledgerName}`);
     const e = byId.get(r.id);
-    if (!e) { byId.set(r.id, { ...r, home: 'ledger' }); continue; }
-    if (e.home === 'ledger') { errors.push(`Duplicate ID ${r.id}`); continue; }
+    if (!e) {
+      // A current decision lives in DECISIONS.md; the ledger keeps only retired or unsettled entries in full.
+      if (!['Superseded', 'Proposed', 'Unresolved'].includes(r.meta.Status)) errors.push(`${r.id} with status ${r.meta.Status || 'missing'} must be in DECISIONS.md`);
+      byId.set(r.id, { ...r, home: 'ledger' }); continue;
+    }
     for (const [f, v] of Object.entries(r.meta)) {
       if (masterFields.includes(f) || f in e.meta) errors.push(`${r.id} field ${f} repeated in ${ledgerName}`);
       else e.meta[f] = v;
@@ -58,6 +65,7 @@ export function validate(text, sources, root, { allowMissingSummary = false, led
     errors.push(...merged.errors);
   } catch (e) { return [e.message]; }
   if (!entries.length) errors.push('No decisions found');
+  else if (!entries.some(e => e.home === 'master')) errors.push('No current decisions in DECISIONS.md');
   const ids = new Set();
   for (const e of entries) {
     if (!idPattern.test(e.id)) errors.push(`Malformed ID ${e.id}`);
@@ -107,8 +115,8 @@ export function validate(text, sources, root, { allowMissingSummary = false, led
   for (const [fileText, file] of [[text, 'DECISIONS.md'], [ledger, ledgerName]]) for (const [, raw] of fileText.matchAll(/\]\(([^)]+)\)/g)) {
     if (/^https?:\/\//.test(raw)) continue; // no network checks, including private links
     const [path, anchor] = raw.split('#');
-    const target = !path ? file : path;
-    if ((target === 'DECISIONS.md' || target === ledgerName) && anchor && /^(CON|ECON|DEC)-/.test(anchor)) {
+    const target = !path ? file : path.replace(/^\.\//, '');
+    if ((target === 'DECISIONS.md' || target === ledgerName) && anchor && /^(CON|ECON|DEC|CONCORD-WF)-/.test(anchor)) {
       const known = target === 'DECISIONS.md' ? homeIds('master') : new Set(parseMaster(ledger).map(e => e.id));
       if (!known.has(anchor)) errors.push(`Broken decision reference ${anchor}`);
     }
@@ -164,7 +172,7 @@ function main() {
     const errors = validate(text, sources, root, { allowMissingSummary: true, ledger });
     if (errors.length) throw new Error(errors.join('\n'));
     writeFileSync(resolve(root, 'CURRENT_DECISIONS.md'), generateSummary(text, ledger));
-    console.log('Generated CURRENT_DECISIONS.md from master bytes');
+    console.log('Generated CURRENT_DECISIONS.md from master and ledger bytes');
   } else if (command === 'check') {
     const errors = validate(text, sources, root, { ledger });
     if (!existsSync(resolve(root, 'CURRENT_DECISIONS.md')) || readFileSync(resolve(root, 'CURRENT_DECISIONS.md'), 'utf8') !== generateSummary(text, ledger)) errors.push('Generated summary drift: run npm run decisions:generate');

@@ -5,7 +5,7 @@ This is a public redaction notice, not the original source or independent verifi
 - Source ID: `LOCAL-COIN`
 - Original Git blob: `ae1ea672922f63d9a1db49afe2995c68897a9b8a`
 - Original SHA-256: `3efa0fea777b7507e440c805dafb7ec9d80b0d775687ac1ade35cebba23cc928`
-- Public disposition: original withheld; its substantive decision text remains in [DECISIONS.md](../../../DECISIONS.md).
+- Public disposition: original withheld; its substantive decision text remains in [DECISIONS.md](../../../DECISIONS.md) and [DECISION-LEDGER.md](../../../DECISION-LEDGER.md).
 
 Relevant maintained decisions: [CON-092](../../../DECISION-LEDGER.md#CON-092), [ECON-02](../../../DECISIONS.md#ECON-02)
 

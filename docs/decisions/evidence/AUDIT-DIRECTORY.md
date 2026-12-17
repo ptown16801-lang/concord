@@ -5,7 +5,7 @@ This is a public redaction notice, not the original source or independent verifi
 - Source ID: `AUDIT-DIRECTORY`
 - Original Git blob: `b60a6e1d3af9cf700c694efee2e62a84588f8a21`
 - Original SHA-256: `998161174ed43accf65fe9f0ffacfffb01424e553e67236cdf653e01130cc3fb`
-- Public disposition: original withheld; its substantive decision text remains in [DECISIONS.md](../../../DECISIONS.md).
+- Public disposition: original withheld; its substantive decision text remains in [DECISION-LEDGER.md](../../../DECISION-LEDGER.md).
 
 Relevant maintained decisions: [CON-007](../../../DECISION-LEDGER.md#CON-007), [CON-080](../../../DECISION-LEDGER.md#CON-080)
 

@@ -114,7 +114,7 @@ Owner decision, 2026-11-07.
 ## Derived summaries and handoffs
 
 `npm run decisions:generate` writes CURRENT_DECISIONS.md deterministically from the
-exact master bytes. Its SHA-256 identifies content, not a Git commit. The source
+exact master and ledger bytes. Its SHA-256 identifies content, not a Git commit. The source
 containing commit is separately resolvable with:
 
 ```sh

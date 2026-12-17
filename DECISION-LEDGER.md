@@ -612,7 +612,7 @@ Provenance and history for [DECISIONS.md](DECISIONS.md). This file is not the cu
 - Sources: [OWNER-RESEARCH-LIBRARY-20261125](docs/decisions/sources/OWNER-RESEARCH-LIBRARY-20261125.md)
 - Implementation: No code change. Linear issue status is not changed by this entry. Design documents that describe the library page are not changed by this entry.
 - Verification: Author's checks (decisions:generate/check/test), 2026-11-25, are the author's record only. The independent check (JON-338) and owner acceptance are recorded separately.
-- Rationale: Owner decision; the papers are research material organised in folders, not an app feature. Supersedes is None because no entry is replaced in full; the partial replacements are listed below.
+- Rationale: Owner decision; the papers are research material organised in folders, not an app feature. Supersedes is None because no entry is replaced in full; the partial replacements are listed in its DECISIONS.md entry.
 
 <a id="CON-100"></a>
 ### CON-100 — Concord is written in Python
