@@ -12,7 +12,7 @@ const fields = ['Status', 'Scope', 'Acceptance', 'Acceptance date', 'Sources', '
 const masterFields = ['Status', 'Scope', 'Supersedes'];
 export const ledgerName = 'DECISION-LEDGER.md';
 // A stable anchor sits directly above its own heading.
-const anchored = (text, id) => text.includes(`<a id="${id}"></a>\n### ${id} — `);
+const anchored = (text, id) => new RegExp(`<a id="${id}"></a>\\r?\\n### ${id} — `).test(text);
 export function parseMaster(text) {
   const entries = [];
   const headings = [...text.matchAll(/^### (\S+) — (.+)$/gm)];
@@ -171,6 +171,7 @@ function main() {
   const text = readFileSync(resolve(root, 'DECISIONS.md'), 'utf8');
   if (!existsSync(resolve(root, ledgerName))) throw new Error(`Missing ${ledgerName}: provenance and retired entries live there`);
   const ledger = readFileSync(resolve(root, ledgerName), 'utf8');
+  if (!parseMaster(ledger).length) throw new Error(`${ledgerName} has no records`);
   const sources = JSON.parse(readFileSync(resolve(root, 'docs/decisions/sources.json'), 'utf8'));
   const [command = 'check', ...args] = process.argv.slice(2);
   if (command === 'generate') {

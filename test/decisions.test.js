@@ -76,7 +76,9 @@ test('CLI regenerates a missing summary and rejects body drift and missing PR di
   writeFileSync(join(root,'source.md'),'evidence');
   writeFileSync(join(root,'docs/decisions/sources.json'),JSON.stringify(source));
   writeFileSync(join(root,'DECISIONS.md'),slim+'[summary](CURRENT_DECISIONS.md)');
-  assert.throws(()=>run('generate'),e=>e.status===1); // no ledger file
+  assert.throws(()=>run('generate'),e=>e.status===1&&/Missing DECISION-LEDGER/.test(e.stderr));
+  writeFileSync(join(root,'DECISION-LEDGER.md'),'');
+  assert.throws(()=>run('check'),e=>e.status===1&&/has no records/.test(e.stderr));
   writeFileSync(join(root,'DECISION-LEDGER.md'),prov);
   run('generate');run('check');const initial=readFileSync(join(root,'CURRENT_DECISIONS.md'),'utf8');
   run('generate');assert.equal(readFileSync(join(root,'CURRENT_DECISIONS.md'),'utf8'),initial);
@@ -125,4 +127,5 @@ test('rejects provenance attached to the wrong entry and non-current entries in 
  assert.match(validate(slim('CON-001','One')+slim('CON-002','Two'),source,undefined,{ledger:prov('CON-002','One')+prov('CON-001','Two')}).join(),/ledger title does not match/);
  assert.match(validate(slim('CON-001'),source,undefined,{ledger:'<a id="CON-001"></a>\n\n'+prov('CON-001').replace('<a id="CON-001"></a>\n','')}).join(),/missing stable anchor in DECISION-LEDGER/);
  assert.match(validate(slim('CON-001','Example','Proposed'),source,undefined,{ledger:prov('CON-001')}).join(),/status Proposed belongs in DECISION-LEDGER/);
+ assert.deepEqual(validate(slim('CON-001').replaceAll('\n','\r\n'),source,undefined,{ledger:prov('CON-001').replaceAll('\n','\r\n')}),[]);
 });
