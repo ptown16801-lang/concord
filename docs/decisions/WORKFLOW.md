@@ -118,7 +118,7 @@ exact master and ledger bytes. Its SHA-256 identifies content, not a Git commit.
 containing commit is separately resolvable with:
 
 ```sh
-git log -1 --format=%H -- DECISIONS.md
+git log -1 --format=%H -- DECISIONS.md DECISION-LEDGER.md
 ```
 
 This avoids a self-referential hash/commit scheme. A generated summary carries a

@@ -8,7 +8,7 @@ Master SHA-256 (exact UTF-8 bytes): `5c096f48c5ca175ea0d3a020c4c634eeaf413b0bc97
 Provenance and retired entries: [DECISION-LEDGER.md](DECISION-LEDGER.md), SHA-256 `14c28e744fbf88bed58dfc31fa1fda3fd0005f012f4b7a128e4018c95cba6e71`.
 
 Coverage: 2026-09-24. This is source coverage, not a fresh remote read.
-Resolve the containing source commit with `git log -1 --format=%H -- DECISIONS.md`; the content digest is not a commit ID.
+Resolve the containing source commit with `git log -1 --format=%H -- DECISIONS.md DECISION-LEDGER.md`; the content digest is not a commit ID.
 
 | ID | Status | Decision |
 | --- | --- | --- |

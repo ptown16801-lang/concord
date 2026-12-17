@@ -135,7 +135,7 @@ export function generateSummary(text, ledger = '') {
     `Master SHA-256 (exact UTF-8 bytes): \`${digest(text)}\`\n\n` +
     (ledger ? `Provenance and retired entries: [${ledgerName}](${ledgerName}), SHA-256 \`${digest(ledger)}\`.\n\n` : '') +
     `Coverage: ${text.match(/coverage (\d{4}-\d{2}-\d{2})/)?.[1] || 'Unavailable'}. This is source coverage, not a fresh remote read.\n` +
-    `Resolve the containing source commit with \`git log -1 --format=%H -- DECISIONS.md\`; the content digest is not a commit ID.\n\n` +
+    `Resolve the containing source commit with \`git log -1 --format=%H -- DECISIONS.md${ledger ? ' ' + ledgerName : ''}\`; the content digest is not a commit ID.\n\n` +
     `| ID | Status | Decision |\n| --- | --- | --- |\n` +
     entries.map(e => `| [${e.id}](DECISIONS.md#${e.id}) | ${e.meta.Status} | ${e.title.replaceAll('|', '\\|')} |`).join('\n') + '\n';
 }
