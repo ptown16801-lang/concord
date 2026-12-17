@@ -1125,12 +1125,15 @@ class ImpeachmentServicePortTest(ServiceCase):
             for _ in range(depth):
                 nested = [nested]
             deep = {**command, "type": "OPEN", "nested": nested}
+            # The text JavaScript's canonical gives for it (plain ASCII keys and values, sorted, no spaces).
+            text = json.dumps(deep, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            signed = {"principalId": "clerk", "signature": base64.b64encode(KEY.sign(text).signature).decode()}
             with self.subTest(depth=depth):
                 if accepted:
-                    signed = {"principalId": "clerk", "signature": _signature(KEY, deep)}
+                    self.assertEqual(canonical(deep).encode("utf-8"), text)
                     self.assertEqual(authenticate(deep, signed), {"id": "clerk"})
                 else:
-                    self.assertEqual(self.code(lambda d=deep: authenticate(d, credential)), "UNAUTHORIZED")
+                    self.assertEqual(self.code(lambda d=deep, c=signed: authenticate(d, c)), "UNAUTHORIZED")
         # Half of a surrogate pair is written as JavaScript writes it, so it is signed and accepted as there.
         lone = {**command, "accusedId": "\ud800"}
         lone_credential = {"principalId": "clerk", "signature": _signature(KEY, lone)}
