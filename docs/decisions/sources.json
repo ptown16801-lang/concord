@@ -4038,7 +4038,7 @@
     "inspection": "Exact sections 9–10 and work-start record from pinned commit; all changed paths/blob IDs/digests indexed without merging producer work.",
     "retrieved": "2026-09-24T23:12:42.756568+00:00",
     "snapshot": "docs/decisions/evidence/LOCAL-WORKFLOW-CONTINUATION.md",
-    "sha256": "73705e61458a5f902175c8a7d4ccfd1c62218bbac716b1722c0d6e1d6788fb6e",
+    "sha256": "6b53a860a3ba1b8e62862d466259a4a5f9358160136004bc7e48558961411c39",
     "originalSha256": "73928191f278c337daccb76a65d24cda017f89f97b0040da12a105158900f3f9",
     "originalGitBlob": "a8f0d47272a7ef99aaff96df5f9204885850fcb3",
     "publication": "private-original-public-notice"
