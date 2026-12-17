@@ -9,10 +9,6 @@ of tests whose calculator halves are in ``test_bootstrap_impeachment.py``;
 registry, durable eligibility and ``capture_registry_inputs`` behind the
 service. ``SourceCapturePortTest`` covers the Python-only rules.
 
-``CLOSE_STAGE`` is part 3 of the port. Where a test needs a decided stage, the
-fixture's ``close_stage`` stand-in journals the event the JavaScript writes
-(see ``test_impeachment_service.stage_decided``).
-
 JavaScript array holes have no Python counterpart: a ``MISSING`` item stands in
 for one (both are refused as data that is not JSON), and ``2**64`` stands in
 for a ``BigInt`` (an integer JavaScript could not hold as a number).
@@ -197,7 +193,7 @@ class SourceHoldTest(ServiceCase):
         f = self.fixture(snapshot(8))
         f.run("OPEN", accusedId="accused")
         accusation = f.empanel("accusation")
-        f.close_stage()
+        f.run("CLOSE_STAGE")
         candidate = next(
             p
             for p in f.s["population"]["identities"]
@@ -302,8 +298,7 @@ class SourceHoldTest(ServiceCase):
                 self.assertEqual(f.run("ENTER_STAGE", seed="seed")["status"], "ACCUSATION_INPUT_DISCREPANCY_REVIEW")
 
     def test_9acf249_review_p2_the_assignment_code_list_is_a_versioned_source(self):
-        # A changed list under the same version, or a rollback, goes to review. The trial stage is reached through
-        # the CLOSE_STAGE stand-in.
+        # A changed list under the same version, or a rollback, goes to review.
         def narrowed(codes):
             codes["validReasonCodes"] = ["NEW_VACANCY"]
 
@@ -317,7 +312,7 @@ class SourceHoldTest(ServiceCase):
                 f.run("OPEN", accusedId="accused")
                 accusation = f.empanel("accusation")
                 self.assertEqual(accusation["panels"]["ACCUSATION"]["reasonCodeSnapshotId"], "assignment:1")
-                f.close_stage()
+                f.run("CLOSE_STAGE")
                 change(f.s["assignmentValidation"])
                 blocked = f.run("COMMIT_SEED", seedCommitment=seed_commitment("trial"))
                 self.assertEqual(blocked["status"], "TRIAL_INPUT_DISCREPANCY_REVIEW")
@@ -813,8 +808,7 @@ class RegistrySourceTest(ServiceCase):
         return RegistryFixture(self, n, mutate)
 
     def test_registry_integration_uses_actual_accepted_population_and_durable_eligibility_across_restart(self):
-        # The JavaScript test's own fixture: the capture adds the registry inputs to the fixture's sources; the
-        # accusation is closed through the CLOSE_STAGE stand-in.
+        # The JavaScript test's own fixture: the capture adds the registry inputs to the fixture's sources.
         f = self.fixture(snapshot(8))
         population = PopulationRegistry(f.filename)
         self.addCleanup(population.close)
@@ -857,17 +851,17 @@ class RegistrySourceTest(ServiceCase):
         population.mark_terminal(
             {"id": "p1", "reason": "death", "actorId": "owner", "authorityReference": "death:1", "occurredAt": FEB_1}
         )
-        f.close_stage()
+        f.run("CLOSE_STAGE")
         result = f.run("COMMIT_SEED", seedCommitment=seed_commitment("trial"))
         self.assertEqual(result["discrepancy"], "POPULATION_ELIGIBILITY_LIFECYCLE_MISMATCH")
 
     def test_p1_felony_conviction_between_accusation_and_trial_gives_fresh_attributable_snapshots(self):
-        # ... and a trial panel, not discrepancy review. The accusation is closed through the CLOSE_STAGE stand-in.
+        # ... and a trial panel, not discrepancy review.
         f = self.registry()
         f.run("OPEN", accusedId="accused")
         accusation = f.empanel("accusation")
         before = copy.deepcopy(f.last)
-        f.close_stage()
+        f.run("CLOSE_STAGE")
         convicted = f.outside_accusation(accusation)["identityId"]
         f.eligibility(
             [
@@ -1108,12 +1102,11 @@ class RegistrySourceTest(ServiceCase):
         self.assertEqual(f.run("ENTER_STAGE", seed="retry")["status"], "ACCUSATION_EMPANELED")
 
     def test_p1_role_eligibility_change_between_stages_gets_a_new_eligibility_snapshot_and_a_sourced_exclusion(self):
-        # The accusation is closed through the CLOSE_STAGE stand-in.
         f = self.registry()
         f.run("OPEN", accusedId="accused")
         accusation = f.empanel("accusation")
         before = copy.deepcopy(f.last)
-        f.close_stage()
+        f.run("CLOSE_STAGE")
         row = f.outside_accusation(accusation)
         row.update(trial=False, sourceEventIds={"trial": "role-decision:7"})
         f.role_metadata_version = 2
@@ -1130,11 +1123,11 @@ class RegistrySourceTest(ServiceCase):
         )
 
     def test_p1_a_second_case_after_a_role_metadata_change_captures_the_shared_population_scope(self):
-        # ... without discrepancy. The first case's accusation is closed through the CLOSE_STAGE stand-in.
+        # ... without discrepancy.
         f = self.registry()
         f.run("OPEN", accusedId="accused")
         first = f.empanel("first-accusation")
-        f.close_stage()
+        f.run("CLOSE_STAGE")
         f.outside_accusation(first).update(willing=False, sourceEventIds={"willing": "membership-event:2"})
         f.role_metadata_version = 2
 
@@ -1967,9 +1960,8 @@ class SourceCapturePortTest(ServiceCase):
         written = f.store.load("case:case")[-1]
         self.assertNotIn("private", canonical(written))
         self.assertEqual(written["receipt"]["discrepancyVersion"], 3)
-        # With no hold open, RESOLVE_REVIEW is post-freeze review: part 3 of the port.
-        with self.assertRaises(NotImplementedError):
-            f.run("RESOLVE_REVIEW")
+        # With no hold open, RESOLVE_REVIEW is post-freeze review, and the case is not in it.
+        self.assertEqual(self.code(lambda: f.run("RESOLVE_REVIEW")), "WRONG_STAGE")
 
     def test_only_an_input_discrepancy_error_becomes_a_hold(self):
         class Refusal(Exception):

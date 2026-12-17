@@ -36,6 +36,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python --version
+      - name: Install the dependencies listed in pyproject.toml
+        run: |
+          python -c "import tomllib; print('\n'.join(tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies']))" > "$RUNNER_TEMP/requirements.txt"
+          python -m pip install --only-binary :all: -r "$RUNNER_TEMP/requirements.txt"
       - run: python -m unittest discover -s tests -t . -v
         env:
           PYTHONPATH: src

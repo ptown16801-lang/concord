@@ -35,12 +35,14 @@ See [Contributing](../CONTRIBUTING.md) for review and the distinctions between t
 
 ## Python
 
-Application code is moving to Python ([CON-100](../DECISIONS.md#CON-100)). The Python package is `src/concord/` and its tests are in `tests/`. `tests/PORT_MAP.csv` lists each JavaScript test in a file being ported, with the Python test that replaces it or a note that it is not yet ported. It needs Python 3.12 or newer and installs nothing: the tests use only the standard library.
+Application code is moving to Python ([CON-100](../DECISIONS.md#CON-100)). The Python package is `src/concord/` and its tests are in `tests/`. `tests/PORT_MAP.csv` lists each JavaScript test in a file being ported, with the Python test that replaces it or a note that it is not yet ported. It needs Python 3.12 or newer and the packages listed under `dependencies` in `pyproject.toml` (today only PyNaCl, for Ed25519 signatures), installed in a virtual environment.
 
-From the repository root:
+From the repository root (install the version `pyproject.toml` lists):
 
 ```sh
-PYTHONPATH=src python3 -m unittest discover -s tests -t . -v
+python3 -m venv .venv
+.venv/bin/python -m pip install pynacl==1.6.2
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -t . -v
 ```
 
-CI runs the same command on Python 3.12. The JavaScript in `src/` and `test/` stays in place until a Python replacement carries over its tests; the npm checks above still apply to it.
+CI installs the dependencies listed in `pyproject.toml` and runs the same tests on Python 3.12. The JavaScript in `src/` and `test/` stays in place until a Python replacement carries over its tests; the npm checks above still apply to it.
