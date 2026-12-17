@@ -11,6 +11,8 @@ const fields = ['Status', 'Scope', 'Acceptance', 'Acceptance date', 'Sources', '
 // DECISION-LEDGER.md holds provenance fields for current entries and the full text of retired ones.
 const masterFields = ['Status', 'Scope', 'Supersedes'];
 export const ledgerName = 'DECISION-LEDGER.md';
+// A stable anchor sits directly above its own heading.
+const anchored = (text, id) => text.includes(`<a id="${id}"></a>\n### ${id} — `);
 export function parseMaster(text) {
   const entries = [];
   const headings = [...text.matchAll(/^### (\S+) — (.+)$/gm)];
@@ -35,6 +37,7 @@ export function mergeEntries(text, ledger = '') {
   const errors = [], byId = new Map();
   for (const e of master) {
     if (ledger) for (const f of Object.keys(e.meta)) if (!masterFields.includes(f)) errors.push(`${e.id} field ${f} belongs in ${ledgerName}`);
+    if (ledger && e.meta.Status !== 'Accepted') errors.push(`${e.id} with status ${e.meta.Status || 'missing'} belongs in ${ledgerName}`);
     if (byId.has(e.id)) errors.push(`Duplicate ID ${e.id}`);
     byId.set(e.id, { ...e, meta: { ...e.meta }, home: 'master' });
   }
@@ -42,13 +45,14 @@ export function mergeEntries(text, ledger = '') {
   for (const r of extra) {
     if (ledgerSeen.has(r.id)) { errors.push(`Duplicate ID ${r.id} in ${ledgerName}`); continue; }
     ledgerSeen.add(r.id);
-    if (ledger && !ledger.includes(`<a id="${r.id}"></a>`)) errors.push(`${r.id} missing stable anchor in ${ledgerName}`);
+    if (ledger && !anchored(ledger, r.id)) errors.push(`${r.id} missing stable anchor in ${ledgerName}`);
     const e = byId.get(r.id);
     if (!e) {
       // A current decision lives in DECISIONS.md; the ledger keeps only retired or unsettled entries in full.
       if (!['Superseded', 'Proposed', 'Unresolved'].includes(r.meta.Status)) errors.push(`${r.id} with status ${r.meta.Status || 'missing'} must be in DECISIONS.md`);
       byId.set(r.id, { ...r, home: 'ledger' }); continue;
     }
+    if (r.title !== e.title) errors.push(`${r.id} ledger title does not match DECISIONS.md`);
     for (const [f, v] of Object.entries(r.meta)) {
       if (masterFields.includes(f) || f in e.meta) errors.push(`${r.id} field ${f} repeated in ${ledgerName}`);
       else e.meta[f] = v;
@@ -71,7 +75,7 @@ export function validate(text, sources, root, { allowMissingSummary = false, led
     if (!idPattern.test(e.id)) errors.push(`Malformed ID ${e.id}`);
     if (ids.has(e.id)) errors.push(`Duplicate ID ${e.id}`);
     ids.add(e.id);
-    if (!(e.home === 'ledger' ? ledger : text).includes(`<a id="${e.id}"></a>`)) errors.push(`${e.id} missing stable anchor`);
+    if (!anchored(e.home === 'ledger' ? ledger : text, e.id)) errors.push(`${e.id} missing stable anchor`);
     for (const f of fields) if (!e.meta[f]) errors.push(`${e.id} missing ${f}`);
     if (!['Accepted', 'Proposed', 'Superseded', 'Unresolved'].includes(e.meta.Status)) errors.push(`${e.id} invalid status`);
     if (e.meta.Status === 'Accepted' && /^Unavailable:/i.test(e.meta.Acceptance || '')) errors.push(`${e.id} Accepted without acceptance evidence`);
@@ -165,7 +169,8 @@ export function preflight(root, expectedHead, expectedCanonical, offline = false
 function main() {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const text = readFileSync(resolve(root, 'DECISIONS.md'), 'utf8');
-  const ledger = existsSync(resolve(root, ledgerName)) ? readFileSync(resolve(root, ledgerName), 'utf8') : '';
+  if (!existsSync(resolve(root, ledgerName))) throw new Error(`Missing ${ledgerName}: provenance and retired entries live there`);
+  const ledger = readFileSync(resolve(root, ledgerName), 'utf8');
   const sources = JSON.parse(readFileSync(resolve(root, 'docs/decisions/sources.json'), 'utf8'));
   const [command = 'check', ...args] = process.argv.slice(2);
   if (command === 'generate') {
