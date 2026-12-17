@@ -7,6 +7,6 @@ This is a public redaction notice, not the original source or independent verifi
 - Original SHA-256: `3efa0fea777b7507e440c805dafb7ec9d80b0d775687ac1ade35cebba23cc928`
 - Public disposition: original withheld; its substantive decision text remains in [DECISIONS.md](../../../DECISIONS.md).
 
-Relevant maintained decisions: [CON-092](../../../DECISIONS.md#CON-092), [ECON-02](../../../DECISIONS.md#ECON-02)
+Relevant maintained decisions: [CON-092](../../../DECISION-LEDGER.md#CON-092), [ECON-02](../../../DECISIONS.md#ECON-02)
 
 Publication of this note does not change any decision text, status, acceptance claim or implementation state. A public reader cannot verify the withheld original from this note alone.

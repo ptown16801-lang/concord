@@ -39,7 +39,9 @@ owner without adopting them.
 
 An authorized record change identifies precise operative text, status, scope,
 acceptance source/date (or explicit unavailability), rationale, superseded IDs,
-and distinct implementation and verification states.
+and distinct implementation and verification states. In `DECISIONS.md` an entry keeps
+only its status, scope, supersession and operative text; its other fields go in its
+`DECISION-LEDGER.md` record. Retired and unsettled entries move to the ledger in full.
 A proposal remains Proposed until actual acceptance. Use Unresolved for a narrow
 unknown; ordinary delegated engineering choices need no invented owner gate.
 Do not add entries for routine implementation details. An unchanged decision gets

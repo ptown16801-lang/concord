@@ -83,3 +83,16 @@ test('CLI regenerates a missing summary and rejects body drift and missing PR di
   assert.throws(()=>run('disposition',join(root,'event.json')),e=>e.status===1);
  } finally {rmSync(root,{recursive:true,force:true});}
 });
+
+test('splits entries between the slim master and the ledger',()=>{
+ const full=entry('CON-002','Superseded');
+ const slim=(id,sup='None')=>`<a id="${id}"></a>\n### ${id} — Example\n\n- Status: Accepted\n- Scope: Test\n- Supersedes: ${sup}\n\nOperative wording.\n`;
+ const prov=id=>`<a id="${id}"></a>\n### ${id} — Example\n\n- Acceptance: Owner message\n- Acceptance date: 2026-12-17\n- Sources: [S](source.md)\n- Implementation: None\n- Verification: Evidence only\n- Rationale: Example\n`;
+ assert.deepEqual(validate(slim('CON-001','CON-002'),source,undefined,{ledger:prov('CON-001')+full}),[]);
+ assert.match(validate(slim('CON-001'),source,undefined,{ledger:''}).join(),/missing Acceptance/);
+ assert.match(validate(entry(),source,undefined,{ledger:prov('CON-001')}).join(),/belongs in DECISION-LEDGER/);
+ assert.match(validate(slim('CON-001'),source,undefined,{ledger:prov('CON-001')+'- Status: Accepted\n'}).join(),/repeated in DECISION-LEDGER/);
+ assert.match(validate(slim('CON-001')+'[x](#CON-002)',source,undefined,{ledger:prov('CON-001')+full}).join(),/Broken decision reference CON-002/);
+ assert.deepEqual(validate(slim('CON-001')+'[x](DECISION-LEDGER.md#CON-002)',source,undefined,{ledger:prov('CON-001')+full}),[]);
+ assert.match(validate(slim('CON-001'),source,undefined,{ledger:prov('CON-001')+full+full}).join(),/Duplicate ID CON-002/);
+});
