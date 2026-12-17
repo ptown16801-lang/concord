@@ -73,10 +73,12 @@ Deliberate differences from the JavaScript version:
   validation, ``MALFORMED_SOURCE_SNAPSHOT`` for ``assignmentValidation``; in a
   receipt, the receipt's refusal (``INVALID_BALLOT_RECEIPT``,
   ``INVALID_EVIDENCE_ATTESTATION`` or ``INDEPENDENT_REVIEW_REQUIRED``). So is
-  an ``int`` beyond 2**53 - 1 anywhere in a receipt: as everywhere in the
-  port, it stands for an integer JavaScript cannot hold as a number (a
-  ``BigInt``, which its ``canonical`` refuses too); write a ``float`` for a
-  value JavaScript would hold as a double. Nothing is read from such a
+  an ``int`` outside JavaScript's safe-integer range (beyond 2**53 - 1)
+  anywhere in a receipt: as everywhere in the port, it stands for a
+  ``BigInt``, which JavaScript's ``canonical`` refuses too. A value
+  JavaScript would hold as a double is a ``float``; an adapter that reads
+  JSON gets the values JavaScript sees with ``concord.javascript.parse_json``.
+  Nothing is read from such a
   value: JavaScript read a class instance's fields (its ``authoritySources``
   or ``snapshotId``, say), so it could report another check first or cite the
   instance's snapshot ID. JavaScript also accepted two things refused here: an
