@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { resolve, dirname, relative } from 'node:path';
+import { resolve, dirname, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -114,12 +114,19 @@ export function validate(text, sources, root, { allowMissingSummary = false, led
     active.delete(id); visited.add(id);
   }
   for (const id of ids) visit(id);
+  for (const [fileText, file] of [[text, 'DECISIONS.md'], [ledger, ledgerName]]) {
+    const seenAnchors = new Set();
+    for (const [, id] of fileText.matchAll(/<a id="([^"]+)"><\/a>/g)) {
+      if (seenAnchors.has(id)) errors.push(`Duplicate anchor ${id} in ${file}`);
+      seenAnchors.add(id);
+    }
+  }
   // Only master and ledger links are live navigation. Frozen source documents retain their original historical links.
   const homeIds = home => new Set(entries.filter(e => e.home === home).map(e => e.id));
   for (const [fileText, file] of [[text, 'DECISIONS.md'], [ledger, ledgerName]]) for (const [, raw] of fileText.matchAll(/\]\(([^)]+)\)/g)) {
     if (/^https?:\/\//.test(raw)) continue; // no network checks, including private links
     const [path, anchor] = raw.split('#');
-    const target = !path ? file : path.replace(/^\.\//, '');
+    const target = !path ? file : posix.normalize(path);
     if ((target === 'DECISIONS.md' || target === ledgerName) && anchor && /^(CON|ECON|DEC|CONCORD-WF)-/.test(anchor)) {
       const known = target === 'DECISIONS.md' ? homeIds('master') : new Set(parseMaster(ledger).map(e => e.id));
       if (!known.has(anchor)) errors.push(`Broken decision reference ${anchor}`);

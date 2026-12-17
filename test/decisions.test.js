@@ -117,6 +117,8 @@ test('rejects current decisions hidden in the ledger, duplicate or unanchored re
  assert.match(validate(slim('CON-001'),source,undefined,{ledger:half+rest}).join(),/Duplicate ID CON-001/);
  assert.match(validate(slim('CON-001'),source,undefined,{ledger:prov('CON-001',false)}).join(),/missing stable anchor in DECISION-LEDGER/);
  assert.match(validate(slim('CON-001')+'[x](./DECISIONS.md#CON-007)',source,undefined,{ledger:prov('CON-001')}).join(),/Broken decision reference CON-007/);
+ assert.match(validate(slim('CON-001')+'[x](docs/../DECISIONS.md#CON-007)',source,undefined,{ledger:prov('CON-001')}).join(),/Broken decision reference CON-007/);
+ assert.match(validate(slim('CON-001')+'<a id="CON-001"></a>\n',source,undefined,{ledger:prov('CON-001')}).join(),/Duplicate anchor CON-001 in DECISIONS.md/);
  assert.match(validate(slim('CON-001')+'[x](#CONCORD-WF-999)',source,undefined,{ledger:prov('CON-001')}).join(),/Broken decision reference CONCORD-WF-999/);
  assert.notEqual(generateSummary(slim('CON-001'),prov('CON-001')),generateSummary(slim('CON-001'),prov('CON-001').replace('Example\n\n- Acceptance','Example\n\n- Acceptance').replace('Owner message','Owner chat')));
 });
