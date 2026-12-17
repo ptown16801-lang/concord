@@ -38,8 +38,7 @@ as a second definition. Full original DEC wording/scope is not independently rec
 so no unknown DEC identifier is reallocated or silently promoted here.
 
 Existing CONCORD-WF-001 identifies the local role-workflow proposal covered by
-CON-071; CONCORD-WF-002 retains its original ID as the accepted consultation
-instruction below. These are distinct source decisions, not renumbered CON entries.
+CON-071. It is a distinct source decision, not a renumbered CON entry.
 
 
 ## Identity and constitutional foundation
@@ -1019,21 +1018,6 @@ The Research Library app section will not be built ([CON-099](#CON-099)). Its tw
 - Rationale: Make updates traceable without creating a coordination service or claiming divergence impossible.
 
 Designate ptown16801-lang/concord, root DECISIONS.md, integration branch Develo as the sole consolidated decision record. The consolidated register is present on the published default tip identified above; subsequent amendments remain separate changes until integrated. Linear retains approvals/discussion/dependencies/work status; interviews and handoffs remain evidence. Before completing a task that changes an accepted decision, the owner approves the exact entry before it is written; record actual acceptance evidence, supersession and issue/review links, then report IDs and synchronization state. Otherwise report “No decision change.” Use one designated integration writer, expected-base checks and explicit semantic reconciliation; ordinary Git conflicts are insufficient. Summaries are generated navigation with master digest, not policy. Read fresh relevant decisions, local/remote state and pending owner corrections before consequential work.
-
-<a id="CONCORD-WF-002"></a>
-### CONCORD-WF-002 — Consult Linear before large decisions
-
-- Status: Accepted
-- Scope: Material Concord decisions; advisory consultation, not authority transfer
-- Acceptance: Owner instruction retained in source OWNER-LINEAR-CONSULT and under the existing decision ID in local commit 4a44f4f. The original provenance is retained privately.
-- Acceptance date: 2026-09-24
-- Sources: [OWNER-LINEAR-CONSULT](docs/decisions/evidence/OWNER-LINEAR-CONSULT.md), [LOCAL-WORKFLOW-CONTINUATION](docs/decisions/evidence/LOCAL-WORKFLOW-CONTINUATION.md)
-- Supersedes: None
-- Implementation: Recorded operating instruction; no consultation service or enforcement software installed.
-- Verification: Primary user message and pinned local record inspected. This entry is not an actual consultation response.
-- Rationale: Preserve the owner's consultation boundary without transferring reserved human authority or recreating choreography.
-
-The owner instructed: “Don't make any large decisions without consulting @linear”. Consult Linear before making such decisions and retain the actual advice and disposition. A posted request or silence does not establish completed consultation. Human authority, qualifying independence and existing access/spending/execution restrictions continue to apply. The recorded operating interpretation excludes routine implementation and corrections within an accepted contract from repeated consultation; independent authorized work may continue while a material decision awaits advice. This instruction does not adopt the pending role specification or authorize prohibited agents, Linear execution features or cross-project choreography.
 
 <a id="CON-093"></a>
 ### CON-093 — Manual spending approval and included subscription use

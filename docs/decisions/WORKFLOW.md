@@ -48,7 +48,7 @@ Do not add entries for routine implementation details. An unchanged decision get
 New decisions use the next unused CON number; never recycle IDs. Existing ECON, DEC
 and subsystem IDs retain their identities and namespaces, including recovered
 CONCORD-WF-### records. Apply any owner-reserved consultation and acceptance
-requirements, including CONCORD-WF-002, through the route authorized for the
+requirements through the route authorized for the
 current task. A historical instruction does not override a later prohibition or
 authorize private-account access or communication. Outside contributors can
 submit a public proposal without a private task-tracker account; the owner
