@@ -39,7 +39,8 @@ team `JON`; when a check is needed is set in
 ## Authoring and review
 
 Claude builds most bounded, owner-assigned work; Codex builds when the owner
-picks it for its model's strengths (owner, 2026-11-07). State the intended files,
+picks it for its model's strengths (owner, 2026-11-07). Factory Droid may also
+build owner-assigned work (owner, 2026-12-18). State the intended files,
 checks and stopping point before editing. Do not infer permission for provider
 dispatch, disclosure or new services.
 
