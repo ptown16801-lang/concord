@@ -1,0 +1,113 @@
+[
+  {
+    "id": "BALLOT-DISPLAY-ORDER-INVARIANT",
+    "sourceRule": "JON-58/JON-446: the tally depends only on each voter's typed choice (YES, NO or ABSTAIN), never on the order in which the choices were displayed; abstention counts in B.",
+    "initialState": { "poll": "open", "openingRoll": ["synthetic-order-p1", "synthetic-order-p2", "synthetic-order-p3", "synthetic-order-p4"], "eligible": ["synthetic-order-p1", "synthetic-order-p2", "synthetic-order-p3", "synthetic-order-p4"], "acceptedBallots": [] },
+    "schedule": [
+      { "step": 1, "mode": "ordered", "operation": "show each voter the choices in one of the six display orders" },
+      { "step": 2, "mode": "ordered", "operation": "synthetic-order-p1 and synthetic-order-p2 select YES; synthetic-order-p3 selects ABSTAIN; synthetic-order-p4 does not vote" },
+      { "step": 3, "mode": "ordered", "operation": "close poll and tally" }
+    ],
+    "expected": { "status": "DEFINED", "snapshot": { "B": ["synthetic-order-p1", "synthetic-order-p2", "synthetic-order-p3"], "U": ["synthetic-order-p4"], "D": 4 } },
+    "adapterObserves": ["stored ballot records the typed choice, not the screen position", "tally and B/U/D are identical under every display order"],
+    "permutation": {
+      "votes": { "synthetic-order-p1": "YES", "synthetic-order-p2": "YES", "synthetic-order-p3": "ABSTAIN" },
+      "displayOrders": [
+        ["YES", "NO", "ABSTAIN"],
+        ["YES", "ABSTAIN", "NO"],
+        ["NO", "YES", "ABSTAIN"],
+        ["NO", "ABSTAIN", "YES"],
+        ["ABSTAIN", "YES", "NO"],
+        ["ABSTAIN", "NO", "YES"]
+      ],
+      "positionBallots": [
+        { "synthetic-order-p1": 0, "synthetic-order-p2": 0, "synthetic-order-p3": 2 },
+        { "synthetic-order-p1": 0, "synthetic-order-p2": 0, "synthetic-order-p3": 1 },
+        { "synthetic-order-p1": 1, "synthetic-order-p2": 1, "synthetic-order-p3": 2 },
+        { "synthetic-order-p1": 2, "synthetic-order-p2": 2, "synthetic-order-p3": 1 },
+        { "synthetic-order-p1": 1, "synthetic-order-p2": 1, "synthetic-order-p3": 0 },
+        { "synthetic-order-p1": 2, "synthetic-order-p2": 2, "synthetic-order-p3": 0 }
+      ],
+      "eligibleAtClose": ["synthetic-order-p1", "synthetic-order-p2", "synthetic-order-p3", "synthetic-order-p4"],
+      "displayIds": null,
+      "expectedTally": { "YES": 2, "NO": 0, "ABSTAIN": 1 }
+    }
+  },
+  {
+    "id": "BALLOT-DISPLAY-ID-REMAP",
+    "sourceRule": "JON-58/JON-446: displayed voter or choice IDs are presentation only; each ballot is resolved to its canonical identity before B is formed, so the same displayed ID shown for different identities never merges or misattributes ballots.",
+    "initialState": { "poll": "open", "openingRoll": ["synthetic-remap-r1", "synthetic-remap-r2", "synthetic-remap-r3", "synthetic-remap-r4"], "eligible": ["synthetic-remap-r1", "synthetic-remap-r2", "synthetic-remap-r3", "synthetic-remap-r4"], "acceptedBallots": [] },
+    "schedule": [
+      { "step": 1, "mode": "ordered", "operation": "assign displayed IDs d1, d2 and d3 to the three voters, with a different assignment per display order" },
+      { "step": 2, "mode": "ordered", "operation": "synthetic-remap-r1 selects YES; synthetic-remap-r2 and synthetic-remap-r3 select NO; synthetic-remap-r4 does not vote" },
+      { "step": 3, "mode": "ordered", "operation": "resolve displayed IDs to canonical identities, close poll and tally" }
+    ],
+    "expected": { "status": "DEFINED", "snapshot": { "B": ["synthetic-remap-r1", "synthetic-remap-r2", "synthetic-remap-r3"], "U": ["synthetic-remap-r4"], "D": 4 } },
+    "adapterObserves": ["ballots are keyed by canonical identity, never by displayed ID", "B, U and the tally are identical under every display order and ID assignment"],
+    "permutation": {
+      "votes": { "synthetic-remap-r1": "YES", "synthetic-remap-r2": "NO", "synthetic-remap-r3": "NO" },
+      "displayOrders": [
+        ["YES", "NO", "ABSTAIN"],
+        ["YES", "ABSTAIN", "NO"],
+        ["NO", "YES", "ABSTAIN"],
+        ["NO", "ABSTAIN", "YES"],
+        ["ABSTAIN", "YES", "NO"],
+        ["ABSTAIN", "NO", "YES"]
+      ],
+      "positionBallots": [
+        { "d1": 0, "d2": 1, "d3": 1 },
+        { "d1": 2, "d2": 0, "d3": 2 },
+        { "d1": 0, "d2": 0, "d3": 1 },
+        { "d1": 2, "d2": 0, "d3": 0 },
+        { "d1": 2, "d2": 1, "d3": 2 },
+        { "d1": 1, "d2": 1, "d3": 2 }
+      ],
+      "eligibleAtClose": ["synthetic-remap-r1", "synthetic-remap-r2", "synthetic-remap-r3", "synthetic-remap-r4"],
+      "displayIds": [
+        { "d1": "synthetic-remap-r1", "d2": "synthetic-remap-r2", "d3": "synthetic-remap-r3" },
+        { "d1": "synthetic-remap-r3", "d2": "synthetic-remap-r1", "d3": "synthetic-remap-r2" },
+        { "d1": "synthetic-remap-r2", "d2": "synthetic-remap-r3", "d3": "synthetic-remap-r1" },
+        { "d1": "synthetic-remap-r1", "d2": "synthetic-remap-r2", "d3": "synthetic-remap-r3" },
+        { "d1": "synthetic-remap-r3", "d2": "synthetic-remap-r1", "d3": "synthetic-remap-r2" },
+        { "d1": "synthetic-remap-r2", "d2": "synthetic-remap-r3", "d3": "synthetic-remap-r1" }
+      ],
+      "expectedTally": { "YES": 1, "NO": 2, "ABSTAIN": 0 }
+    }
+  },
+  {
+    "id": "BALLOT-DISPLAY-ELIGIBILITY-CHANGE",
+    "sourceRule": "JON-58/JON-446: with a pre-ballot disqualification and a restoration before close, U reflects eligibility at close and the tally still depends only on typed choices, not display order.",
+    "initialState": { "poll": "open", "openingRoll": ["synthetic-elig-disqualified", "synthetic-elig-restored", "synthetic-elig-still-eligible", "synthetic-elig-voter-1", "synthetic-elig-voter-2", "synthetic-elig-voter-3"], "eligible": ["synthetic-elig-disqualified", "synthetic-elig-still-eligible", "synthetic-elig-voter-1", "synthetic-elig-voter-2", "synthetic-elig-voter-3"], "acceptedBallots": [] },
+    "schedule": [
+      { "step": 1, "mode": "ordered", "operation": "disqualify synthetic-elig-disqualified before any ballot" },
+      { "step": 2, "mode": "ordered", "operation": "show each voter the choices in one of the six display orders" },
+      { "step": 3, "mode": "ordered", "operation": "synthetic-elig-voter-1 selects NO; synthetic-elig-voter-2 and synthetic-elig-voter-3 select ABSTAIN" },
+      { "step": 4, "mode": "ordered", "operation": "apply permitted franchise restoration to synthetic-elig-restored before close" },
+      { "step": 5, "mode": "ordered", "operation": "close poll and tally" }
+    ],
+    "expected": { "status": "DEFINED", "snapshot": { "B": ["synthetic-elig-voter-1", "synthetic-elig-voter-2", "synthetic-elig-voter-3"], "U": ["synthetic-elig-restored", "synthetic-elig-still-eligible"], "D": 5 } },
+    "adapterObserves": ["disqualified nonvoter is absent from U and restored nonvoter is in U", "tally and B/U/D are identical under every display order"],
+    "permutation": {
+      "votes": { "synthetic-elig-voter-1": "NO", "synthetic-elig-voter-2": "ABSTAIN", "synthetic-elig-voter-3": "ABSTAIN" },
+      "displayOrders": [
+        ["YES", "NO", "ABSTAIN"],
+        ["YES", "ABSTAIN", "NO"],
+        ["NO", "YES", "ABSTAIN"],
+        ["NO", "ABSTAIN", "YES"],
+        ["ABSTAIN", "YES", "NO"],
+        ["ABSTAIN", "NO", "YES"]
+      ],
+      "positionBallots": [
+        { "synthetic-elig-voter-1": 1, "synthetic-elig-voter-2": 2, "synthetic-elig-voter-3": 2 },
+        { "synthetic-elig-voter-1": 2, "synthetic-elig-voter-2": 1, "synthetic-elig-voter-3": 1 },
+        { "synthetic-elig-voter-1": 0, "synthetic-elig-voter-2": 2, "synthetic-elig-voter-3": 2 },
+        { "synthetic-elig-voter-1": 0, "synthetic-elig-voter-2": 1, "synthetic-elig-voter-3": 1 },
+        { "synthetic-elig-voter-1": 2, "synthetic-elig-voter-2": 0, "synthetic-elig-voter-3": 0 },
+        { "synthetic-elig-voter-1": 1, "synthetic-elig-voter-2": 0, "synthetic-elig-voter-3": 0 }
+      ],
+      "eligibleAtClose": ["synthetic-elig-restored", "synthetic-elig-still-eligible", "synthetic-elig-voter-1", "synthetic-elig-voter-2", "synthetic-elig-voter-3"],
+      "displayIds": null,
+      "expectedTally": { "YES": 0, "NO": 1, "ABSTAIN": 2 }
+    }
+  }
+]
