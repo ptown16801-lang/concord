@@ -19,6 +19,9 @@ function requiredString(value, name) {
   if (typeof value !== "string" || value.trim() === "") {
     throw new TypeError(`${name} must be a non-empty string`);
   }
+  if (value.includes("\u0000")) {
+    throw new TypeError(`${name} must not contain a NUL character`);
+  }
   return value;
 }
 
