@@ -120,3 +120,9 @@ The counts above describe the December 1 snapshot. The [memory and voting study]
 The public run report summarizes the steps and limits and retains the material findings. It omits local operations, private coordination and account details. Its original SHA-256 is e4f61d40c2ce6f5627d5eed02f081a50f2cd1b13fd1b39fb210382ab71d620dc and its publication SHA-256 is 125ed7a4680840e66674e1c73b8172947f68c0c2e49dfb335290cd7789a55ef9. Drafts, logs, scripts and inputs remain outside this update. The source revision identifies provenance only. The published files can be read without access to that repository.
 
 The incremental check reused the original publication script’s exclusions, replacements and credential and privacy checks on an explicit list of files. The full December 1 export was not regenerated. Publication does not establish acceptance of any recommendation.
+
+## Implementation index · 21 December 2026
+
+The [implementation research guide](rounds/synthesis-all-rounds/working-government/README.md) and its six companion documents are sanitized derivatives of private research revision 8841959c596076c72e7e37d6c533864463d8fdeb. The guide reorganizes the requirements, architecture assessment, ballot proposal and two research maps around public sources. It replaces private references with published decision, code and report links. It summarizes the synthetic examples and unresolved review limits.
+
+The original inventory, work tracker, issue text, handoffs, raw responses, prototype files, third-party inputs and private paths remain outside this publication. The comparison topics are navigation aids. The full later comparison reports and review records are outside this update. No decision change.

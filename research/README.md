@@ -4,6 +4,10 @@ Research only. Nothing here is adopted or decided. App code must not depend on i
 
 This folder publishes the reports, reviews and syntheses of Concord's research rounds (owner decision, 2026-12-01, recorded in [AGENTS.md](../AGENTS.md)). The work was done in the owner's private research folder and is mirrored here from that folder's committed state; [PUBLICATION-RECORD.md](PUBLICATION-RECORD.md) names the commit, what was copied, what was sanitised and what was held back. Research decides nothing: an outside approach does not become Concord architecture because it was published ([CON-066](../DECISIONS.md#CON-066)), and changes to Concord go through the decision register.
 
+## Implementation research
+
+[Implementation plan](rounds/synthesis-all-rounds/working-government/plan.md) · [From Concord research to a working government](rounds/synthesis-all-rounds/working-government/README.md) links the existing studies to proposed requirements, a ballot experiment, the architecture comparison and the public mechanism index.
+
 ## Cross-round syntheses
 
 | Topic | Evidence | Application to Concord | Implementation analysis | Checks and limits |
