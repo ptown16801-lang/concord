@@ -8,7 +8,7 @@ The Galaxy S26 produced three correct short proposals. The desktop [Python AGT a
 
 The S26 ran Qwen3.5 4B locally over USB using an offline llama.cpp server, one slot, an 8,192-token context, four threads and thinking disabled. The runner requested HTP0. Hardware placement was not independently profiled. The host used [the tested Python implementation](https://github.com/ptown16801-lang/concord/tree/dbcab3d194f5c733f30f0f939c27e15c2616ed73), AGT core 4.1.0 and PyYAML 6.0.4. Each trial used fixed synthetic inputs. No real identities, admissions or database effects were involved.
 
-The direct profile used temperature 1.0, top-p 1, top-k 40, min-p 0, presence penalty 2, repetition penalty 1 and frequency penalty 0. Only the temperature changed for the matched long-record comparison. The prompts and expected responses were fixed before inference. Each case ran once per reported setting with no retry.
+The direct profile used temperature 1.0, top-p 1, top-k 40, min-p 0, presence penalty 2, repetition penalty 1 and frequency penalty 0. Only the temperature changed for the matched long-record explanation comparison. The prompts and expected responses were fixed before inference. Each planned presentation ran at most once per reported setting. No rejected response was retried.
 
 ## Three proposals
 
@@ -39,8 +39,37 @@ Only J6 passed fully at either setting. Lowering temperature yielded 17/24 corre
 
 Two further controls used different minima of 12 supporters and 4 groups. Both returned all five correct fields. Neither passed explanation review. The first explained the accepted ballot but omitted membership and both numeric tests. The second incorrectly treated the motion thresholds as conditions for party re-entry. **No identity relay was attempted.** The two controls took 26.64 seconds including startup, review and shutdown. The maximum sampled battery temperature across the new long cases and controls was 95.4°F. Both shutdowns were confirmed.
 
+## Follow-up batches with host verification
+
+The host compared each named count and every numbered membership event with the frozen source before deriving either outcome. A wrong value withheld the result. Invalid structure or a privacy warning stopped the batch. The threshold pair remained 23 supporters and 7 groups. This tested extraction separately from explanation quality.
+
+On the four previous development records at temperature 1.0, D8 and W5 verified. F3 returned the right event values as bare pairs instead of objects with named fields. The host rejected it and left J6 unattempted. Shutdown output and the independent process check indicated the server had stopped. The interrupted runner retained an unconfirmed shutdown label.
+
+A new set used four 108-line records with misleading minutes. The table shows accepted extractions. Each pair used the same seed and facts with the official lines in reverse order on the second presentation.
+
+| Record and seed | Supporters and groups | Latest action | Numeric example, original / reversed | Type placeholders, original / reversed |
+|---|---|---|---|---|
+| Q1 / 92131 | 23 and 7 | Leave | Pass / pass | Pass / pass |
+| Q2 / 92132 | 22 and 8 | Rejoin | Pass / pass | Pass / blocked |
+| Q3 / 92133 | 27 and 6 | Leave | Pass / wrong counts | Pass / unattempted |
+| Q4 / 92134 | 19 and 4 | Join | Pass / missing events | Pass / unattempted |
+
+- With numeric examples, six of eight responses verified. The reversed Q3 used the example’s counts. The reversed Q4 omitted the event list. Only two of four pairs verified in both orders.
+- With type placeholders on the same development cases, five of six attempts verified. A temperature check stopped the reversed group before inference. After cooling, only unsent cases were started. The second reversed response triggered the fragment guard. The fragment occurred inside the word “membership” with no full marker detected. The response independently failed because the supporter count was an object. The remaining two cases were left unattempted. Shutdown and server absence were verified.
+- Across both formats, prompts used 2,371–2,403 of 8,192 tokens, including template overhead. The longest left 4,245 tokens after the 1,536-token response reserve and eight-token margin. Each reordered pair used the same number of input tokens. The longest raw message text was 9,800 UTF-8 bytes. These failures occurred well within the configured window.
+
+The results do not identify a winning prompt or establish a causal explanation for the order sensitivity. When authoritative fields are already structured, read them directly on the host. For a further model test, require references to the source records and verify them before accepting extracted facts. Keep explanation qualification and access authorization separate.
+
+## Compact host results
+
+A local reader selected the official counts and highest numbered membership event, computed both outcomes independently and emitted only their named fields and an explanation request. It reproduced the expected results for 20 saved presentations of eight distinct synthetic records. This requires authoritative, typed input. A label in free text does not establish authenticity.
+
+The compact request used 259–261 UTF-8 bytes before chat formatting, down from 9,222–9,800 bytes. Eight actual S26 requests used 83–84 tokens each with template overhead. The task changed from extracting facts and deciding outcomes to explaining host-supplied outcomes. It used the direct profile, free text and a 144-token reply limit.
+
+All eight responses completed. None consistently supplied both numeric comparisons, the correct joint result and the latest event number, action and resulting membership. Even with the correct outcomes supplied, replies sometimes conflated membership and vote approval. The host should render authoritative explanations from the recorded values. Model summaries may be checked separately and must never change a result.
+
 ## Interpretation and next experiment
 
-These results support testing a split between fact extraction and host enforcement. They cannot establish a speed advantage, general model accuracy, or a safe identity relay. Compare named-field extraction with direct explanation on the same records, then use fresh cases. Check each value against its named source, reject swaps and fabrications, and withhold outcomes on incomplete evidence. Score coverage, exact fields, explanation fidelity, disclosure and time separately.
+These results support testing a split between fact extraction and host enforcement. They cannot establish a speed advantage, general model accuracy, or a safe identity relay. The follow-up compared extraction with direct explanation on development records. Check each value against its named source, reject swaps and fabrications, and withhold outcomes on incomplete evidence. Score coverage, exact fields, explanation fidelity, disclosure and time separately.
 
 This report summarizes private run records. It omits raw prompts, replies and device-specific information. The tables provide inputs for checking the decisions and scoring. Exact model-output reproduction requires the original records.
