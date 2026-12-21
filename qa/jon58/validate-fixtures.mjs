@@ -35,6 +35,16 @@ for (const file of manifest.files) {
   for (const fixture of parsed) cases.push({ file, fixture });
 }
 
+const permutationCases = ['BALLOT-DISPLAY-ORDER-INVARIANT', 'BALLOT-DISPLAY-ID-REMAP', 'BALLOT-DISPLAY-ELIGIBILITY-CHANGE'];
+for (const id of permutationCases) {
+  const entry = cases.find((candidate) => candidate.fixture.id === id);
+  assert.ok(entry, `required permutation case ${id} is missing`);
+  assert.equal(entry.file, 'display-permutations.json', `required permutation case ${id} must be in display-permutations.json`);
+  assert.ok(isPlainObject(entry.fixture.permutation), `required permutation case ${id} must have permutation data`);
+}
+const remapCase = cases.find((candidate) => candidate.fixture.id === 'BALLOT-DISPLAY-ID-REMAP').fixture;
+assert.ok(Array.isArray(remapCase.permutation.displayIds), 'required permutation case BALLOT-DISPLAY-ID-REMAP must keep its displayIds maps');
+
 const ids = new Set();
 for (const { file, fixture } of cases) {
   const label = `${file}:${fixture.id ?? '<missing-id>'}`;
