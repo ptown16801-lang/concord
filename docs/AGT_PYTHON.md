@@ -41,3 +41,5 @@ The adapter limits policy text to 65,536 UTF-8 bytes and 1–100 unique rules. I
 ## Comparison on 2026-12-21
 
 The Python adapter using AGT core 4.1.0 agreed with JavaScript SDK 5.0.0 on all 702 decisions in the 33 applicable synthetic scenarios from the December comparison. Python completed 366 engine evaluations, allowing 21 and denying 345. Validation rejected the other 336 requests before evaluation. The comparison used the JavaScript SDK directly and checked the saved decisions. It did not exercise the full signed admission path. The historical input set is separate from the [repository tests](../tests/governance/test_agt_policy.py). [Test coverage by contract](../tests/PORT_MAP.csv) records the remaining gaps.
+
+See [S26 proposals and Python policy checks](AGT_S26_RESULTS.md) for the synthetic phone trial and its limits.
