@@ -5,6 +5,8 @@ Concord-owned controls. It is tracked under **Concord**, parent
 [JON-138](https://linear.app/jons-garage/issue/JON-138), with the existing
 JON-130–135 work packages. It is not a separate project or a production deployment.
 
+See [Python AGT policy checks](AGT_PYTHON.md) for the Python adapter and synthetic grant example.
+
 ## Run
 
 Node.js 22.5 or newer and the existing npm dependencies are required.

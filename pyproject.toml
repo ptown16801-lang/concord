@@ -5,3 +5,6 @@ description = "Concord application code (CON-100). No runnable application yet."
 requires-python = ">=3.12"
 # PyNaCl (Ed25519 signatures for the impeachment service) is the first outside dependency (owner, 2026-12-17).
 dependencies = ["pynacl==1.6.2"]
+
+[project.optional-dependencies]
+agt = ["agent-governance-toolkit-core==4.1.0", "PyYAML==6.0.4"]
