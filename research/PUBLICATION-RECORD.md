@@ -113,3 +113,10 @@ JSONL files (claims and verification flags) whose `quote` fields exceed fifteen 
 
 Credential patterns and private markers (`SECRET_PATTERNS`, `PRIVATE_RE` in the build script) over every text file under `research/` except `jon127/` and this record: 0 hits.
 
+## Additional publication · 21 December 2026
+
+The counts above describe the December 1 snapshot. The [memory and voting study](rounds/synthesis-all-rounds/memory/RUN-REPORT.md) adds ten files. The three corrected studies and their six checks and rechecks match private research revision 596bec20e6abac4d79e1a739a5aec4d081a33f52 byte for byte. The four minor qualifications in the rechecks remain visible. The corresponding ten checks-on-power files already matched the earlier source and were left in place.
+
+The public run report summarizes the steps and limits and retains the material findings. It omits local operations, private coordination and account details. Its original SHA-256 is e4f61d40c2ce6f5627d5eed02f081a50f2cd1b13fd1b39fb210382ab71d620dc and its publication SHA-256 is 125ed7a4680840e66674e1c73b8172947f68c0c2e49dfb335290cd7789a55ef9. Drafts, logs, scripts and inputs remain outside this update. The source revision identifies provenance only. The published files can be read without access to that repository.
+
+The incremental check reused the original publication script’s exclusions, replacements and credential and privacy checks on an explicit list of files. The full December 1 export was not regenerated. Publication does not establish acceptance of any recommendation.

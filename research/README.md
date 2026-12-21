@@ -4,6 +4,15 @@ Research only. Nothing here is adopted or decided. App code must not depend on i
 
 This folder publishes the reports, reviews and syntheses of Concord's research rounds (owner decision, 2026-12-01, recorded in [AGENTS.md](../AGENTS.md)). The work was done in the owner's private research folder and is mirrored here from that folder's committed state; [PUBLICATION-RECORD.md](PUBLICATION-RECORD.md) names the commit, what was copied, what was sanitised and what was held back. Research decides nothing: an outside approach does not become Concord architecture because it was published ([CON-066](../DECISIONS.md#CON-066)), and changes to Concord go through the decision register.
 
+## Cross-round syntheses
+
+| Topic | Evidence | Application to Concord | Implementation analysis | Checks and limits |
+|---|---|---|---|---|
+| Checks on power | [A · Evidence](rounds/synthesis-all-rounds/checks-on-power/A-evidence.md) | [B · Design options](rounds/synthesis-all-rounds/checks-on-power/B-concord-use.md) | [C · Build analysis](rounds/synthesis-all-rounds/checks-on-power/C-build.md) | [Report](rounds/synthesis-all-rounds/checks-on-power/RUN-REPORT.md) · [A](rounds/synthesis-all-rounds/checks-on-power/A-recheck.md) · [B](rounds/synthesis-all-rounds/checks-on-power/B-recheck.md) · [C](rounds/synthesis-all-rounds/checks-on-power/C-recheck.md) |
+| Memory and voting | [A · Evidence](rounds/synthesis-all-rounds/memory/A-evidence.md) | [B · Design options](rounds/synthesis-all-rounds/memory/B-concord-use.md) | [C · Build analysis](rounds/synthesis-all-rounds/memory/C-build.md) | [Report](rounds/synthesis-all-rounds/memory/RUN-REPORT.md) · [A](rounds/synthesis-all-rounds/memory/A-recheck.md) · [B](rounds/synthesis-all-rounds/memory/B-recheck.md) · [C](rounds/synthesis-all-rounds/memory/C-recheck.md) |
+
+The topics use historical snapshots. Their recommendations are research proposals. For later corrections, see the [Round 3 recheck](rounds/code-review-round-3/recheck-2026-12-01/XV-RECHECK.md) and [NomicLaw reconciliation, revision 2](reviews/NOMICLAW-GEE-RECONCILE-2026-11-24.md). For other experiments see the [project research guide](../docs/RESEARCH.md) and [scheduler comparison](jon127/REPORT.md).
+
 ## What is here
 
 | Path | Holds |
@@ -13,7 +22,7 @@ This folder publishes the reports, reviews and syntheses of Concord's research r
 | `rounds/round-4-human-vs-agent/` | The round 4 reading list for the human-versus-agent question. Round 1's write-up is not in this repository. |
 | `rounds/round-5-library-reading/`, `rounds/round-6-library-reading/` | 87 and 154 library papers read: notes and claims per paper (`run/notes/`), block reports, verification (`run/verify/`), `run/RUN-REPORT.md`, `run/STATUS.csv`. |
 | `rounds/code-review-round-5/`, `rounds/code-review-round-7/` | Code reviews of 4 and 19 papers whose repositories or in-paper listings were held (`run/repos/`, `run/verify/`, `run/RUN-REPORT.md`, `run/STATUS.csv`). |
-| `rounds/synthesis-all-rounds/` | Synthesis across the rounds, one topic per folder. `checks-on-power/` holds the first topic: A (combined evidence), B (what Concord can use), C (build synthesis), each with its check and re-check, and `RUN-REPORT.md`. |
+| `rounds/synthesis-all-rounds/` | Synthesis across the rounds, one topic per folder. See also the memory and voting study above. `checks-on-power/` holds the first topic: A (combined evidence), B (what Concord can use), C (build synthesis), each with its check and re-check, and `RUN-REPORT.md`. |
 | `reviews/` | Assessments of the research itself: the round 3 gaps, the independent check of the round 3 synthesis, the library gap assessment, the NomicLaw statistics reconciliation, the Emergence anchor case. Round 6's `checks/PILOT-CROSSCHECK-2026-11-28.md` compares an independent check of the pilot notes with Codex's. |
 | `REGISTER.csv` | The source register, one row per work keyed by GOV number: bibliographic columns, plus where Concord read or cited each work. |
 | `CODE-SOURCES.md` | Where the reviewed code lives, at the versions that were read. |
