@@ -251,6 +251,33 @@ test('SQLite history rejects update, delete, key replacement and rowid replaceme
   assert.throws(() => db.exec("INSERT OR REPLACE INTO impeachment_events VALUES ('case:case',1,'{}')"));
   assert.throws(() => db.exec("INSERT OR REPLACE INTO impeachment_events(rowid,stream,version,body) VALUES (1,'else',5,'{}')"));
 });
+test('impeachment store accepts only durable ordinary file names before opening SQLite', () => {
+  for (const filename of [':memory:', 'file:authority.sqlite', 'file::memory:?cache=shared']) {
+    assert.throws(() => new ImpeachmentStore(filename), { code: 'DURABLE_STORE_REQUIRED' });
+  }
+  for (const filename of ['', ' x', null, 5, 'a\nb']) {
+    assert.throws(() => new ImpeachmentStore(filename), { code: 'INVALID_IDENTIFIER' });
+  }
+
+  const directory = mkdtempSync(join(tmpdir(), 'impeachment-store-'));
+  try {
+    const filename = join(directory, 'authority.sqlite');
+    const first = new ImpeachmentStore(filename);
+    try {
+      first.transact({ stream: 's', commandId: 'c', expectedVersion: 0 }, { id: 'clerk' }, () => [{ type: 'A' }]);
+    } finally {
+      first.close();
+    }
+    const reopened = new ImpeachmentStore(filename);
+    try {
+      assert.deepEqual(reopened.load('s').map(({ type }) => type), ['A']);
+    } finally {
+      reopened.close();
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
 test('frozen threshold survives abstentions/absence; conviction separately requires proof', async t => {
   const f = fixture(t, snapshot(8)); await f.run('OPEN', { accusedId: 'accused' }); await f.empanel(); await f.run('CLOSE_STAGE'); await f.empanel('trial');
   f.evidence.assess = state => ({ caseId: state.caseId, panelDigest: digest(state.panels.TRIAL), standard: 'CLEAR_AND_CONVINCING', satisfied: false, sourceEventId: 'proof:negative' });

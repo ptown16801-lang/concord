@@ -6,7 +6,7 @@ export class ImpeachmentStore {
   #db;
   constructor(filename) {
     requireId(filename);
-    if (filename === ':memory:') fail('DURABLE_STORE_REQUIRED');
+    if (filename === ':memory:' || filename.startsWith('file:')) fail('DURABLE_STORE_REQUIRED');
     this.#db = new DatabaseSync(filename);
     this.#db.exec(`PRAGMA busy_timeout=5000; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON;
       CREATE TABLE IF NOT EXISTS impeachment_events (
