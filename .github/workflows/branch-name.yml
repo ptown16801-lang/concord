@@ -25,9 +25,8 @@ jobs:
           if printf '%s' "$name" | grep -Eq '^[a-z]+-[a-z]+-[0-9a-f]{6}$' \
              && printf '%s' "$name" | grep -Eq '[0-9][0-9a-f]*$'; then
             echo "::error::Branch '$HEAD_REF' is an auto-generated placeholder name (adjective-surname-hex)."
-            echo "Rename the branch to describe the work, ideally with its Linear issue id,"
-            echo "e.g. claude/jon-375-block-merged-branch-reuse."
-            echo "In Linear, press Cmd/Ctrl+Shift+. on the issue to copy a ready-made branch name."
+            echo "Use a descriptive branch without the issue ID, e.g. fix/block-merged-branch-reuse."
+            echo "For Linear, put 'Refs <issue ID>' once in the PR description."
             exit 1
           fi
           echo "Branch name '$HEAD_REF' is OK."
