@@ -30,6 +30,17 @@ function fill(registry, count) {
   }
 }
 
+function terminal(id = "p1", overrides = {}) {
+  return {
+    id,
+    reason: "death",
+    actorId: "registrar",
+    authorityReference: "death:1",
+    occurredAt: at,
+    ...overrides,
+  };
+}
+
 test("lawful creation at 299 succeeds and creation at 300 fails atomically", () => {
   const registry = new PopulationRegistry();
   fill(registry, POPULATION_CEILING - 1);
@@ -166,4 +177,55 @@ test("JON-315 population IDs and attribution use the same control-character poli
       assert.equal(registry.getIdentity("p1").living, true);
     }
   } finally { registry.close(); }
+});
+
+test("required registry text refuses NUL while details and Unicode round-trip", () => {
+  const registry = new PopulationRegistry();
+  try {
+    assert.throws(
+      () => registry.createIdentity(creation("nul-class", { identityClass: "ordinary\u0000investigator" })),
+      { name: "TypeError", message: /identityClass.*NUL/ },
+    );
+    assert.equal(registry.getIdentity("nul-class"), null);
+    assert.deepEqual(registry.getEvents("nul-class"), []);
+
+    registry.createIdentity(creation("nul-class"));
+    assert.deepEqual(
+      registry.getEvents("nul-class").map(({ eventType }) => eventType),
+      ["created"],
+    );
+
+    assert.throws(
+      () => registry.markTerminal(terminal("nul-class", { reason: "death\u0000confirmed" })),
+      { name: "TypeError", message: /reason.*NUL/ },
+    );
+    assert.equal(registry.getIdentity("nul-class").living, true);
+    assert.deepEqual(
+      registry.getEvents("nul-class").map(({ eventType }) => eventType),
+      ["created"],
+    );
+
+    const transitioned = registry.markTerminal(terminal("nul-class", {
+      occurredAt: "2026-09-16T13:00:00.000Z",
+    }));
+    assert.equal(transitioned.living, false);
+    assert.deepEqual(
+      registry.getEvents("nul-class").map(({ eventType }) => eventType),
+      ["created", "terminal"],
+    );
+
+    registry.createIdentity(creation("details-nul", { details: { note: "a\u0000b" } }));
+    assert.deepEqual(registry.getEvents("details-nul")[0].details, { note: "a\u0000b" });
+
+    registry.createIdentity(creation("unicode-text", {
+      identityClass: "ordínary",
+      details: { note: "café", list: ["naïve"] },
+    }));
+    registry.markTerminal(terminal("unicode-text", { reason: "déath" }));
+    assert.equal(registry.getIdentity("unicode-text").identityClass, "ordínary");
+    assert.equal(registry.getIdentity("unicode-text").terminalReason, "déath");
+    assert.deepEqual(registry.getEvents("unicode-text")[0].details, { note: "café", list: ["naïve"] });
+  } finally {
+    registry.close();
+  }
 });
