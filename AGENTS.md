@@ -6,6 +6,9 @@ Historical prompts, source snapshots and review packets record earlier work; the
 do not authorize new actions.
 Anything in `research/`, or in a Linear issue labelled Research, is research: it decides nothing.
 
+Before proposing or implementing work, trace the applicable Linear issue through the research map, prior code, audits and tests.
+Reproduce existing evidence and identify the remaining gap. Repeat after compaction.
+
 ## Owner approval required for AGENTS.md changes
 
 No agent may make any change to `AGENTS.md` without the owner's explicit prior
