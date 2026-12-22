@@ -12,11 +12,13 @@ npm run check
 npm test
 ```
 
-The [development guide](docs/DEVELOPMENT.md) explains local startup and the repository layout. Preserve existing edits and make a focused branch from the intended base. Name the branch for the work, ideally with its Linear issue id (for example `claude/jon-375-block-merged-branch-reuse`); CI rejects auto-generated placeholder names and any branch name already used by a merged pull request, so start a new branch for new work. Avoid unrelated formatting, generated data, private records, and credentials.
+The [development guide](docs/DEVELOPMENT.md) explains local startup and the repository layout. Preserve existing edits and make a focused branch from the intended base. Start a new branch for new work. CI rejects auto-generated placeholder names and branch names already used by merged pull requests. Avoid unrelated formatting, generated data, private records, and credentials.
 
 Choose checks appropriate to the change. Runtime changes need syntax checks and relevant tests; changes spanning components need the full suite. Documentation changes need source and link checks. Decision tooling additionally uses `npm run decisions:generate`, `npm run decisions:check`, and `npm run decisions:test`. Do not edit `CURRENT_DECISIONS.md` by hand.
 
 ## Describe a pull request
+
+For new work linked to Linear, use a descriptive branch and PR title without the issue ID. Put `Refs <issue ID>` once in the PR description, replacing the placeholder with the actual ID. Avoid repeating the link in commits or using closing keywords. The owner accepts the work separately.
 
 Explain the concrete problem, resulting behavior, scope, checks actually run, and remaining limitations. Link to repository documentation, exact public code, or public technical references so a reviewer can understand the change without a private account. Keep internal task records and account-specific setup out of public descriptions.
 

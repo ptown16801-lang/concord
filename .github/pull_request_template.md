@@ -1,5 +1,7 @@
 Describe the concrete problem, resulting behavior and scope.
 
+<!-- For new Linear work, omit the issue ID from the branch, title and commits. Put Refs <issue ID> once below, using the actual ID. The owner accepts the work separately. -->
+
 Replace the following line with exactly one disposition, using actual IDs if updated:
 Decision impact: <No decision change OR Updated CON-001, ECON-02>
 
