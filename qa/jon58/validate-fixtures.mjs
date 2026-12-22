@@ -35,6 +35,16 @@ for (const file of manifest.files) {
   for (const fixture of parsed) cases.push({ file, fixture });
 }
 
+const permutationCases = ['BALLOT-DISPLAY-ORDER-INVARIANT', 'BALLOT-DISPLAY-ID-REMAP', 'BALLOT-DISPLAY-ELIGIBILITY-CHANGE'];
+for (const id of permutationCases) {
+  const entry = cases.find((candidate) => candidate.fixture.id === id);
+  assert.ok(entry, `required permutation case ${id} is missing`);
+  assert.equal(entry.file, 'display-permutations.json', `required permutation case ${id} must be in display-permutations.json`);
+  assert.ok(isPlainObject(entry.fixture.permutation), `required permutation case ${id} must have permutation data`);
+}
+const remapCase = cases.find((candidate) => candidate.fixture.id === 'BALLOT-DISPLAY-ID-REMAP').fixture;
+assert.ok(Array.isArray(remapCase.permutation.displayIds), 'required permutation case BALLOT-DISPLAY-ID-REMAP must keep its displayIds maps');
+
 const ids = new Set();
 for (const { file, fixture } of cases) {
   const label = `${file}:${fixture.id ?? '<missing-id>'}`;
@@ -66,13 +76,14 @@ for (const { file, fixture } of cases) {
   }
 
   if (fixture.expected.snapshot) validateSnapshot(fixture, label);
+  if (fixture.permutation !== undefined) validatePermutation(fixture, label);
   for (const vector of fixture.expected.thresholdVectors ?? []) {
     validateThreshold(vector, label);
     thresholdCount += 1;
   }
 }
 
-assert.equal(cases.length, 19, 'fixture count changed; review coverage and update this assertion intentionally');
+assert.equal(cases.length, 22, 'fixture count changed; review coverage and update this assertion intentionally');
 assert.equal(thresholdCount, 13, 'threshold vector count changed; review exact arithmetic coverage intentionally');
 
 console.log(`PASS ${manifest.fixturePack}@${manifest.version}`);
@@ -119,6 +130,89 @@ function validateThreshold(vector, label) {
     assert.fail(`${label}:${vector.name} has an unknown threshold kind`);
   }
   assert.equal(actual, vector.passes, `${label}:${vector.name} exact result differs`);
+}
+
+function validatePermutation(fixture, label) {
+  const p = fixture.permutation;
+  const choices = ['YES', 'NO', 'ABSTAIN'];
+  assert.ok(isPlainObject(p), `${label} permutation must be an object`);
+  assert.match(fixture.sourceRule, /JON-446/, `${label} permutation case must name JON-446`);
+  const openingRoll = fixture.initialState.openingRoll;
+  assert.ok(Array.isArray(openingRoll), `${label} permutation case needs an opening roll`);
+
+  assert.ok(Array.isArray(p.displayOrders) && p.displayOrders.length === 6, `${label} needs exactly six display orders`);
+  for (const order of p.displayOrders) {
+    assert.ok(Array.isArray(order), `${label} display order must be an array`);
+    assert.deepEqual([...order].sort(), [...choices].sort(), `${label} display order must be a permutation of YES, NO, ABSTAIN`);
+  }
+  assert.equal(new Set(p.displayOrders.map((order) => order.join(','))).size, 6, `${label} display orders must be distinct`);
+
+  assert.ok(isPlainObject(p.votes) && Object.keys(p.votes).length > 0, `${label} needs typed votes`);
+  for (const [identity, choice] of Object.entries(p.votes)) {
+    assert.ok(openingRoll.includes(identity), `${label} voter ${identity} must be in the opening roll`);
+    assert.ok(choices.includes(choice), `${label} voter ${identity} has an invalid choice`);
+  }
+
+  const hasDisplayIds = p.displayIds !== null && p.displayIds !== undefined;
+  if (hasDisplayIds) {
+    assert.ok(
+      Array.isArray(p.displayIds) && p.displayIds.length === p.displayOrders.length,
+      `${label} displayIds needs one map per display order`,
+    );
+    const displayed = new Set(p.displayIds.flatMap((map) => Object.keys(map)));
+    const remapped = [...displayed].some(
+      (id) => new Set(p.displayIds.map((map) => map[id]).filter((value) => value !== undefined)).size > 1,
+    );
+    assert.ok(remapped, `${label} at least two orders must map one displayed ID to different identities`);
+    const { B, U } = fixture.expected.snapshot;
+    assert.ok([...B, ...U].every((identity) => !displayed.has(identity)), `${label} displayed IDs must not appear in B or U`);
+  }
+
+  assert.ok(
+    Array.isArray(p.positionBallots) && p.positionBallots.length === p.displayOrders.length,
+    `${label} needs one position ballot map per display order`,
+  );
+  const rawCounts = new Set();
+  p.displayOrders.forEach((order, index) => {
+    const ballot = p.positionBallots[index];
+    const orderLabel = `${label} order ${index}`;
+    assert.ok(isPlainObject(ballot), `${orderLabel} position ballot must be an object`);
+    const idMap = hasDisplayIds ? p.displayIds[index] : null;
+    if (idMap) {
+      assert.ok(isPlainObject(idMap), `${orderLabel} displayIds entry must be an object`);
+      assert.deepEqual(Object.keys(idMap).sort(), Object.keys(ballot).sort(), `${orderLabel} every displayed ID needs a mapping`);
+      assert.equal(new Set(Object.values(idMap)).size, Object.keys(idMap).length, `${orderLabel} displayed IDs must map to distinct identities`);
+    }
+    const counts = [0, 0, 0];
+    const decoded = {};
+    for (const [key, position] of Object.entries(ballot)) {
+      assert.ok(Number.isInteger(position) && position >= 0 && position <= 2, `${orderLabel} position must be 0, 1 or 2`);
+      counts[position] += 1;
+      const identity = idMap ? idMap[key] : key;
+      assert.ok(!(identity in decoded), `${orderLabel} ${identity} has more than one ballot`);
+      decoded[identity] = order[position];
+    }
+    rawCounts.add(counts.join(','));
+    assert.deepEqual(sortKeys(decoded), sortKeys(p.votes), `${orderLabel} decoded choices must equal typed votes`);
+    const tally = { YES: 0, NO: 0, ABSTAIN: 0 };
+    for (const choice of Object.values(decoded)) tally[choice] += 1;
+    assert.deepEqual(tally, p.expectedTally, `${orderLabel} tally must equal expectedTally`);
+    if (idMap) {
+      assert.deepEqual(Object.keys(decoded).sort(), fixture.expected.snapshot.B, `${orderLabel} resolved B must equal expected B`);
+    }
+  });
+  assert.ok(rawCounts.size > 1, `${label} raw position counts must differ between at least two orders`);
+
+  assert.ok(Array.isArray(p.eligibleAtClose), `${label} needs eligibleAtClose`);
+  const B = Object.keys(p.votes).sort();
+  const U = p.eligibleAtClose.filter((identity) => openingRoll.includes(identity) && !B.includes(identity)).sort();
+  assert.deepEqual(B, fixture.expected.snapshot.B, `${label} B must equal the sorted voters`);
+  assert.deepEqual(U, fixture.expected.snapshot.U, `${label} U must equal eligible-at-close nonvoters`);
+  assert.equal(fixture.expected.snapshot.D, B.length + U.length, `${label} must satisfy D = |B| + |U|`);
+}
+
+function sortKeys(object) {
+  return Object.fromEntries(Object.entries(object).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
 
 function isPlainObject(value) {

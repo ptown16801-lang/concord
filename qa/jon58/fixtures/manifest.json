@@ -1,6 +1,6 @@
 {
   "fixturePack": "jon58-adversarial",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "seed": "jon58-fixtures-v1",
   "contractAsOf": "2026-09-16",
   "integrationStatus": "ADAPTER_PENDING",
@@ -10,6 +10,7 @@
     "eligibility.json",
     "accounting.json",
     "legal-triggers.json",
-    "replay.json"
+    "replay.json",
+    "display-permutations.json"
   ]
 }

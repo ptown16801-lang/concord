@@ -4,7 +4,7 @@ This directory is the independently reviewable JON-88 preparation artifact. It c
 
 ## Version and source record
 
-- Fixture pack: `jon58-adversarial@1.0.0`
+- Fixture pack: `jon58-adversarial@1.1.0`
 - Deterministic seed: `jon58-fixtures-v1` (metadata only; fixtures use no randomness)
 - Contract date: 2026-09-16
 - Repository checkout: `/workspace/concord`
@@ -16,14 +16,15 @@ The fixture rules were transcribed from the Linear context supplied to this task
 
 ## Contents and coverage
 
-`fixtures/manifest.json` fixes the pack version, file order, seed, and adapter status. The six fixture files cover:
+`fixtures/manifest.json` fixes the pack version, file order, seed, and adapter status. The seven fixture files cover:
 
 1. the population boundary, concurrent creation, uniqueness/rollback, and special identity classes;
 2. first-valid ballot immutability, malformed correction, retries, duplicates, and late attempts;
 3. post-ballot retention, pre-ballot disqualification, restoration, and close finality;
 4. abstention, identity-set invariants, `D = |B| + |U|`, and exact 60%, two-thirds, three-quarters, strict-majority, unanimity, and `D=0` arithmetic;
 5. allegations/referrals, authenticated C4 affected lists, and felony-conviction timing; and
-6. deterministic restart/replay, duplicate delivery, crash boundaries, and exclusion of forum/helpfulness signals.
+6. deterministic restart/replay, duplicate delivery, crash boundaries, and exclusion of forum/helpfulness signals; and
+7. ballot display permutations (JON-446): totals depend only on each voter's typed choice and canonical identity, never on the displayed choice order or displayed IDs, including when eligibility changes before close.
 
 Every case carries an ID, source rule, initial state, ordered or explicitly concurrent schedule, defined expectation, and observations required from a future adapter. All named people are deliberately synthetic.
 
