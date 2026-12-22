@@ -43,3 +43,45 @@ jobs:
       - run: python -m unittest discover -s tests -t . -v
         env:
           PYTHONPATH: src
+
+  python-agt:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the base and AGT dependencies from pyproject.toml
+        shell: python
+        run: |
+          import subprocess
+          import sys
+          import tomllib
+
+          with open("pyproject.toml", "rb") as source:
+              project = tomllib.load(source)["project"]
+          requirements = project["dependencies"] + project["optional-dependencies"]["agt"]
+          subprocess.run([sys.executable, "-m", "pip", "install", "--only-binary", ":all:", *requirements], check=True)
+      - name: Require the real AGT policy and host grant tests with no skips
+        shell: python
+        run: |
+          import unittest
+          from tests.governance import test_agt_policy
+
+          suite = unittest.defaultTestLoader.loadTestsFromModule(test_agt_policy)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          print(f"AGT tests run: {result.testsRun}, skipped: {len(result.skipped)}")
+          if not result.testsRun or result.skipped or not result.wasSuccessful():
+              raise SystemExit("Every AGT test must run and pass")
+      - name: Verify an allowed read and run the trusted grant example
+        shell: python
+        run: |
+          from concord.governance.agt_policy import evaluate_policy
+          from examples import agt_python
+
+          request = {"action": "sample.read", "resource": "sample/one", "purpose": "test"}
+          if evaluate_policy(agt_python.POLICY, "agent-1", request) != "allowed":
+              raise SystemExit("The real AGT engine did not allow the reference read")
+          agt_python.main()
