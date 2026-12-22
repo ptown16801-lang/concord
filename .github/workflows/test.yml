@@ -64,17 +64,24 @@ jobs:
               project = tomllib.load(source)["project"]
           requirements = project["dependencies"] + project["optional-dependencies"]["agt"]
           subprocess.run([sys.executable, "-m", "pip", "install", "--only-binary", ":all:", *requirements], check=True)
-      - name: Require the real AGT policy and host grant tests with no skips
+      - name: Require real AGT policy and writer tests with no skips
         shell: python
         run: |
           import unittest
-          from tests.governance import test_agt_policy
+          from concord.governance import agt_policy
+          from tests.governance import test_agt_policy, test_agt_writer
 
-          suite = unittest.defaultTestLoader.loadTestsFromModule(test_agt_policy)
-          result = unittest.TextTestRunner(verbosity=2).run(suite)
-          print(f"AGT tests run: {result.testsRun}, skipped: {len(result.skipped)}")
-          if not result.testsRun or result.skipped or not result.wasSuccessful():
-              raise SystemExit("Every AGT test must run and pass")
+          if not agt_policy.ENGINE_AVAILABLE:
+              raise SystemExit("The Python AGT engine is required")
+          loader = unittest.defaultTestLoader
+          if not loader.getTestCaseNames(test_agt_writer.IntegrationTests):
+              raise SystemExit("No AGT writer integration tests found")
+          for module in (test_agt_policy, test_agt_writer):
+              suite = loader.loadTestsFromModule(module)
+              result = unittest.TextTestRunner(verbosity=2).run(suite)
+              print(f"{module.__name__}: {result.testsRun} run, {len(result.skipped)} skipped")
+              if not result.testsRun or result.skipped or not result.wasSuccessful():
+                  raise SystemExit(f"Every test in {module.__name__} must run and pass")
       - name: Verify an allowed read and run the trusted grant example
         shell: python
         run: |
@@ -85,3 +92,5 @@ jobs:
           if evaluate_policy(agt_python.POLICY, "agent-1", request) != "allowed":
               raise SystemExit("The real AGT engine did not allow the reference read")
           agt_python.main()
+      - name: Verify writer recovery after a lost reply
+        run: python -B examples/agt_recovery.py

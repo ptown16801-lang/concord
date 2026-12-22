@@ -1,0 +1,10 @@
+apiVersion: governance.toolkit/v1
+name: synthetic-writer-positive-control
+default_action: deny
+rules:
+  - name: synthetic-write-only
+    condition:
+      action: sample.write
+      resource: sample/one
+      purpose: test
+    effect: allow
