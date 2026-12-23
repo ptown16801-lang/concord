@@ -43,3 +43,54 @@ jobs:
       - run: python -m unittest discover -s tests -t . -v
         env:
           PYTHONPATH: src
+
+  python-agt:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the base and AGT dependencies from pyproject.toml
+        shell: python
+        run: |
+          import subprocess
+          import sys
+          import tomllib
+
+          with open("pyproject.toml", "rb") as source:
+              project = tomllib.load(source)["project"]
+          requirements = project["dependencies"] + project["optional-dependencies"]["agt"]
+          subprocess.run([sys.executable, "-m", "pip", "install", "--only-binary", ":all:", *requirements], check=True)
+      - name: Require real AGT policy and writer tests with no skips
+        shell: python
+        run: |
+          import unittest
+          from concord.governance import agt_policy
+          from tests.governance import test_agt_policy, test_agt_writer
+
+          if not agt_policy.ENGINE_AVAILABLE:
+              raise SystemExit("The Python AGT engine is required")
+          loader = unittest.defaultTestLoader
+          if not loader.getTestCaseNames(test_agt_writer.IntegrationTests):
+              raise SystemExit("No AGT writer integration tests found")
+          for module in (test_agt_policy, test_agt_writer):
+              suite = loader.loadTestsFromModule(module)
+              result = unittest.TextTestRunner(verbosity=2).run(suite)
+              print(f"{module.__name__}: {result.testsRun} run, {len(result.skipped)} skipped")
+              if not result.testsRun or result.skipped or not result.wasSuccessful():
+                  raise SystemExit(f"Every test in {module.__name__} must run and pass")
+      - name: Verify an allowed read and run the trusted grant example
+        shell: python
+        run: |
+          from concord.governance.agt_policy import evaluate_policy
+          from examples import agt_python
+
+          request = {"action": "sample.read", "resource": "sample/one", "purpose": "test"}
+          if evaluate_policy(agt_python.POLICY, "agent-1", request) != "allowed":
+              raise SystemExit("The real AGT engine did not allow the reference read")
+          agt_python.main()
+      - name: Verify writer recovery after a lost reply
+        run: python -B examples/agt_recovery.py
