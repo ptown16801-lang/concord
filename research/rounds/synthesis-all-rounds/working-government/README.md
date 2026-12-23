@@ -4,6 +4,7 @@
 
 | Start with | What to look for |
 |---|---|
+| [Identity PRD and first assignment](identity.md#first-factory-assignment) | Exact Python reference scope, frozen inputs, failure cases and limits before real integration |
 | [Implementation plan](plan.md) | First regression test, dependencies, fourteen research recommendations and release criteria |
 | [Product requirements](requirements.md) | Fourteen proposed requirements, a staged build and unresolved policy questions |
 | [Identity through certification](ballot.md) | The first experiment, eight test scenarios and the limits of a single-process demonstration |

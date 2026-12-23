@@ -117,3 +117,9 @@ the ones marked `7`. A `—` means no round reviewed the copy.
 | GOV-381 | The Agent Village Experiment at Edge Esmeralda 2026 | (no link in the register) | none found in the paper | — |
 | GOV-382 | Emergence World: A Laboratory for Evaluating Long-horizon Agent Autonomy | (no link in the register) | none found in the paper | — |
 | GOV-383 | How Congress Simulator Works | (no link in the register) | none found in the paper | — |
+
+## Additional source links · 23 December 2026
+
+- GOV-381 · [Agent Village field announcement](https://edgeesmeralda2026.substack.com/p/the-agent-village-experiment-at-edge). This describes planned work in California. The later India repository does not prove how that event ran.
+- GOV-379 · [VoteSim proceedings entry](https://aclanthology.org/2026.findings-emnlp.554/). The study used an earlier unlisted copy. The public link is for discovery and does not establish byte identity.
+- [Per-unit sources, code reports and recorded results](https://github.com/ptown16801-lang/concord/blob/6d820eea2ee739cce30ca59753268a8bfe6a31c1/research/rounds/8-10/README.md#source-and-result-index) include later review limits.

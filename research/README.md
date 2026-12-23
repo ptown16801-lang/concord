@@ -6,6 +6,8 @@ This folder publishes the reports, reviews and syntheses of Concord's research r
 
 ## Implementation research
 
+[Identity, authority and recovery PRD](rounds/synthesis-all-rounds/working-government/identity.md) · [First Python assignment](rounds/synthesis-all-rounds/working-government/identity.md#first-factory-assignment) · [Technical reports and corrections for rounds 8–10](https://github.com/ptown16801-lang/concord/blob/6d820eea2ee739cce30ca59753268a8bfe6a31c1/research/rounds/8-10/README.md)
+
 [Implementation plan](rounds/synthesis-all-rounds/working-government/plan.md) · [From Concord research to a working government](rounds/synthesis-all-rounds/working-government/README.md) links the existing studies to proposed requirements, a ballot experiment, the architecture comparison and the public mechanism index.
 
 ## Cross-round syntheses

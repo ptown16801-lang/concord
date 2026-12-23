@@ -126,3 +126,9 @@ The incremental check reused the original publication script’s exclusions, rep
 The [implementation research guide](rounds/synthesis-all-rounds/working-government/README.md) and its six companion documents are sanitized derivatives of private research revision 8841959c596076c72e7e37d6c533864463d8fdeb. The guide reorganizes the requirements, architecture assessment, ballot proposal and two research maps around public sources. It replaces private references with published decision, code and report links. It summarizes the synthetic examples and unresolved review limits.
 
 The original inventory, work tracker, issue text, handoffs, raw responses, prototype files, third-party inputs and private paths remain outside this publication. The comparison topics are navigation aids. The full later comparison reports and review records are outside this update. No decision change.
+
+## Identity requirements and source links · 23 December 2026
+
+The [identity PRD](rounds/synthesis-all-rounds/working-government/identity.md) is a new proposal. It uses the [Concord implementation baseline](https://github.com/ptown16801-lang/concord/tree/c356dc75fc3f6b2f644d9d3d93ed1930876bbba6), the existing research guide and the [separate public edition of rounds 8–10](https://github.com/ptown16801-lang/concord/blob/6d820eea2ee739cce30ca59753268a8bfe6a31c1/research/rounds/8-10/README.md). It separates a synthetic reference assignment from implementation and acceptance of a live protected reader. No runtime was built or tested for this publication.
+
+The evidence table now links each comparison unit to its sources, later findings and available tests. The original inventory and historical registry remain unchanged. The two Moltbook rows now point to the decision on participant boundaries. The founders row points to the decision that leaves the number open. The source guide adds publication links without replacing the editions used for the experiments. No decision change.

@@ -10,7 +10,7 @@ The starting point is [Concord’s December 21 default-branch snapshot](https://
 
 ## First test to implement
 
-Start at the authorized read boundary. Use two synthetic custodians, an ordinary identity, a protected investigator, a missing identifier and a terminal identity. Capture the allowed fields and the protected exposure record. Close the process, expire the reader’s grant, then restart from a checkpoint taken before expiry.
+Use the [identity PRD’s first assignment](identity.md#first-factory-assignment) for the bounded Python reference case. Missing production authority remains an integration blocker. For the subsequent integration test, start at the authorized read boundary. Use two synthetic custodians, an ordinary identity, a protected investigator, a missing identifier and a terminal identity. Capture the allowed fields and the protected exposure record. Close the process, expire the reader’s grant, then restart from a checkpoint taken before expiry.
 
 | Request | Expected public result | Evidence for the authorized auditor |
 |---|---|---|
