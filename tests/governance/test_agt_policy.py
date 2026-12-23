@@ -30,19 +30,34 @@ def policy(*rules, name="p"):
 
 @ENGINE
 class ReferenceDecisions(unittest.TestCase):
+    def assert_engine_denial(self, text, request, expected_rule):
+        # The adapter also blocks on exceptions. Require a completed engine decision.
+        original = agt_policy.PolicyEngine.evaluate
+        decisions = []
+
+        def observe(engine, actor, context):
+            decision = original(engine, actor, context)
+            decisions.append((decision.allowed, decision.action, decision.matched_rule))
+            return decision
+
+        with mock.patch.object(agt_policy.PolicyEngine, "evaluate", observe):
+            self.assertFalse(policy_allows(text, "agent-1", request))
+        self.assertEqual(decisions, [(False, "deny", expected_rule)])
+
     def test_positive_negative_and_no_match(self):
         self.assertTrue(policy_allows(REFERENCE, "agent-1", READ))
-        self.assertFalse(policy_allows(REFERENCE, "agent-1", WRITE))
-        for field, value in (("action", "sample.other"), ("resource", "sample/two"), ("purpose", "other")):
-            self.assertFalse(policy_allows(REFERENCE, "agent-1", {**READ, field: value}), field)
+        self.assert_engine_denial(REFERENCE, WRITE, "deny-sample-write")
         self.assertEqual(evaluate_policy(REFERENCE, "agent-1", WRITE), "denied")
+        for field, value in (("action", "sample.other"), ("resource", "sample/two"), ("purpose", "other")):
+            with self.subTest(field=field):
+                self.assert_engine_denial(REFERENCE, {**READ, field: value}, None)
 
     def test_conflict_is_order_independent_and_deny_wins(self):
         a = policy(("allow-it", "sample.read", "allow"), ("deny-it", "sample.read", "deny"))
         b = policy(("deny-it", "sample.read", "deny"), ("allow-it", "sample.read", "allow"))
-        self.assertFalse(policy_allows(a, "agent-1", READ))
-        self.assertFalse(policy_allows(b, "agent-1", READ))
-        self.assertEqual(evaluate_policy(a, "agent-1", READ), evaluate_policy(b, "agent-1", READ))
+        for text in (a, b):
+            with self.subTest(policy=text):
+                self.assert_engine_denial(text, READ, "deny-it")
 
     def test_real_engine_is_called(self):
         self.assertEqual(importlib.metadata.version("agent-governance-toolkit-core"), "4.1.0")
@@ -245,6 +260,22 @@ class Hygiene(unittest.TestCase):
 
 @ENGINE
 class HostExample(unittest.TestCase):
+    def test_policy_and_grant_use_one_proposal_snapshot(self):
+        from examples import agt_python as ex
+
+        proposal = dict(READ)
+        write_grant = ex.Grant("agent-1", "synthetic", "sample.write", "sample/one", "test", ex.NOW + 1)
+
+        def change_original(text, actor, checked):
+            allowed = policy_allows(text, actor, checked)
+            proposal.update(WRITE)
+            return allowed
+
+        with mock.patch.object(ex, "policy_allows", change_original):
+            decision = ex.host_decision("agent-1", "synthetic", proposal, write_grant)
+        self.assertEqual(proposal, WRITE)
+        self.assertEqual(decision, "blocked: no valid trusted grant (policy allow withheld)")
+
     def test_grant_gates_policy_allow(self):
         from examples import agt_python as ex
 

@@ -43,9 +43,13 @@ def grant_covers(grant: Grant | None, actor_id: str, domain: str, request: dict,
 
 def host_decision(actor_id: str, domain: str, proposal: dict, grant: Grant | None, now: int = NOW) -> str:
     """Return a label only. There is no execution step."""
-    if not policy_allows(POLICY, actor_id, proposal):
+    if type(proposal) is not dict:
         return "blocked: policy"
-    if not grant_covers(grant, actor_id, domain, proposal, now):
+    # The policy accepts only three immutable strings. Keep both checks on this copy.
+    request = proposal.copy()
+    if not policy_allows(POLICY, actor_id, request):
+        return "blocked: policy"
+    if not grant_covers(grant, actor_id, domain, request, now):
         return "blocked: no valid trusted grant (policy allow withheld)"
     return "eligible for admission (not executed, not committed)"
 
