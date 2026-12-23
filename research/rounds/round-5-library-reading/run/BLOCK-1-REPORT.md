@@ -1,0 +1,1789 @@
+| GOV ID | Block | State | Detail |
+|---|---|---|---|
+| GOV-004 | 1 | corrected | V-1; F-GOV-004; XV-1 |
+| GOV-091 | 1 | corrected | V-1; F-GOV-091; XV-1 |
+| GOV-174 | 1 | corrected | V-1; F-GOV-174; XV-1 |
+| GOV-008 | 1 | corrected | V-2; F-GOV-008; XV-2 |
+| GOV-009 | 1 | corrected | V-2; F-GOV-009; XV-2 |
+| GOV-017 | 1 | corrected | V-2; F-GOV-017; XV-2 |
+| GOV-020 | 1 | corrected | V-3; F-GOV-020; XV-3 |
+| GOV-022 | 1 | corrected | V-3; F-GOV-022; XV-3 |
+| GOV-027 | 1 | corrected | V-3; F-GOV-027; XV-3 |
+| GOV-029 | 1 | corrected | V-4; F-GOV-029; XV-4 |
+| GOV-030 | 1 | corrected | V-4; F-GOV-030; XV-4 |
+| GOV-031 | 1 | corrected | V-4; F-GOV-031; XV-4 |
+| GOV-032 | 1 | corrected | V-5; F-GOV-032; XV-5 |
+| GOV-036 | 1 | corrected | V-5; F-GOV-036; XV-5 |
+| GOV-038 | 1 | corrected | V-5; F-GOV-038; XV-5 |
+
+corrected: 15
+
+## Tasks
+
+- **F-GOV-004** (reader) · 1 attempt(s) · attempt 1 0:01:41 · promoted. First check flagged three table rows and one abbreviated claim ID. Fixed, then PASS. F-GOV-004: PROMOTED
+- **F-GOV-091** (reader_formal) · 1 attempt(s) · attempt 1 0:01:26 · promoted. PASS. rg unavailable, grep worked. F-GOV-091: PROMOTED
+- **F-GOV-174** (reader) · 1 attempt(s) · attempt 1 0:01:31 · promoted. PASS F-GOV-174: PROMOTED
+- **XV-1** (verify) · 1 attempt(s) · attempt 1 0:02:10 · promoted. PASS XV-1: PROMOTED
+- **R-GOV-008** (reader) · 1 attempt(s) · attempt 1 0:04:25 · promoted. PASS. Prepared text omitted boxed Z schemas. PDF images showed discrepancies in the schemas and auction example. R-GOV-008: PROMOTED
+- **R-GOV-009** (reader) · 1 attempt(s) · attempt 1 0:02:56 · promoted. PASS. Formula and prose differ on tiebreaks, and the luggage trace and algorithm sketch differ on ranking after failure. R-GOV-009: PROMOTED
+- **R-GOV-017** (reader) · 1 attempt(s) · attempt 1 0:01:46 · promoted. PASS. Held 2007 Dagstuhl version differs from the register’s 2006 journal citation. Published length unverified. Used awk because rg was unavailable. R-GOV-017: PROMOTED
+- **R-GOV-020** (reader) · 1 attempt(s) · attempt 1 0:02:06 · promoted. PASS. Figure 4 appears to swap two recursive-call arguments relative to the general encoding. R-GOV-020: PROMOTED
+- **R-GOV-022** (reader) · 1 attempt(s) · attempt 1 0:02:57 · promoted. PASS. Survey statements on whether forgiveness was tested differ on PDF pages 10 and 15. R-GOV-022: PROMOTED
+- **R-GOV-027** (reader_formal) · 1 attempt(s) · attempt 1 0:03:45 · promoted. PASS. Figure 1 includes a choice missing from prose. Images resolved malformed symbols. R-GOV-027: PROMOTED
+- **R-GOV-029** (reader_formal) · 1 attempt(s) · attempt 1 0:03:41 · promoted. First check flagged table pipes. Escaped them, then PASS. Stopping conditions and CP-net presentation differ across text and figures. rg unavailable. R-GOV-029: PROMOTED
+- **R-GOV-030** (reader_formal) · 1 attempt(s) · attempt 1 0:05:02 · promoted. PASS. Formal criterion differs from diagram and prose. Appendix contains repeated flags and apparently swapped captions. R-GOV-030: PROMOTED
+- **R-GOV-031** (reader) · 1 attempt(s) · attempt 1 0:02:40 · promoted. PASS. Internal citation gives 2021, repository cover cites 2022. R-GOV-031: PROMOTED
+- **R-GOV-032** (reader) · 1 attempt(s) · attempt 1 0:03:07 · promoted. PASS. Printed action-selection formula has a normalization error. Prose and figures differ. R-GOV-032: PROMOTED
+- **R-GOV-036** (reader) · 1 attempt(s) · attempt 1 0:02:30 · promoted. PASS. Table 3 and prose differ on direction of mean strength. Figure 1 labeling differs from what bars suggest. R-GOV-036: PROMOTED
+- **R-GOV-038** (reader) · 1 attempt(s) · attempt 1 0:03:14 · promoted. PASS. Acceptance date follows publication date. Table 10 subgroup means sum to 10,532 versus 10,352 reported society mean. Apparent wrong cross-reference on p. 13. R-GOV-038: PROMOTED
+- **V-2** (verify) · 1 attempt(s) · attempt 1 0:06:11 · promoted. PASS. Verifier confirmed a truncated operation, an inconsistent luggage score and a version discrepancy. V-2: PROMOTED
+- **V-3** (verify) · 1 attempt(s) · attempt 1 0:06:33 · promoted. PASS. V-3: PROMOTED
+- **V-4** (verify) · 1 attempt(s) · attempt 1 0:07:01 · promoted. PASS. Two material claim errors and ten material omissions. V-4: PROMOTED
+- **V-5** (verify) · 1 attempt(s) · attempt 1 0:05:43 · promoted. PASS. Two material overstatements, 14 material omissions, a coverage discrepancy and two mislabeled simulation findings. V-5: PROMOTED
+- **F-GOV-008** (reader) · 1 attempt(s) · attempt 1 0:01:37 · promoted. PASS. Schema 35 tests the requesting process where prose calls for checking other active processes. rg unavailable. F-GOV-008: PROMOTED
+- **F-GOV-009** (reader) · 1 attempt(s) · attempt 1 0:01:53 · promoted. PASS. Correction log records the Table 8 penalty sum agrees with the displayed total. F-GOV-009: PROMOTED
+- **F-GOV-017** (reader) · 1 attempt(s) · attempt 1 0:01:10 · promoted. PASS. rg unavailable. F-GOV-017: PROMOTED
+- **F-GOV-020** (reader) · 1 attempt(s) · attempt 1 0:01:06 · promoted. PASS. rg unavailable. F-GOV-020: PROMOTED
+- **F-GOV-022** (reader) · 1 attempt(s) · attempt 1 0:01:32 · promoted. PASS. rg unavailable. Initial relative render path failed. All five pages rendered with the absolute path. F-GOV-022: PROMOTED
+- **F-GOV-027** (reader_formal) · 1 attempt(s) · attempt 1 0:01:41 · promoted. PASS. rg unavailable. F-GOV-027: PROMOTED
+- **F-GOV-029** (reader_formal) · 1 attempt(s) · attempt 1 0:01:46 · promoted. PASS. rg unavailable. F-GOV-029: PROMOTED
+- **F-GOV-030** (reader_formal) · 1 attempt(s) · attempt 1 0:01:50 · promoted. PASS. rg unavailable. F-GOV-030: PROMOTED
+- **F-GOV-031** (reader) · 1 attempt(s) · attempt 1 0:01:13 · promoted. PASS. rg unavailable. F-GOV-031: PROMOTED
+- **F-GOV-032** (reader) · 1 attempt(s) · attempt 1 0:01:37 · promoted. PASS. rg unavailable. F-GOV-032: PROMOTED
+- **F-GOV-036** (reader) · 1 attempt(s) · attempt 1 0:01:00 · promoted. PASS. F-GOV-036: PROMOTED
+- **F-GOV-038** (reader) · 1 attempt(s) · attempt 1 0:01:42 · promoted. PASS. F-GOV-038: PROMOTED
+- **XV-2** (verify) · 1 attempt(s) · attempt 1 0:02:24 · promoted. PASS. V-2 misread Table 8 in GOV-009. The displayed penalties sum to 200. XV-2: PROMOTED
+- **XV-3** (verify) · 1 attempt(s) · attempt 1 0:02:02 · promoted. PASS. XV-3: PROMOTED
+- **XV-4** (verify) · 1 attempt(s) · attempt 1 0:02:07 · promoted. PASS. XV-4: PROMOTED
+- **XV-5** (verify) · 1 attempt(s) · attempt 1 0:02:38 · promoted. PASS. Non-material attribution error remains in GOV-038-C70. XV-5: PROMOTED
+
+## Verification reports
+
+### V-1
+
+- GOV-004 had 58 confirmed, 0 wrong, 0 unsupported, 1 overstated and 0 wrong_page.
+- GOV-091 had 53 confirmed, 0 wrong, 0 unsupported, 0 overstated and 0 wrong_page.
+- GOV-174 had 44 confirmed, 0 wrong, 0 unsupported, 2 overstated and 0 wrong_page.
+- Material omission in GOV-004 (p. 15, p. 30). Tambe argues that deeply nested cooperation favors integration with the agent architecture. He identifies team operators, group state and restrictions on modifying it as the minimum changes, while keeping the rest of STEAM in a replaceable rule module.
+- Material omission in GOV-004 (p. 19). A dependency failure affecting just one participant has a distinct repair path. The dependent participant can find another role-holder to depend on, including another subteam, without replacing the original role-holder for everyone.
+- Material omission in GOV-091 (pp. 7–8). The preference agenda over three or more alternatives meets both obstruction conditions, yielding the Arrow case. For the baseline non-dictatorship theorem with monotonicity imposed, total blocking alone suffices for impossibility.
+- Material omission in GOV-091 (pp. 11–12). Theorem 4 and Corollary 3 also permit anonymity to be imposed along with monotonicity. Their veto-free rules already preserve unanimity and exclude oligarchy, strengthening what can be required simultaneously.
+- Material omission in GOV-174 (pp. 6–8). The reviewed US evidence distinguishes party sorting, selective recruitment and activist feedback from broad public radicalization. It also describes professionalization and increasing homogeneity of voluntary associations as a channel through which opportunities for cross-group contact diminish.
+- Material omission in GOV-174 (p. 11). The authors distinguish the availability of similar people in a group from a person’s preference for similar discussants. They explicitly model the latter, citing empirical evidence that people exercise choice within groups. Footnote 5 describes an earlier dynamic model by Carley in which shared information changes the likelihood of later interaction.
+- Material omission in GOV-174 (pp. 12, 14–15). The authors distinguish two routes to little opinion change. Indifferent people seldom discuss the issue, while strongly committed people change less per discussion. They cite prior human evidence that moderately interested people are most susceptible, and say that varying the update scale changes the speed while preserving substantive outcomes.
+
+- # V-1
+- Notes checked: GOV-004, GOV-091, GOV-174
+- 
+- ## Claims
+- 
+- Claim · Verdict · Material · Evidence
+- ---|---|---|---
+- GOV-004-C01 · confirmed · no · pp. 8–9 define a shared objective and the remaining communication duty when one member learns its fate.
+- GOV-004-C02 · confirmed · no · pp. 9–10 allow confirmation or refusal. Completion of the exchange requires assent from the full team.
+- GOV-004-C03 · confirmed · no · pp. 10–11 require shared agreement about the recipe and plans for assigned steps, then distinguish several ways a plan can remain partial.
+- GOV-004-C04 · confirmed · no · pp. 14–15 bind an operator to its executor at selection time. Appendix A, pp. 35–36, distinguishes whole-team, subgroup and individual execution.
+- GOV-004-C05 · confirmed · no · p. 13 explains the information dependency. p. 16 shows how it augments a termination message.
+- GOV-004-C06 · confirmed · no · pp. 17–18 distinguish conjunctive, disjunctive and dependent roles. p. 39 illustrates a failed conjunctive role.
+- GOV-004-C07 · confirmed · no · pp. 18–19 and p. 36 treat repair of an infeasible team operator as joint work and provide for a further joint transition if repair fails.
+- GOV-004-C08 · confirmed · no · p. 20 compares sending cost with probability-weighted coordination loss for both initiation and termination.
+- GOV-004-C09 · confirmed · no · pp. 20–21 distinguish a potentially disruptive termination message from an advisory message with a smaller benefit.
+- GOV-004-C10 · confirmed · no · pp. 21–22 infer commitment from operator choices and recent participants. p. 33 separately proposes comparing members’ intentions.
+- GOV-004-C11 · confirmed · no · p. 33 reports initial Soar chunking experiments and describes a learned coordination rule.
+- GOV-004-C12 · confirmed · no · p. 29 assigns team formation to the GRATE* organizer and distinguishes goal commitment from recipe commitment.
+- GOV-004-C13 · confirmed · no · pp. 29–30 describe the application agent, the human user, dialogue processing and a history segmented by interaction.
+- GOV-004-C14 · confirmed · no · p. 31 describes merging local plans into a group plan and selecting coordination modules in GPGP.
+- GOV-004-C15 · confirmed · no · pp. 31–32 identify obligations as COOL’s basis for coordination and explain its treatment of joint commitment.
+- GOV-004-C16 · confirmed · no · p. 32 describes the translation into individual role plans with communication specified in advance.
+- GOV-004-C17 · confirmed · no · p. 32 attributes message prioritization to recursive modeling of other agents’ actions.
+- GOV-004-C18 · confirmed · no · pp. 9–10 make each recipient’s assent necessary for this explicit establishment protocol.
+- GOV-004-C19 · confirmed · no · p. 16 gives the leader’s decision precedence. p. 33 identifies leaderless negotiation as future work.
+- GOV-004-C20 · confirmed · no · pp. 20–21 give the test for explicit communication about commitment. p. 35 puts that test before establishing the intention.
+- GOV-004-C21 · confirmed · no · p. 12 sets a minimum tracking requirement. pp. 17–19 show how role evidence can establish that a team task is infeasible.
+- GOV-004-C22 · confirmed · no · p. 29 reports a requested behavioral change, a new infeasibility condition, domain-specific actions and reuse of the existing coordination behavior.
+- GOV-004-C23 · confirmed · no · p. 33 describes the learned rules and the proposed fallback to general reasoning in unfamiliar circumstances.
+- GOV-004-C24 · confirmed · no · pp. 18–19 describe individual and subteam offers. p. 24 reports the benchmark with a capable substitute for an unassigned role.
+- GOV-004-C25 · confirmed · no · p. 16 requires a team-state update to end a joint operator. pp. 35–36 enumerate the three termination states.
+- GOV-004-C26 · confirmed · no · pp. 17–19 trace how failed role constraints make a team task infeasible and invoke the repair operator.
+- GOV-004-C27 · confirmed · no · p. 7 describes interference and a lost initial message. p. 24 describes a timed retry addressing that failure.
+- GOV-004-C28 · confirmed · no · p. 14 distinguishes individual and subteam executors. pp. 17–19 give the capability check used in substitution.
+- GOV-004-C29 · confirmed · no · Table 1 on p. 22 gives those three team-size entries.
+- GOV-004-C30 · confirmed · no · pp. 14–16 describe runtime team binding, separate subteam states and audience restrictions. Table 1 on p. 22 gives Transport’s hierarchy depth and concurrent subteams.
+- GOV-004-C31 · confirmed · no · pp. 18–19 exclude a candidate with a critical conflict and delete noncritical conflicts after reassignment.
+- GOV-004-C32 · confirmed · no · pp. 18–19 and the fifth benchmark on p. 24 explicitly cover an initially empty role.
+- GOV-004-C33 · confirmed · no · pp. 18–19 give the critical dependency example. p. 33 reports learning to take over and communicate the role change.
+- GOV-004-C34 · confirmed · no · pp. 26–27 specify the fixed machine, the real-time limits and message counts by team size.
+- GOV-004-C35 · confirmed · no · pp. 21–22 give the two directions of estimation error and distinct recovery behaviors.
+- GOV-004-C36 · confirmed · no · p. 7 lists nine cases. p. 24 accounts for each, including the one resolved by retransmission.
+- GOV-004-C37 · confirmed · no · p. 19 defines complete failure. p. 24 identifies two benchmark cases where repair was impossible and waiting ended.
+- GOV-004-C38 · confirmed · no · p. 15 identifies local copies, private state and the restriction on which operators can change a team’s state.
+- GOV-004-C39 · confirmed · no · pp. 15–16 list the initialization fields. p. 35 covers local detection and receipt of a termination message.
+- GOV-004-C40 · confirmed · no · pp. 10–12 distinguish knowledge of a subgroup’s responsibility and ability from knowledge of its detailed procedure.
+- GOV-004-C41 · confirmed · no · pp. 37–38 test a local fact against both existing shared belief and an existing communicative goal.
+- GOV-004-C42 · confirmed · no · (inference) p. 15 and pp. 34–37 describe local state during operator execution. They specify no way to restore it after a restart.
+- GOV-004-C43 · confirmed · no · pp. 5–7 recount the small controlled demonstrations and the breakdowns after increasing team size and scenario complexity.
+- GOV-004-C44 · confirmed · no · p. 23 reports evaluations by the experts who set the tasks and the result against the pre-RoboCup winner.
+- GOV-004-C45 · confirmed · no · Table 2 and surrounding prose on p. 23 give the rule totals, the printed reuse percentage and the perceptual limitations.
+- GOV-004-C46 · confirmed · no · p. 23 introduces the count measures. pp. 28–29 derive 51 from three communication operators for each of 17 team operators before allowing further variation.
+- GOV-004-C47 · confirmed · no · pp. 25–26 report success by both the balanced and cautious teams, then explain where the sparse team stalled even after it got past the earlier obstacle.
+- GOV-004-C48 · confirmed · no · pp. 24–26 specify the changed inputs, describe both directions of response, and plot the balanced team’s message counts.
+- GOV-004-C49 · confirmed · no · (inference) Figure 9 on p. 26 gives about 315 versus 65 and 340 versus 100 at conditions 5 and 6. Both ratios are below the prose estimate on p. 25.
+- GOV-004-C50 · confirmed · no · p. 27 reports the sparse team’s low-cost success and its subsequent failure when the arrival timing changed.
+- GOV-004-C51 · confirmed · no · p. 28 defines the operator-based measure and reports the positive and negative correlation coefficients by policy.
+- GOV-004-C52 · confirmed · no · pp. 30–31 identify the earlier one-specialist limit and the additional role combinations, subgroups and vacancies covered by STEAM.
+- GOV-004-C53 · overstated · no · pp. 17–18 describe partly domain-specific sensing and capability matching, but also domain-independent ways to infer failed performance, including finding an unassigned role. pp. 21–22 support the qualitative estimates, sensory assumption and domain-supplied costs.
+- GOV-004-C54 · confirmed · no · p. 20 assumes successful delivery for the send branch. pp. 24 and 33 name unreliable communication as an open issue.
+- GOV-004-C55 · confirmed · no · p. 33 proposes comparing high-level intentions, identifies an overhead tradeoff and mentions initial results reported elsewhere.
+- GOV-004-C56 · confirmed · no · p. 17, footnote 6, discusses possible languages for communication with outside agents as future work.
+- GOV-004-C57 · confirmed · no · (inference) pp. 15–16, 22–28 and 33 describe cooperative simulated teams, their leadership and the reported evaluations.
+- GOV-004-C58 · confirmed · no · (inference) pp. 23–29 give feedback, rule counts and policy comparisons within the system. These do not measure comparative performance against other general architectures.
+- GOV-004-C59 · confirmed · no · (inference) pp. 26–27 specify one machine and show both scaling experiments ending at eight agents.
+- GOV-091-C01 · confirmed · no · pp. 5–6 specify the electorate, paired contingent propositions and the universal-domain, rational-output map.
+- GOV-091-C02 · confirmed · no · p. 6 defines independence across profiles agreeing on the votes for one issue. p. 16 represents this by issue-specific families of coalitions.
+- GOV-091-C03 · confirmed · no · p. 6 defines unanimity on complete profiles. pp. 12 and 16 give its issue-level interpretation under independence.
+- GOV-091-C04 · confirmed · no · p. 3 gives the support-increase condition. p. 16 translates it into upward closure of winning coalitions.
+- GOV-091-C05 · confirmed · no · p. 3 identifies independence and neutrality. p. 27 formalizes equal treatment across a specified set of propositions.
+- GOV-091-C06 · confirmed · no · p. 10 defines the permutation invariance used here.
+- GOV-091-C07 · confirmed · no · pp. 5 and 7 give the consistency-based entailment test and admissibility conditions for the context.
+- GOV-091-C08 · confirmed · no · p. 7 states both versions of negatability. pp. 16–17 establish the two-flip characterization.
+- GOV-091-C09 · confirmed · no · pp. 8–9 define the oligarchs and default. Agreement by the oligarchs controls the issue, with disagreements settled by the default.
+- GOV-091-C10 · confirmed · no · p. 20 constructs the anonymous oligarchy with all voters and specifies the overlap property of its default.
+- GOV-091-C11 · confirmed · no · p. 20 uses an odd subgroup and the intersection of two strict majorities. p. 28 applies the argument to simple agendas.
+- GOV-091-C12 · confirmed · no · pp. 19–20 construct the odd-support rule on an odd subgroup and discuss its consistency under the agenda condition.
+- GOV-091-C13 · confirmed · no · p. 11 defines the near-unanimous profile test. p. 21 identifies coalitions of size at least n−1 as winning under independence.
+- GOV-091-C14 · confirmed · no · pp. 22–23 give complementary thresholds and the strict sum criterion for every minimal inconsistent set.
+- GOV-091-C15 · confirmed · no · pp. 21–23 reduce equivalent issues, order the remaining literals, and give the two quota schedules. pp. 23–25 prove consistency.
+- GOV-091-C16 · confirmed · no · pp. 12–13 distinguish all common consequences from the three equivalent pairwise requirements used by the theorem.
+- GOV-091-C17 · confirmed · no · pp. 13–14 compare the probabilistic result with the binary one. Footnote 13 on p. 14 identifies the conditional-zero property.
+- GOV-091-C18 · confirmed · no · Table 1 on p. 2 gives a separate majority for each element of the inconsistent triple.
+- GOV-091-C19 · confirmed · no · Theorem 1 on p. 8 supplies both directions for regular rules. p. 7 gives the equivalent two-flip condition.
+- GOV-091-C20 · confirmed · no · Definition 3 and Theorem 2 on p. 9 give the reachability condition up to sign and its conjunction with even-number negatability.
+- GOV-091-C21 · confirmed · no · p. 9 states the monotone variant, including the non-triviality qualification.
+- GOV-091-C22 · confirmed · no · Corollary 1 and its accompanying monotonicity statement on p. 10 give this exact joint classification.
+- GOV-091-C23 · confirmed · no · Definition 4 and Theorem 3 on p. 10 specify mutual reachability of opposite literals and the restriction to even n.
+- GOV-091-C24 · confirmed · no · pp. 10–11 state the all-sizes corollary. p. 20 gives a monotone construction for the unblocked case.
+- GOV-091-C25 · confirmed · no · pp. 11–12 give Definition 5, Theorem 4 and Corollary 3, distinguishing all group sizes from sufficiently large sizes.
+- GOV-091-C26 · confirmed · no · Definition 6 and Theorem 5 on p. 13 characterize the obstruction using the size of a minimal inconsistent set.
+- GOV-091-C27 · confirmed · no · pp. 20 and 28 use an odd subgroup of at least three and intersecting majorities to provide the existence construction.
+- GOV-091-C28 · confirmed · no · p. 13 explicitly gives the closure conditions for the equivalence to ordinary unanimity under propositionwise aggregation.
+- GOV-091-C29 · confirmed · no · pp. 1–2 give the verdict motivation. p. 5 allows semantic or syntactic consistency. The footnotes on pp. 9 and 11 distinguish readings of the conditional.
+- GOV-091-C30 · confirmed · no · pp. 2–3 attribute both necessity arguments to earlier work.
+- GOV-091-C31 · confirmed · no · (inference) The parity construction on pp. 19–20 reverses the outcome when one more subgroup member supports an issue.
+- GOV-091-C32 · confirmed · no · Theorem 4 on p. 11 states both bounds. p. 21 identifies K as the number of proposition pairs.
+- GOV-091-C33 · confirmed · no · Remark 2 on p. 12 states sharpness. p. 25 constructs the agenda and thresholds.
+- GOV-091-C34 · confirmed · no · pp. 25–26 construct agendas indexed by K and establish a Fibonacci lower bound on any universally sufficient size threshold.
+- GOV-091-C35 · confirmed · no · p. 20 uses equal winning families and two complementary halves of an even electorate. Anonymity makes both halves receive the same decision.
+- GOV-091-C36 · confirmed · no · pp. 10–11 describe the default veto and give the anonymous material-conditional example. p. 20 supplies the all-voter construction.
+- GOV-091-C37 · confirmed · no · p. 21 assigns each voter a different omitted literal from the minimal contradiction and applies near-unanimity to each literal.
+- GOV-091-C38 · confirmed · no · Table 2 on p. 4 gives the two neutrality cases, with and without monotonicity.
+- GOV-091-C39 · confirmed · no · Table 2 on p. 4 distinguishes neutrality within a pair from neutrality across all issues and lists the additional non-separability condition.
+- GOV-091-C40 · confirmed · no · pp. 10–14 specify when the three characterizations continue to hold with monotonicity imposed.
+- GOV-091-C41 · confirmed · no · Figure 1 on p. 15 shows that chain of inclusions and the strongest and weakest conditions depicted.
+- GOV-091-C42 · confirmed · no · Lemma 2 on p. 17 proves inclusion of winning families along an entailment edge. Two-way reachability gives equality.
+- GOV-091-C43 · confirmed · no · Lemma 1 on p. 10 and Lemma 3 on p. 17 establish the two implications.
+- GOV-091-C44 · confirmed · no · pp. 18–19 obtain an intersection-closed and upward-closed winning family and identify its intersection as the oligarchs, with the other component supplying the default.
+- GOV-091-C45 · confirmed · no · Definition 7 and Lemma 4 on p. 27 give the chain criterion and both counts of classes.
+- GOV-091-C46 · confirmed · no · pp. 27–28 establish within-class systematicity, its global extension for non-nested agendas and monotonicity under non-simplicity.
+- GOV-091-C47 · confirmed · no · pp. 13–14 attribute the linear pooling result to earlier work and suggest that binary judgments lose information.
+- GOV-091-C48 · confirmed · no · pp. 15–16 discuss the three broad changes and identify the premise, sequential and distance approaches by name.
+- GOV-091-C49 · confirmed · no · (inference) pp. 5–6 specify finite voters and agenda and complete consistent input and output. pp. 15–16 discuss relaxing these restrictions.
+- GOV-091-C50 · confirmed · no · p. 10 explicitly leaves out the more complex fixed-odd-size condition.
+- GOV-091-C51 · confirmed · no · p. 26 leaves the sharp size threshold open and names the two candidate bounds.
+- GOV-091-C52 · confirmed · no · (inference) pp. 12–13 distinguish full preservation from the pairwise conditions. p. 28 proves existence for a pairwise condition.
+- GOV-091-C53 · confirmed · no · (inference) pp. 5–6 define an abstract aggregation map. pp. 16–28 prove its properties without observing voters or software implementations.
+- GOV-174-C01 · confirmed · no · Table 1 on p. 10 gives the initial population and issue distributions. pp. 11–12 describe candidate sampling, distance weighting, reciprocity and the .005 scaling constant.
+- GOV-174-C02 · confirmed · no · Equation 2 on p. 13 chooses the greatest sum of absolute positions across the four issues.
+- GOV-174-C03 · overstated · no · Table 2 on p. 14 gives the qualitative directions, but Equation 3 on p. 15 gives zero change at equal nonzero magnitudes, including opposite positions. (inference) The unqualified statement about movement misses that boundary case. Bidirectional updates can also have different magnitudes.
+- GOV-174-C04 · confirmed · no · Equation 4 on p. 17 defines the final concentration index. p. 33 applies it to an individual’s topics.
+- GOV-174-C05 · confirmed · no · p. 19 introduces variance and kurtosis. p. 28 describes combining them for the cross-run analysis.
+- GOV-174-C06 · confirmed · no · pp. 19–21 define expected counts from marginal activity, relative excess over expectation, and the row-specific threshold for a tie.
+- GOV-174-C07 · confirmed · no · p. 21, footnote 12, identifies the graph relation and four attitude variables used for the autocorrelation calculation.
+- GOV-174-C08 · confirmed · no · The caption of Figure 3 on p. 22 identifies the R implementation of the force-directed layout and explains the node markings.
+- GOV-174-C09 · confirmed · no · p. 30 describes initial CONCOR partitioning followed by reassessment of how each actor distributes outgoing ties until convergence.
+- GOV-174-C10 · confirmed · no · Equation 6 on p. 30 sums the two groups’ within-edge fractions after subtracting the squared degree fractions.
+- GOV-174-C11 · confirmed · no · pp. 31–32 define closure for relational neighborhoods. Figure 11 and the discussion on pp. 33–34 use actual discussions for disagreement.
+- GOV-174-C12 · confirmed · no · pp. 9–10 describe the influence-network synthesis and the weight matrices used in related models of opinion change.
+- GOV-174-C13 · confirmed · no · pp. 10–11 distinguish fixed spatial or relational opportunities from a variant that allows people to search multiple contexts.
+- GOV-174-C14 · confirmed · no · p. 7, footnote 3, attributes the growing association between voting and partisanship to Bartels.
+- GOV-174-C15 · confirmed · no · pp. 13–16 define the topic choice, opposite-sign cases and role of agreement on other issues.
+- GOV-174-C16 · confirmed · no · p. 9 reports empirical conformity effects. p. 13 attributes three explanations for increased extremity to studies of human groups.
+- GOV-174-C17 · confirmed · no · p. 17 gives 1,000 runs, the .4 cutoff, the 13% share and the frequency comparison for over 90% of the high-concentration runs.
+- GOV-174-C18 · confirmed · no · pp. 18–23 identify run 997. Figures 1–4 and the accompanying discussion show dispersed issue attention, some flattening or splitting, and persistent network integration.
+- GOV-174-C19 · confirmed · no · pp. 23–26 describe run 963. Figures 5–7 show the thinning center on issue 1, the other distributions and the network split.
+- GOV-174-C20 · confirmed · no · pp. 28–29 compare initial overlap and subsequent differences in the dominant issue’s polarization relative to the other issues.
+- GOV-174-C21 · confirmed · no · p. 30 distinguishes the earlier ideological difference at round 100 from the later change in social polarization around round 200.
+- GOV-174-C22 · confirmed · no · pp. 11–13 define actor and dyad choices. pp. 17–18 show concentration arising from that procedure in some runs.
+- GOV-174-C23 · confirmed · no · pp. 6–8 review stability or decline in most differences between demographic groups, increased polarization on a few issues and stronger partisan extremes. Changes in the levels of opinion can still run in parallel across groups.
+- GOV-174-C24 · confirmed · no · pp. 7–8 discuss segregation and limits on diverse contact. p. 13 gives the cross-party discussant result.
+- GOV-174-C25 · confirmed · no · pp. 25–26 state the share with another salient issue and interpret their positions in Figure 7 as bridging ties.
+- GOV-174-C26 · confirmed · no · pp. 32–33 give the approximate 20% initial closure and the subsequent divergence by issue and run type.
+- GOV-174-C27 · overstated · no · Figure 11 on p. 33 shows the group means of participants’ disagreement percentages falling from about 42% to 27–28%. pp. 33–34 report topic concentration varying by run type. (inference) Reporting the values as shares of conversations obscures the equal weighting of participants, whose numbers of conversations vary on p. 12.
+- GOV-174-C28 · confirmed · no · p. 30 gives 20% and 3% for a complete match of network partition to issue position.
+- GOV-174-C29 · confirmed · no · p. 33 argues that discord on secondary topics reduces the chance that another topic can displace the dominant one.
+- GOV-174-C30 · confirmed · no · Table 1 on p. 10 outlines an iteration. p. 12 gives the two draws, reciprocity and the ranges at times 1 and 500.
+- GOV-174-C31 · confirmed · no · pp. 34–35 describe actors extrapolating from selective discussions to the wider social environment.
+- GOV-174-C32 · confirmed · no · pp. 10–12 give the common initial distance, updating on interaction, and subsequent selection based on the perceived distance.
+- GOV-174-C33 · confirmed · no · p. 12 explicitly describes the alternative update at every iteration, the resulting fluctuations and the reported robustness.
+- GOV-174-C34 · confirmed · no · p. 10 includes saving information. pp. 19–21 construct a time-indexed network from cumulative observations and expected counts.
+- GOV-174-C35 · confirmed · no · pp. 17–19 give the case selection and sensitivity to the cutoff. p. 28 introduces the across-run analysis.
+- GOV-174-C36 · confirmed · no · p. 21, footnote 12, reports significant spatial autocorrelation and the range .77–.86 in this case.
+- GOV-174-C37 · confirmed · no · pp. 26–27 discuss limited cross-issue alignment and changes in bridging roles. pp. 35–36 relate single-issue polarization to social divisions.
+- GOV-174-C38 · confirmed · no · pp. 36–37 connect salience, sustained interactions, identity and mobilization and describe activists’ misperception of their chances.
+- GOV-174-C39 · confirmed · no · p. 14, footnote 7, discusses avoiding a polarizing topic in the presence of a known opponent.
+- GOV-174-C40 · confirmed · no · p. 17 describes a continuous range of concentration. p. 34, footnote 15, distinguishes diversity across the population from diversity within subgroups.
+- GOV-174-C41 · confirmed · no · (inference) pp. 9–16 specify the stylized population and response rules. pp. 35–37 discuss implications for human polarization and mobilization.
+- GOV-174-C42 · confirmed · no · (inference) pp. 10–12 describe dyad selection and updating but leave persistence after a missed contact open to different readings. pp. 14–16 leave numerical edge cases and the off-topic comparison incompletely specified.
+- GOV-174-C43 · confirmed · no · (inference) Equation 3 and the first example on p. 15 give 0.1 × 30/50 and 0.1 × 30/20, inconsistent with the two printed increments.
+- GOV-174-C44 · confirmed · no · (inference) p. 19 assigns −1.48 to issue 3 while Figure 2 on p. 20 lists −1.05 there and −1.48 for issue 4. The moment formula on p. 19 and product description on pp. 28–29 leave the plotted sign and centering unclear.
+- GOV-174-C45 · confirmed · no · (inference) On p. 31, Figure 9 plots modularity against polarization of the leading issue. Its caption describes a different measure, which appears in Figure 10 on p. 32.
+- GOV-174-C46 · confirmed · no · (inference) pp. 28–32 compare runs grouped by their eventual outcome using a two-block partition. This leaves other possible partitions and causal necessity untested.
+- 
+- ## Omissions
+- 
+- Note · Ref · What is missing · Material
+- ---|---|---|---
+- GOV-004 · p. 15, p. 30 · Tambe argues that deeply nested cooperation favors integration with the agent architecture. He identifies team operators, group state and restrictions on modifying it as the minimum changes, while keeping the rest of STEAM in a replaceable rule module. · yes
+- GOV-004 · p. 19 · A dependency failure affecting just one participant has a distinct repair path. The dependent participant can find another role-holder to depend on, including another subteam, without replacing the original role-holder for everyone. · yes
+- GOV-004 · pp. 21–22 · The commitment estimate rises with competing next operators or when the next team adds members who did not share the previous step. It falls for a sole next choice executed by the same team or a subset. The author also specifies how the number of substitutes changes the estimated threat from one failed disjunctive role. · no
+- GOV-004 · pp. 23, 28 · The rule counts distinguish reuse across domains from reuse across operators within a domain. The phase analysis also compares whole team activity with activity after excluding subteams, exposing variation in subgroup participation. · no
+- GOV-091 · pp. 7–8 · The preference agenda over three or more alternatives meets both obstruction conditions, yielding the Arrow case. For the baseline non-dictatorship theorem with monotonicity imposed, total blocking alone suffices for impossibility. · yes
+- GOV-091 · p. 9 · Footnote 7 distinguishes an earlier notion of oligarchy that takes the intersection of the oligarchs’ ballots. Dropping the default under that definition can leave issues undecided. · no
+- GOV-091 · pp. 11–12 · Theorem 4 and Corollary 3 also permit anonymity to be imposed along with monotonicity. Their veto-free rules already preserve unanimity and exclude oligarchy, strengthening what can be required simultaneously. · yes
+- GOV-174 · pp. 6–8 · The reviewed US evidence distinguishes party sorting, selective recruitment and activist feedback from broad public radicalization. It also describes professionalization and increasing homogeneity of voluntary associations as a channel through which opportunities for cross-group contact diminish. · yes
+- GOV-174 · p. 11 · The authors distinguish the availability of similar people in a group from a person’s preference for similar discussants. They explicitly model the latter, citing empirical evidence that people exercise choice within groups. Footnote 5 describes an earlier dynamic model by Carley in which shared information changes the likelihood of later interaction. · yes
+- GOV-174 · pp. 12, 14–15 · The authors distinguish two routes to little opinion change. Indifferent people seldom discuss the issue, while strongly committed people change less per discussion. They cite prior human evidence that moderately interested people are most susceptible, and say that varying the update scale changes the speed while preserving substantive outcomes. · yes
+- GOV-174 · p. 15 · The authors argue that people recall exceptional persuasive conversations more readily than the small changes accumulated through routine exchanges. This observation bears on memory and on retrospective accounts of influence. · no
+- GOV-174 · pp. 36–37 · The authors propose that overestimating support can change the mobilization outcome itself. Activists may undertake efforts they otherwise would abandon, turning a poor initial prospect into a real achievement. · no
+- 
+- ## Version, kinds, copying and coverage
+- 
+- Note · Check · Result
+- ---|---|---
+- GOV-004 · version · ok — p. 1 gives the JAIR volume, page span, and September 1997 publication date.
+- GOV-004 · shorter version · ok — The published article runs from printed 83 through 124, matching the 42-page held file.
+- GOV-004 · evidence kinds · ok — The explicit assent condition is theoretical. The STEAM policies and experiments describe software agents.
+- GOV-004 · copying · ok — The notes restate the rules and results. A normalized word comparison found no 15-word match in the substantive note or claims.
+- GOV-004 · coverage · ok — The recorded reader images correspond to the pages listed. The body and appendix examples, start of references on p. 39 and separate online appendix mentioned on p. 2 agree with the log.
+- GOV-091 · version · ok — The journal, volume, printed span and online date all match p. 1.
+- GOV-091 · shorter version · ok — The held PDF runs continuously from printed 1067 to 1095, the publication span on p. 1.
+- GOV-091 · evidence kinds · ok — The ballots, manipulation assumptions and results are formal. The introductory institutional examples supply motivation.
+- GOV-091 · copying · ok — The theorem conditions and constructions are restated. A normalized word comparison found no 15-word match in the substantive note or claims.
+- GOV-091 · coverage · ok — The reader image inventory agrees with the log. The proofs end and references begin on p. 28. The anomalies logged on pp. 18, 20 and 26 are visible in the held pages.
+- GOV-174 · version · ok — The cover on p. 1 identifies ISERP Working Paper 06-07 and September 2006.
+- GOV-174 · shorter version · ok — The cover identifies the working paper. The held materials supply no published page span for comparison.
+- GOV-174 · evidence kinds · ok — The note assigns human evidence to the cited studies and formal evidence to the simulated opinions and interactions.
+- GOV-174 · copying · ok — The model, measures and findings are restated. A normalized word comparison found no 15-word match in the substantive note or claims.
+- GOV-174 · coverage · ok — The reader image inventory matches the logged pages and covers the model table, equations and eleven figures. The discussion concludes on p. 37 and the rest is back matter.
+- 
+- ## Summary
+- 
+- - GOV-004 had 58 confirmed, 0 wrong, 0 unsupported, 1 overstated and 0 wrong_page.
+- - GOV-091 had 53 confirmed, 0 wrong, 0 unsupported, 0 overstated and 0 wrong_page.
+- - GOV-174 had 44 confirmed, 0 wrong, 0 unsupported, 2 overstated and 0 wrong_page.
+- - Material omission in GOV-004 (p. 15, p. 30). Tambe argues that deeply nested cooperation favors integration with the agent architecture. He identifies team operators, group state and restrictions on modifying it as the minimum changes, while keeping the rest of STEAM in a replaceable rule module.
+- - Material omission in GOV-004 (p. 19). A dependency failure affecting just one participant has a distinct repair path. The dependent participant can find another role-holder to depend on, including another subteam, without replacing the original role-holder for everyone.
+- - Material omission in GOV-091 (pp. 7–8). The preference agenda over three or more alternatives meets both obstruction conditions, yielding the Arrow case. For the baseline non-dictatorship theorem with monotonicity imposed, total blocking alone suffices for impossibility.
+- - Material omission in GOV-091 (pp. 11–12). Theorem 4 and Corollary 3 also permit anonymity to be imposed along with monotonicity. Their veto-free rules already preserve unanimity and exclude oligarchy, strengthening what can be required simultaneously.
+- - Material omission in GOV-174 (pp. 6–8). The reviewed US evidence distinguishes party sorting, selective recruitment and activist feedback from broad public radicalization. It also describes professionalization and increasing homogeneity of voluntary associations as a channel through which opportunities for cross-group contact diminish.
+- - Material omission in GOV-174 (p. 11). The authors distinguish the availability of similar people in a group from a person’s preference for similar discussants. They explicitly model the latter, citing empirical evidence that people exercise choice within groups. Footnote 5 describes an earlier dynamic model by Carley in which shared information changes the likelihood of later interaction.
+- - Material omission in GOV-174 (pp. 12, 14–15). The authors distinguish two routes to little opinion change. Indifferent people seldom discuss the issue, while strongly committed people change less per discussion. They cite prior human evidence that moderately interested people are most susceptible, and say that varying the update scale changes the speed while preserving substantive outcomes.
+- 
+
+### V-2
+
+- GOV-008 had 84 confirmed, 0 wrong, 1 unsupported, 1 overstated, 0 wrong_page.
+- GOV-009 had 39 confirmed, 0 wrong, 0 unsupported, 1 overstated, 0 wrong_page.
+- GOV-017 had 35 confirmed, 0 wrong, 0 unsupported, 1 overstated, 0 wrong_page.
+- Material claim GOV-008-C15 (pp. 38–39). The prose describes updating attributes, while the displayed Speak operation stops after preparing and checking the update expressions.
+- Material claim GOV-017-C23 (p. 5). The relationship between constitutive and regulative norms is a research question. The paper does not derive applicability conditions for duties or permissions.
+- GOV-017 evidence kinds problem (pp. 4–5). C22 treats the authors’ argument for a representational choice as a formal finding, and C23 should distinguish its definitions from the open question.
+- Material omission in GOV-008 (pp. 15–16). The committee example distinguishes asymmetric role powers. A member may be barred from chair actions while a chair may assume members’ responsibilities. This is a concrete example of role substitution.
+- Material omission in GOV-008 (p. 35). Leaving the institution requires reaching its exit scene and checking for other active scene participation by the same parent. The lifecycle summary omits that constraint on an agent with concurrent roles.
+- Material omission in GOV-008 (pp. 36–38). (inference) The prose restricts speech to participants in the current scene. Schema 38 declares a speaker input but gives no predicate connecting that input to scene membership or to the sender field. The model’s stated admission rule and its formal expression therefore differ.
+- Material omission in GOV-008 (pp. 40–41). (inference) Schema 42 asks whether a common result of enabling the AND branches exists, but does not equate that result to the new transition state. This is separate from the inconsistency in the later target-selection predicate.
+- Material omission in GOV-008 (p. 48). The review gives a substantive rationale for permitting violations. A norm may conflict with a collective goal, and an agent’s breach may help the group. Under central enforcement and full observation a breach can trigger a specified secondary duty. The page also distinguishes the domain vocabulary’s constitutive role from procedural scene rules and functional constraints and updates.
+- Material omission in GOV-008 (pp. 47–48). In the authors’ comparison, ORA4MAS allows direct interaction with other agents and artefacts and supports the equivalent of one scene. This limits the equivalence to the centrally mediated, multi-scene architecture.
+- Material omission in GOV-008 (pp. 49–51). The conclusion claims commitments propagate between scenes, although explicit commitment records, lifecycle operations and reasoning are proposed extensions. (inference) A claim about propagating institutional effects gives different implementation evidence from a specified commitment-management operation.
+- Material omission in GOV-009 (pp. 4–5). The planning comparison distinguishes scoring complete candidate solutions in advance from reasoning over choices during execution. The authors cite the growth in possible execution paths and uncertainty about future applicability as reasons for the latter design.
+- Material omission in GOV-009 (p. 6). The survey also covers BDI argumentation for desires, intentions and plans requiring a total plan order, per-plan numeric values with limited support for conditional or global preferences, and the GOAL language’s temporal-logic action filtering with a fallback when no action satisfies preferences.
+- Material omission in GOV-009 (p. 7). The survey discusses utility-guided actions, situational plan values, preference-guided plan generation in DT-Golog, hierarchy summaries for avoiding conflicts and exploiting synergies, and Petri-net representations of goals and plans. These are alternative methods with different inputs and decision points.
+- Material omission in GOV-009 (pp. 21–22). The authors allow even the first choice of an atomic preference to carry a nonminimum numeric value. This changes the cost of missing it relative to other preferences and permits a conditional preference to take precedence.
+- Material omission in GOV-009 (pp. 27, 31–32). (inference) The implementation records plan properties on success. The backpacker’s conditional airline and airport preferences depend on the parent transport outcome, while Table 2 shows both choices finishing before the flight plan. The reported itinerary alone cannot establish that the guards directed the dependent choices.
+- Material omission in GOV-009 (pp. 34–35). (inference) Table 8 gives the suitcase a zero cost-minimization penalty despite a cheaper remaining bag, and its reported total exceeds the sum of the displayed components. The prose and execution favor the bag. This limits reproduction of the final rescoring from the table.
+- Material omission in GOV-017 (p. 2). Gibbs distinguishes a group’s evaluation of proper conduct, its expectations of actual conduct and its reactions to conduct. Therborn separately distinguishes personal or moral norms outside institutions from institutional roles with associated expectations, rights and duties (continued on p. 3).
+- Material omission in GOV-017 (p. 3). Therborn also describes factors that can impede changes to an individual’s norms, including changes in social circumstances or agents’ interpretation of the norm. This qualifies the account of acquisition and reinforcement. Meyer and Wieringa distinguish systems requiring normative concepts for their specification.
+- Material omission in GOV-017 (p. 4). The authors’ second objection to Jones and Carmo concerns the system boundary. A normative system, in their account, excludes the agents themselves, whereas the normative multiagent system combines agents with one or more normative systems.
+
+- # V-2
+- Notes checked: GOV-008, GOV-009, GOV-017
+- 
+- ## Claims
+- 
+- Claim · Verdict · Material · Evidence
+- ---|---|---|---
+- GOV-008-C01 · confirmed · no · The worked pair examples distinguish a typed record and its predicate from an operation relating two records (pp. 53–54).
+- GOV-008-C02 · confirmed · no · Schema 14 includes the role-relation and scene-network structures. The language parameters are introduced separately (p. 22, p. 13).
+- GOV-008-C03 · confirmed · no · Figure 2 includes base types, an inheritance relation and relations over concepts (p. 11).
+- GOV-008-C04 · confirmed · no · Figure 3 and Schema 1 distinguish type, label, current value and default. The prose identifies required attributes that need startup values (p. 11).
+- GOV-008-C05 · confirmed · no · The bid example tests an incoming value against a previous binding plus an increment (p. 12).
+- GOV-008-C06 · confirmed · no · Figure 5 illustrates assignment from an expression and the fee example uses a bound value (p. 13).
+- GOV-008-C07 · confirmed · no · The committee example distinguishes role restrictions and subsumption. Schema 4 constrains the endpoints of role relations (pp. 15–16).
+- GOV-008-C08 · confirmed · no · Schema 5 gives a message pattern including roles and time. Schema 36 requires concrete participants, time and content (p. 17, p. 36).
+- GOV-008-C09 · confirmed · no · Schemas 6–8 attach predicates and effects to lines and pauses and specify conversation places, role access, limits and multiplicity (pp. 17–18).
+- GOV-008-C10 · confirmed · no · The network specifies role groups, arc labels and transition modes. A new-mode arc permits scene creation (pp. 19–22).
+- GOV-008-C11 · confirmed · no · Schema 15 identifies an agent process by its parent, instance and current authorized role. The parent can have several processes (pp. 28–29).
+- GOV-008-C12 · confirmed · no · The variable-specific arrival queues feed candidate groups watching particular destinations. Group eligibility and eventual admission are separate operations (pp. 29–30, pp. 39–42).
+- GOV-008-C13 · confirmed · no · Schemas 26–29 assemble the component records, institutional attributes, history relation and role register (pp. 32–33).
+- GOV-008-C14 · confirmed · no · The described operations start an institution, authorize and admit agents, and close and remove scenes after the closing conditions hold (pp. 34–35, p. 43).
+- GOV-008-C15 · overstated · yes · The prose requires effects after a valid utterance. Schema 38 computes grounded update expressions and checks their language, but never assigns their results to the affected attributes. Calling this an applied update overstates what the displayed operation specifies (pp. 37–39).
+- GOV-008-C16 · confirmed · no · The Timeout predicate advances to the destination after elapsed time exceeds the pause duration (p. 39).
+- GOV-008-C17 · confirmed · no · The narrative and Table 4 distinguish a price adjustment after silence, a rejected bid, and a successful bidder (pp. 24–26).
+- GOV-008-C18 · confirmed · no · Figure 13 and the AMELI description identify the four infrastructure responsibilities, including individual governors (pp. 45–46).
+- GOV-008-C19 · confirmed · no · The editor supplies XML and checks language, structure and liveness. The authors explicitly limit the range of implemented checks (pp. 46–47).
+- GOV-008-C20 · confirmed · no · The toolkit description names its simulator, agent-development support and web interface for people (p. 46).
+- GOV-008-C21 · confirmed · no · The review describes the consistency test before updating facts and both scene-level and institution-level norm management (p. 49).
+- GOV-008-C22 · confirmed · no · The review gives public semantics to communicative acts and describes commitment creation, modification and discharge (p. 49).
+- GOV-008-C23 · confirmed · no · LCC passes dialogue state, the current move label and the protocol or its remainder between participants (p. 50).
+- GOV-008-C24 · confirmed · no · The proposed architecture attaches local plug-ins to agents and separates partner discovery, negotiation and enactment (p. 50).
+- GOV-008-C25 · confirmed · no · The comparison describes MOISE+ role restrictions and ORA4MAS artefact interfaces (p. 48).
+- GOV-008-C26 · confirmed · no · The other metamodel gives agents powers, constrains interactions through conventions and obligations, and ties institutional attribute changes to institutional actions (p. 50).
+- GOV-008-C27 · confirmed · no · OMNI spans three component types and three abstraction levels. Scripts connect scenes around collective goals (p. 50).
+- GOV-008-C28 · confirmed · no · The contracting work uses temporal obligations, a hierarchy of norms, consistency management and a prototype tracking obligations (pp. 50–51).
+- GOV-008-C29 · unsupported · no · The main finding about answer-set tools and multi-institution interaction is supported. The specific catalogue of encoding inputs in the technique row is an unlabelled reconstruction (p. 51).
+- GOV-008-C30 · confirmed · no · The description of Artikis attributes implementation and formalization to event calculus and cites work on institutional change (p. 51).
+- GOV-008-C31 · confirmed · no · The movie example separately specifies majority assent and the update after all members have cast votes (p. 10).
+- GOV-008-C32 · confirmed · no · Voting polls occur in the application list without a worked voting evaluation there (p. 52).
+- GOV-008-C33 · confirmed · no · Permissible utterances depend on roles, the present place, and preceding exchanges that supply context (pp. 16–19).
+- GOV-008-C34 · confirmed · no · The discussion links commitment protocols, LCC negotiation and the two phases of agreement-based coordination (pp. 49–50, pp. 52–53).
+- GOV-008-C35 · confirmed · no · The auction example supplies separate incompatibility pairs for auctioneer with buyer and with seller (p. 23).
+- GOV-008-C36 · confirmed · no · Figures 9 and 10 require an empty purchase record for direct exit and coordinate four staff roles after the supervisor signals closure (pp. 26–27).
+- GOV-008-C37 · confirmed · no · Figure 13 separates admission and global state management from local scene and movement responsibilities. All participant interactions use governors (p. 45).
+- GOV-008-C38 · confirmed · no · Schema 30 holds design fixed. The proposed extensions include editing protocols, adding scenes and extending vocabulary (p. 34, p. 52).
+- GOV-008-C39 · confirmed · no · The LCC discussion explicitly extends dynamic agreement to protocol, vocabulary and commitments (p. 50).
+- GOV-008-C40 · confirmed · no · The guest designation, authorization map and transition conditions are stated in the role, admission and movement specifications (p. 16, p. 35, pp. 40–42).
+- GOV-008-C41 · confirmed · no · The guard in Schema 38 applies to the candidate extended history before the place changes. The prose describes effects on attributes (pp. 38–39).
+- GOV-008-C42 · confirmed · no · The underfunded branch in the narrative returns the buyer to the bidding state and drops the bid (p. 26).
+- GOV-008-C43 · confirmed · no · The governance discussion distinguishes preventing invalid acts from responding to violations, including procedures for partially observed wrongdoing (pp. 48–49).
+- GOV-008-C44 · confirmed · no · Exceeding credit triggers a sanction, and resuming participation requires account reactivation in the traditional market (p. 23).
+- GOV-008-C45 · confirmed · no · The discussion gives inactivity as the reason for pauses and describes the threshold for a move (p. 17, p. 39).
+- GOV-008-C46 · confirmed · no · The institution regulates attempted public actions and leaves internal decision processes to participants (pp. 7–8, p. 45).
+- GOV-008-C47 · confirmed · no · The openness assumptions allow different architectures, goals and owners. Human interfaces are described among the tools (p. 3, p. 46, pp. 51–52).
+- GOV-008-C48 · confirmed · no · Table 3 sets the role limits and disables multiple instances. The authors present these values as choices for the example (p. 24, p. 26).
+- GOV-008-C49 · confirmed · no · The authors motivate replicated local scenes by the size and limited knowledge of open groups, including benefits for privacy (p. 5).
+- GOV-008-C50 · confirmed · no · Schemas 8 and 11 specify local dialogue, membership and movement among scenes (pp. 18–21).
+- GOV-008-C51 · confirmed · no · The parent/process distinction accommodates multiple roles, while the paper describes role incompatibility and leaves concurrent integrity enforcement open (p. 23, pp. 27–29, p. 47).
+- GOV-008-C52 · confirmed · no · A guest can request role access. The text presents more detailed access-control policies as refinements (p. 16, p. 35).
+- GOV-008-C53 · confirmed · no · The authors discuss processes for determining blame under limited observation and list online dispute resolution as an application (p. 48, p. 52).
+- GOV-008-C54 · confirmed · no · Table 9 distinguishes operations requested by participants from runtime operations, including timeouts, moves and scene removal (p. 44).
+- GOV-008-C55 · confirmed · no · The erroneous design in Table 11 drops the auctioneer’s leaving place while retaining its entry (p. 47).
+- GOV-008-C56 · confirmed · no · (inference) The check uses graph closure while the operational rules also need suitable partners, capacity and successful guards (p. 18, p. 30, p. 39, p. 47).
+- GOV-008-C57 · confirmed · no · The authors separate individual recollection from lasting public effects and use a duty to pay as their example (p. 3, p. 28).
+- GOV-008-C58 · confirmed · no · The history type is a sequence recording moves and bindings. Schema 28 adds an institution-wide history relation and attributes (p. 30, pp. 32–33).
+- GOV-008-C59 · confirmed · no · The processing narrative retrieves the latest prior binding and describes reversing the extension on failure (pp. 37–39).
+- GOV-008-C60 · confirmed · no · Waiting records retain selections and arrivals. Schemas 44 and 45 describe changing the selected targets (pp. 29–31, pp. 42–43).
+- GOV-008-C61 · confirmed · no · (inference) Schema 29 starts with empty system history. Schema 47 removes closed instances without specifying a durable archive or recovery procedure (p. 33, p. 43).
+- GOV-008-C62 · confirmed · no · The proposed extensions store commitment sets or normative positions, with corresponding update and coordination operations (pp. 49–51).
+- GOV-008-C63 · confirmed · no · The introduction and evaluation describe how to represent a conventional institution using role protocols and a shared operational specification (p. 4, p. 46).
+- GOV-008-C64 · confirmed · no · The mechanism-design discussion describes varying conventions to explore outcomes with software agents or people (p. 7).
+- GOV-008-C65 · confirmed · no · The authors report type and syntax checking, partial automated coverage in the editor, and a manual test on an erroneous design (p. 8, pp. 46–47).
+- GOV-008-C66 · confirmed · no · In the traditional market, tied or underfunded bids trigger a higher restart price, and a sale immediately debits the buyer (p. 23).
+- GOV-008-C67 · confirmed · no · The example permits buyers to leave only at auction end. The coordinated staff move changes the market flag in Figure 10 (pp. 26–27).
+- GOV-008-C68 · confirmed · no · The application list distinguishes several classes and gives examples from markets through participatory simulations (p. 52).
+- GOV-008-C69 · confirmed · no · The prescribed setting assumes agents can comply with public interaction conventions. The concrete grounding of terms, identities and entitlements is left open (pp. 5–8, p. 52).
+- GOV-008-C70 · confirmed · no · The authors explicitly exclude collisions in this example and rule out parallel Dutch auction instances (p. 23, p. 26).
+- GOV-008-C71 · confirmed · no · The evaluation identifies unresolved concurrency issues and the absence of automated translation and general tool-level correctness proofs (pp. 46–47).
+- GOV-008-C72 · confirmed · no · (inference) The evaluation presents design and reachability examples. Application classes are listed without comparative trials or performance measurements (p. 47, p. 52).
+- GOV-008-C73 · confirmed · no · The proposed extensions add norm and commitment operations. The authors leave the merits of commitment-based scene specifications open (pp. 48–50).
+- GOV-008-C74 · confirmed · no · (inference) Schema 13 lines 1–2 put the question mark on inarcs, whereas the narrative and Figure 9 put it on outarcs (pp. 21–22, p. 26).
+- GOV-008-C75 · confirmed · no · (inference) Schema 13 line 8 tests role membership in the domain of the access function. The prose requires joint access to a single place (pp. 21–22).
+- GOV-008-C76 · confirmed · no · (inference) Table 4 reuses the same bid pattern in two lines. Schema 38 selects a unique move from pattern matching before applying its constraints (p. 25, pp. 37–38).
+- GOV-008-C77 · confirmed · no · (inference) Table 4 gives equality for withdrawal and a reserve ceiling for announcing sale. The narrative allows withdrawal below reserve and describes the sale following a funded bid (pp. 24–26).
+- GOV-008-C78 · confirmed · no · (inference) Schema 7 carries constraints and actions and Table 4 attaches a price reduction to the pause. Schema 39 tests time and changes place (p. 18, p. 25, p. 39).
+- GOV-008-C79 · confirmed · no · (inference) Schema 20 line 13 requires closure for an empty process set. Schema 21 includes that schema and requires an empty, open instance (p. 31).
+- GOV-008-C80 · confirmed · no · (inference) Schema 33 overwrites the authorization entry. The surrounding text mentions credentials, while Schema 15 requires the active role to be authorized (p. 29, p. 35).
+- GOV-008-C81 · confirmed · no · (inference) The movement checks test the moving process and its allowed roles. The auction’s incompatibility relation is separate from those tests (p. 23, pp. 40–42).
+- GOV-008-C82 · confirmed · no · (inference) The AND check requires OR consistency for each individual target, yet OR consistency requires the opposite mode of the same transition (p. 42).
+- GOV-008-C83 · confirmed · no · (inference) The arc type definitions attach a mode to InArc, while Schema 11 uses an undefined mode to identify its inarcs (pp. 20–21).
+- GOV-008-C84 · confirmed · no · (inference) Applying both unions in Schema 13 to every scene forces empty roles at the two endpoints because the corresponding arc sets are empty under Schema 11 (pp. 21–22).
+- GOV-008-C85 · confirmed · no · (inference) Schema 38 constructs the candidate history in line 20, then uses the primed history in line 25 without an equation connecting them (pp. 38–39).
+- GOV-008-C86 · confirmed · no · (inference) Schema 43 quantifies a single process for the move and checks role and capacity. It omits the destination-group record described earlier (pp. 29–30, pp. 41–42).
+- GOV-009-C01 · confirmed · no · The library of alternative plans forms OR branches at goals, whereas all subgoals of a plan must succeed. Figure 1 depicts both (pp. 7–8).
+- GOV-009-C02 · confirmed · no · Definitions 1 and 2 qualify and merge summaries. The accommodation example keeps a nested reference and also supplies a merged quality property (pp. 13–14).
+- GOV-009-C03 · confirmed · no · The hotel example includes both failed and successful spending in its possible total, under an explicit no-refund assumption (pp. 10–11).
+- GOV-009-C04 · confirmed · no · Definitions 3–6 specify increasing preference values, single-predicate resource preferences, and optional guards on runtime information (pp. 15–16).
+- GOV-009-C05 · confirmed · no · Definition 7 interpolates between resource bounds. The authors allow a separate factor for each plan (p. 17).
+- GOV-009-C06 · confirmed · no · Definition 8 gives property and path tests, maximum for conjunction, minimum for disjunction, and separate resource procedures (pp. 18–20).
+- GOV-009-C07 · confirmed · no · The two proposed minimizers, fallback inequalities and closest-estimate equality test are explicit. The prose supplies the intended tie-break (pp. 18–20).
+- GOV-009-C08 · confirmed · no · Definitions 9–11 score the first matching alternative, default and guard. The plan selector sums scores and sorts them ascending (pp. 20–22).
+- GOV-009-C09 · confirmed · no · Algorithm 1 finds the nearest common plan ancestor and translates cross-branch dependencies to its immediate subgoals (pp. 24–26).
+- GOV-009-C10 · confirmed · no · Algorithm 2 uses decreasing priority and tests its move to the end against earlier orderings. Ties have no fixed processing order (pp. 25–27).
+- GOV-009-C11 · confirmed · no · The implementation description gives the approximate code size and the master- and meta-level hooks and their timing (p. 27).
+- GOV-009-C12 · confirmed · no · TRAC’s supervisor can eliminate otherwise available plans by their features in a particular context (pp. 5–6).
+- GOV-009-C13 · confirmed · no · The authors allow goals to be fulfilled another way if the preferred plan fails its platform context condition (pp. 3–4, p. 38).
+- GOV-009-C14 · confirmed · no · The implementation orders accommodation first so that a later airline choice can depend on the actual hotel booking (p. 28).
+- GOV-009-C15 · confirmed · no · Table 2 records the cheaper successful runs. Table 4 records both higher totals and shows the bag and three-star fallback (pp. 32–33).
+- GOV-009-C16 · confirmed · no · Tables 4–8 show both initial tie outcomes and how the score for minimum expenditure changes after failures (pp. 33–35).
+- GOV-009-C17 · confirmed · no · Definitions 9–10 introduce separate execution records. The implementation updates statuses, successful properties and expenditure up the goal tree (pp. 20–21, p. 27).
+- GOV-009-C18 · confirmed · no · Definition 10 tests presence or absence of a recorded property pair, goal-set membership, and an expenditure threshold (p. 21).
+- GOV-009-C19 · confirmed · no · The minimizer excludes failed alternatives. Jadex also consults the stored failure status when returning a plan (p. 19, p. 27).
+- GOV-009-C20 · confirmed · no · Table 4 includes a successful payment and its recorded means in each run despite subsequent failure of the corresponding lodging plan (p. 33).
+- GOV-009-C21 · confirmed · no · The authors cite possible learning from prior executions while leaving the choice of learning procedure open (p. 17).
+- GOV-009-C22 · confirmed · no · The dialogue system gathers local decisions from users, learns them over time and differs from the authors’ predefined property preferences (p. 5).
+- GOV-009-C23 · confirmed · no · The no-preference baseline uses random plan choice and arbitrary scheduling. Table 1 gives the factors for the extended case’s 200 outcomes (p. 28, p. 30).
+- GOV-009-C24 · confirmed · no · The implementation initially allows either airline, and the five-star fallback causes the Jetstar preference to apply (p. 28).
+- GOV-009-C25 · confirmed · no · Table 2 gives the observed luggage and travel choices. Table 3 shows the equal totals and opposing contributions from transport mode and money (pp. 31–32).
+- GOV-009-C26 · confirmed · no · Table 9 shows different luggage after hotel failure. The text explains how the lodging preference applies at both levels of the tree (pp. 35–37).
+- GOV-009-C27 · overstated · no · The qualitative timing report and authors’ explanation are accurate. The proposed evaluation holds the platform in common and compares similarly skilled groups with and without its preference extension. The wording about comparing across platforms goes beyond p. 28.
+- GOV-009-C28 · confirmed · no · The authors defer satisfaction analysis and formal semantics, disavow an ordering optimum and describe the evaluation as illustrative (p. 8, p. 18, pp. 27–28).
+- GOV-009-C29 · confirmed · no · The stated scope excludes other BDI-cycle decisions, and context conditions can exclude a plan before its preference score directs selection (p. 6, p. 8, p. 38).
+- GOV-009-C30 · confirmed · no · The proposed ordering ignores current conditions. A worked example shows an unsatisfied request that an intermediate insertion could fulfill (pp. 25–27).
+- GOV-009-C31 · confirmed · no · The authors explicitly defer conflict detection and analysis of interactions between preferences over different branches (p. 39).
+- GOV-009-C32 · confirmed · no · The implementation is scoped to consumables. Future examples distinguish simultaneous and cumulative channel use (p. 11, p. 39).
+- GOV-009-C33 · confirmed · no · The discussion questions whether users really prefer its technical expressions and identifies ambiguity in duplicated property annotations (pp. 38–40).
+- GOV-009-C34 · confirmed · no · The authors warn that actual consumption can depart substantially from the plan-specific estimate (p. 17).
+- GOV-009-C35 · confirmed · no · (inference) Definition 10 treats absence of a specific recorded pair as sufficient for an inequality guard. Definition 8 also needs a matching property (p. 18, p. 21).
+- GOV-009-C36 · confirmed · no · (inference) The intended result realizes one value per property. The conjunction test combines separate summary checks that can succeed on different alternatives (p. 11, p. 18).
+- GOV-009-C37 · confirmed · no · (inference) Definition 8’s second minimum uses an unrestricted comparison index, although the explanatory text first filters to minimum necessary consumption (p. 18, p. 20).
+- GOV-009-C38 · confirmed · no · (inference) Definition 12 counts formulas. Algorithm 1 increments inside nested loops on goal pairs, which permits repeated support from one formula (p. 23, p. 26).
+- GOV-009-C39 · confirmed · no · (inference) The prose calls the condition conjunctive while the displayed luggage condition has one test. Table 9 also records a debit taxi payment despite the credit preference (p. 29, pp. 35–36).
+- GOV-009-C40 · confirmed · no · The ranked-list sketch advances to the next candidate. The resource-minimization example and failure tables instead recompute relative scores after excluding failed candidates (p. 19, p. 22, pp. 33–35).
+- GOV-017-C01 · confirmed · no · The weak-agency account combines autonomous control with action initiated by the agent, response to its surroundings and social interaction (p. 2).
+- GOV-017-C02 · confirmed · no · Verhagen’s first proposed coordination mechanism is central control, which the authors say threatens individual autonomy (p. 2).
+- GOV-017-C03 · confirmed · no · The second possibility locates social laws within the agents as a source of control (p. 2).
+- GOV-017-C04 · confirmed · no · Structural coordination includes norm learning. Therborn’s later account gives three channels of socialization and reinforcement through incentives and sanctions (pp. 2–3).
+- GOV-017-C05 · confirmed · no · Therborn distinguishes norms that constitute membership and activity, prescribe contributions and allocate outcomes in a social system (pp. 2–3).
+- GOV-017-C06 · confirmed · no · The criterion is expressed in terms of deductive consequences, including a case paired with a normative solution (p. 3).
+- GOV-017-C07 · confirmed · no · The boxed definition covers discretion to comply and the extent and manner in which agents may alter explicit norms (p. 4).
+- GOV-017-C08 · confirmed · no · The authors place domain-specific obligations and prohibitions among constraints whose violation can lead to sanctions (p. 4).
+- GOV-017-C09 · confirmed · no · They recommend a domain-independent account, citing deontic treatment of permissions, secondary obligations and change over time (pp. 4–6).
+- GOV-017-C10 · confirmed · no · Searle’s account connects constitutive rules with institutional roles. Their formal relation to regulative norms is posed as a research issue (p. 5).
+- GOV-017-C11 · confirmed · no · The authors mention negotiation as a source of norms and protocols being developed to support their formation (p. 5).
+- GOV-017-C12 · confirmed · no · Contract breach illustrates why sanctioning and monitoring machinery, such as designated institutional agents, is needed (pp. 4–5).
+- GOV-017-C13 · confirmed · no · The cited architecture studies decision-making under desires and obligations (p. 5).
+- GOV-017-C14 · confirmed · no · The example raises access across providers and higher-level regulation of their local rules. The bibliographic entry identifies the application (p. 5, p. 7).
+- GOV-017-C15 · confirmed · no · The future-work discussion explicitly mentions combining BDI action models with models of normative action (p. 6).
+- GOV-017-C16 · confirmed · no · Norm negotiation and mechanisms for producing norms appear in the discussion of electronic institutions (p. 5).
+- GOV-017-C17 · confirmed · no · The resource-sharing example distinguishes cross-provider authorization from coordination of local policies (p. 5).
+- GOV-017-C18 · confirmed · no · The authors distinguish equilibrium under current rules from adapting the rules to circumstances. The boxed definition includes amendment powers (pp. 3–4).
+- GOV-017-C19 · confirmed · no · The account lists imposed or designed norms and norms that arise spontaneously or through negotiation (p. 5).
+- GOV-017-C20 · confirmed · no · The conceptual definition permits breaches, and contrary-to-duty reasoning covers resulting obligations (pp. 3–4).
+- GOV-017-C21 · confirmed · no · The examples separate monitoring contractual conduct from applying penalties, and name policing agents as possible enforcers (pp. 4–5).
+- GOV-017-C22 · confirmed · no · The authors question the suitability of domain constraints for expressing permission to access a resource and motivate deontic representation. This is their design argument (pp. 4–5).
+- GOV-017-C23 · overstated · yes · Therborn distinguishes creating roles from regulating behavior. The authors ask how counts-as rules relate to duties and permissions. They do not specify the applicability conditions implied by the finding (pp. 2–3, p. 5).
+- GOV-017-C24 · confirmed · no · Legislators and police illustrate making and enforcing rules, and the contract example identifies monitoring as an enforcement dependency (pp. 3–5).
+- GOV-017-C25 · confirmed · no · The definition gives the normative system responsibility for specifying the method and bounds of agent-led norm change (p. 4).
+- GOV-017-C26 · confirmed · no · The authors cite the loss of a meaningful violation response when a specification makes a prohibited behavior impossible (pp. 3–4).
+- GOV-017-C27 · confirmed · no · Therborn’s account describes channels through which norms are acquired or propagated and how incentives or sanctions reinforce them (p. 3).
+- GOV-017-C28 · confirmed · no · (inference) Keeping an accessible representation of mutable rules follows from checking and amending the explicit norms described in the definition (pp. 3–4).
+- GOV-017-C29 · confirmed · no · The introduction links individual conduct to system-level outcomes and sets coordination in tension with autonomy (pp. 1–2).
+- GOV-017-C30 · confirmed · no · Therborn distinguishes normative, goal-directed and emotion-based action by their motivating considerations (pp. 2–3).
+- GOV-017-C31 · confirmed · no · The paragraph below the definition expressly leaves agents’ internal mechanisms and the expression of norms in behavior open (p. 4).
+- GOV-017-C32 · confirmed · no · The authors criticize Jones and Carmo’s treatment of agent control even as they accept the possibility of deviation from an ideal (p. 4).
+- GOV-017-C33 · confirmed · no · The authors identify cognitive abilities and their connection with collective normative properties as going beyond the two representation approaches (pp. 4–5).
+- GOV-017-C34 · confirmed · no · They describe the absence of an integrated model and identify implementable normative-action models among the remaining research tasks (pp. 5–6).
+- GOV-017-C35 · confirmed · no · (inference) The abstract and concluding agenda present definitions and research problems. No empirical comparison establishes performance for human or artificial groups (pp. 1–6).
+- GOV-017-C36 · confirmed · no · (inference) The examples identify roles and amendment powers in general terms while leaving role-selection, amendment decisions and adjudication procedures to an implementation (pp. 3–5).
+- 
+- ## Omissions
+- 
+- Note · Ref · What is missing · Material
+- ---|---|---|---
+- GOV-008 · pp. 15–16 · The committee example distinguishes asymmetric role powers. A member may be barred from chair actions while a chair may assume members’ responsibilities. This is a concrete example of role substitution. · yes
+- GOV-008 · p. 35 · Leaving the institution requires reaching its exit scene and checking for other active scene participation by the same parent. The lifecycle summary omits that constraint on an agent with concurrent roles. · yes
+- GOV-008 · pp. 36–38 · (inference) The prose restricts speech to participants in the current scene. Schema 38 declares a speaker input but gives no predicate connecting that input to scene membership or to the sender field. The model’s stated admission rule and its formal expression therefore differ. · yes
+- GOV-008 · pp. 40–41 · (inference) Schema 42 asks whether a common result of enabling the AND branches exists, but does not equate that result to the new transition state. This is separate from the inconsistency in the later target-selection predicate. · yes
+- GOV-008 · p. 48 · The review gives a substantive rationale for permitting violations. A norm may conflict with a collective goal, and an agent’s breach may help the group. Under central enforcement and full observation a breach can trigger a specified secondary duty. The page also distinguishes the domain vocabulary’s constitutive role from procedural scene rules and functional constraints and updates. · yes
+- GOV-008 · pp. 47–48 · In the authors’ comparison, ORA4MAS allows direct interaction with other agents and artefacts and supports the equivalent of one scene. This limits the equivalence to the centrally mediated, multi-scene architecture. · yes
+- GOV-008 · p. 49 · The review also describes modal scene formulas for agents reasoning about compliance and coloured Petri nets for checking properties in a proposed distributed implementation. · no
+- GOV-008 · pp. 49–51 · The conclusion claims commitments propagate between scenes, although explicit commitment records, lifecycle operations and reasoning are proposed extensions. (inference) A claim about propagating institutional effects gives different implementation evidence from a specified commitment-management operation. · yes
+- GOV-009 · pp. 4–5 · The planning comparison distinguishes scoring complete candidate solutions in advance from reasoning over choices during execution. The authors cite the growth in possible execution paths and uncertainty about future applicability as reasons for the latter design. · yes
+- GOV-009 · p. 6 · The survey also covers BDI argumentation for desires, intentions and plans requiring a total plan order, per-plan numeric values with limited support for conditional or global preferences, and the GOAL language’s temporal-logic action filtering with a fallback when no action satisfies preferences. · yes
+- GOV-009 · p. 7 · The survey discusses utility-guided actions, situational plan values, preference-guided plan generation in DT-Golog, hierarchy summaries for avoiding conflicts and exploiting synergies, and Petri-net representations of goals and plans. These are alternative methods with different inputs and decision points. · yes
+- GOV-009 · pp. 21–22 · The authors allow even the first choice of an atomic preference to carry a nonminimum numeric value. This changes the cost of missing it relative to other preferences and permits a conditional preference to take precedence. · yes
+- GOV-009 · p. 25 · For subgoal ordering, the authors leave unequal weights for individual preference formulas to future work. This is distinct from using different numerical penalties for plan selection. · no
+- GOV-009 · pp. 27, 31–32 · (inference) The implementation records plan properties on success. The backpacker’s conditional airline and airport preferences depend on the parent transport outcome, while Table 2 shows both choices finishing before the flight plan. The reported itinerary alone cannot establish that the guards directed the dependent choices. · yes
+- GOV-009 · pp. 34–35 · (inference) Table 8 gives the suitcase a zero cost-minimization penalty despite a cheaper remaining bag, and its reported total exceeds the sum of the displayed components. The prose and execution favor the bag. This limits reproduction of the final rescoring from the table. · yes
+- GOV-017 · p. 2 · Gibbs distinguishes a group’s evaluation of proper conduct, its expectations of actual conduct and its reactions to conduct. Therborn separately distinguishes personal or moral norms outside institutions from institutional roles with associated expectations, rights and duties (continued on p. 3). · yes
+- GOV-017 · p. 3 · Therborn also describes factors that can impede changes to an individual’s norms, including changes in social circumstances or agents’ interpretation of the norm. This qualifies the account of acquisition and reinforcement. Meyer and Wieringa distinguish systems requiring normative concepts for their specification. · yes
+- GOV-017 · p. 4 · The authors’ second objection to Jones and Carmo concerns the system boundary. A normative system, in their account, excludes the agents themselves, whereas the normative multiagent system combines agents with one or more normative systems. · yes
+- GOV-017 · pp. 5–6 · The agenda asks how contracts sit within institutional and legal contexts and how courts relate. It distinguishes issues within agents and between agents from the boundaries and combination of whole normative systems. · no
+- 
+- ## Version, kinds, copying and coverage
+- 
+- Note · Check · Result
+- ---|---|---
+- GOV-008 · version · ok — The repository cover identifies the version of record and gives the journal, year, volume and page span (p. 1).
+- GOV-008 · shorter version · ok — The article spans printed pages 38 through 94 after one repository cover (p. 1, p. 2, p. 58).
+- GOV-008 · evidence kinds · ok — The note distinguishes the traditional fish market from the simplified agent design (pp. 23–26) and distinguishes software behavior from the inferred properties of the Z predicates.
+- GOV-008 · copying · ok — The note restates the construction and the formal discrepancies in its own words. A normalized comparison against the prepared text found no matching 15-word sequence.
+- GOV-008 · coverage · ok — The image inventory matches the listed pages, including the auction and the boxed schemas. The worked Z appendix precedes the references beginning on p. 55.
+- GOV-009 · version · ok — The Utrecht repository cover identifies the publisher version and supplies all the stated citation details (p. 1).
+- GOV-009 · shorter version · ok — The journal article runs from printed 291 through 330, following the repository cover (p. 1, p. 2, p. 41).
+- GOV-009 · evidence kinds · ok — The TRAC comparison and the Jadex preference mechanism describe software-agent designs. Case studies use illustrative traveler profiles and agent executions (pp. 5–6, p. 28).
+- GOV-009 · copying · ok — Mathematical definitions, algorithms and numerical examples are paraphrased. A normalized comparison found no matching 15-word sequence.
+- GOV-009 · coverage · ok — The retained page images match the inventory, including the algorithms and travel tables. The discussion ends and the reference list begins on p. 40.
+- GOV-017 · version · ok — The proceedings identifier and the 2007 record link printed on p. 1 agree with the version line.
+- GOV-017 · shorter version · ok — Page 1 identifies a proceedings item. The journal issue appears in the bibliography on p. 7 without a journal article page span that would establish relative length.
+- GOV-017 · evidence kinds · problem — C22 labels a design judgment as formal evidence. The authors motivate deontic representations by asking how to encode positive permissions in a domain constraint. They supply neither a formal obstruction nor a defined test for poor fit (p. 4). C23 also needs to distinguish the conceptual taxonomy from the open research question on p. 5.
+- GOV-017 · copying · ok — The definition of a normative multiagent system and the reported taxonomies use independent wording. A normalized comparison found no matching 15-word sequence.
+- GOV-017 · coverage · ok — The bibliography begins on p. 6. The two logged image files correspond to the cover details and boxed definition, and the seven-page file ends with references.
+- 
+- ## Summary
+- 
+- - GOV-008 had 84 confirmed, 0 wrong, 1 unsupported, 1 overstated, 0 wrong_page.
+- - GOV-009 had 39 confirmed, 0 wrong, 0 unsupported, 1 overstated, 0 wrong_page.
+- - GOV-017 had 35 confirmed, 0 wrong, 0 unsupported, 1 overstated, 0 wrong_page.
+- - Material claim GOV-008-C15 (pp. 38–39). The prose describes updating attributes, while the displayed Speak operation stops after preparing and checking the update expressions.
+- - Material claim GOV-017-C23 (p. 5). The relationship between constitutive and regulative norms is a research question. The paper does not derive applicability conditions for duties or permissions.
+- - GOV-017 evidence kinds problem (pp. 4–5). C22 treats the authors’ argument for a representational choice as a formal finding, and C23 should distinguish its definitions from the open question.
+- - Material omission in GOV-008 (pp. 15–16). The committee example distinguishes asymmetric role powers. A member may be barred from chair actions while a chair may assume members’ responsibilities. This is a concrete example of role substitution.
+- - Material omission in GOV-008 (p. 35). Leaving the institution requires reaching its exit scene and checking for other active scene participation by the same parent. The lifecycle summary omits that constraint on an agent with concurrent roles.
+- - Material omission in GOV-008 (pp. 36–38). (inference) The prose restricts speech to participants in the current scene. Schema 38 declares a speaker input but gives no predicate connecting that input to scene membership or to the sender field. The model’s stated admission rule and its formal expression therefore differ.
+- - Material omission in GOV-008 (pp. 40–41). (inference) Schema 42 asks whether a common result of enabling the AND branches exists, but does not equate that result to the new transition state. This is separate from the inconsistency in the later target-selection predicate.
+- - Material omission in GOV-008 (p. 48). The review gives a substantive rationale for permitting violations. A norm may conflict with a collective goal, and an agent’s breach may help the group. Under central enforcement and full observation a breach can trigger a specified secondary duty. The page also distinguishes the domain vocabulary’s constitutive role from procedural scene rules and functional constraints and updates.
+- - Material omission in GOV-008 (pp. 47–48). In the authors’ comparison, ORA4MAS allows direct interaction with other agents and artefacts and supports the equivalent of one scene. This limits the equivalence to the centrally mediated, multi-scene architecture.
+- - Material omission in GOV-008 (pp. 49–51). The conclusion claims commitments propagate between scenes, although explicit commitment records, lifecycle operations and reasoning are proposed extensions. (inference) A claim about propagating institutional effects gives different implementation evidence from a specified commitment-management operation.
+- - Material omission in GOV-009 (pp. 4–5). The planning comparison distinguishes scoring complete candidate solutions in advance from reasoning over choices during execution. The authors cite the growth in possible execution paths and uncertainty about future applicability as reasons for the latter design.
+- - Material omission in GOV-009 (p. 6). The survey also covers BDI argumentation for desires, intentions and plans requiring a total plan order, per-plan numeric values with limited support for conditional or global preferences, and the GOAL language’s temporal-logic action filtering with a fallback when no action satisfies preferences.
+- - Material omission in GOV-009 (p. 7). The survey discusses utility-guided actions, situational plan values, preference-guided plan generation in DT-Golog, hierarchy summaries for avoiding conflicts and exploiting synergies, and Petri-net representations of goals and plans. These are alternative methods with different inputs and decision points.
+- - Material omission in GOV-009 (pp. 21–22). The authors allow even the first choice of an atomic preference to carry a nonminimum numeric value. This changes the cost of missing it relative to other preferences and permits a conditional preference to take precedence.
+- - Material omission in GOV-009 (pp. 27, 31–32). (inference) The implementation records plan properties on success. The backpacker’s conditional airline and airport preferences depend on the parent transport outcome, while Table 2 shows both choices finishing before the flight plan. The reported itinerary alone cannot establish that the guards directed the dependent choices.
+- - Material omission in GOV-009 (pp. 34–35). (inference) Table 8 gives the suitcase a zero cost-minimization penalty despite a cheaper remaining bag, and its reported total exceeds the sum of the displayed components. The prose and execution favor the bag. This limits reproduction of the final rescoring from the table.
+- - Material omission in GOV-017 (p. 2). Gibbs distinguishes a group’s evaluation of proper conduct, its expectations of actual conduct and its reactions to conduct. Therborn separately distinguishes personal or moral norms outside institutions from institutional roles with associated expectations, rights and duties (continued on p. 3).
+- - Material omission in GOV-017 (p. 3). Therborn also describes factors that can impede changes to an individual’s norms, including changes in social circumstances or agents’ interpretation of the norm. This qualifies the account of acquisition and reinforcement. Meyer and Wieringa distinguish systems requiring normative concepts for their specification.
+- - Material omission in GOV-017 (p. 4). The authors’ second objection to Jones and Carmo concerns the system boundary. A normative system, in their account, excludes the agents themselves, whereas the normative multiagent system combines agents with one or more normative systems.
+
+### V-3
+
+- GOV-020 has 33 confirmed, 0 wrong, 0 unsupported, 0 overstated and 0 wrong_page.
+- GOV-022 has 63 confirmed, 0 wrong, 0 unsupported, 1 overstated and 0 wrong_page.
+- GOV-027 has 74 confirmed, 0 wrong, 2 unsupported, 0 overstated and 0 wrong_page.
+- GOV-027-C46 attributes the cross-society difference to gains from cooperation. The article identifies the extent of cooperation and exchange (p. 31).
+- GOV-027-C64 gives acceptance of the social order as the authors’ example of a metavalue. The discussion introduces metavalues without that example (p. 30).
+- GOV-022 evidence kinds — C35 assigns agent evidence to a stability result from a model of social control (pp. 10, 15).
+- GOV-020 omission (pp. 11–12) — The authors describe a one-to-one correspondence between abductive solutions and repairs. The program transformations on either side of learning preserve answer sets without invoking the solver. They report support for aggregate expressions and integrity constraints in the theory being revised.
+- GOV-022 omission (p. 9) — The survey identifies conversation as a way people discover a group’s norms. Its single-rule software examples instead start the normative group with the rule already known, leaving the acquisition problem open.
+- GOV-022 omission (p. 13) — The authors report that sanction strength must track the stage of emergence to motivate both initial adoption and continued compliance. The note describes context and cost limits but omits this temporal condition.
+- GOV-022 omission (p. 14) — The creation experiments reviewed suggest a need for both individual innovation and social learning, even though the best mix remains unknown and may vary by context.
+- GOV-022 omission (pp. 15, 18) — The follow-up property experiments identify power as important to transmission and enforcement. The survey connects differential influence with selective attention to particular teachers, and discusses clusters of behaviors that serve as local models for conformity.
+- GOV-022 omission (p. 18) — A reviewed autonomy threshold changes the probability of following a group norm over personal desire. The authors criticize randomized compliance as a poor account of a deliberative choice.
+- GOV-027 omission (p. 4) — In the numerical dilemma, prior bargaining and a side payment could give both players more than mutual defection. Standard play in this example excludes prior negotiation.
+- GOV-027 omission (pp. 16–18) — The power sketch pairs deference by workers with restrained demands and generosity from the powerful. The authors suggest that difficulty enforcing sanctions against the powerful helps explain why generosity may remain a peer convention.
+- GOV-027 omission (p. 22) — Withholding aid in the baseline example costs the enforcer nothing. The small levy in the later state sketch depends on infrequent violations. These conditions distinguish the institutional sketch from a demonstrated benefit of centralized enforcement.
+- GOV-027 omission (p. 25) — The authors argue that the prospect of punishment can make it harder to choose a justified exception, even when obeying the rule would frustrate its purpose.
+- GOV-027 omission (p. 29) — A single ranking imposed on all agents would embed the designer’s own moral choice even when several rankings fit the evidence. The authors distinguish that design decision from inferring the set of admissible rankings.
+
+- # V-3
+- Notes checked: GOV-020, GOV-022, GOV-027
+- 
+- ## Claims
+- 
+- Claim · Verdict · Material · Evidence
+- ---|---|---|---
+- GOV-020-C01 · confirmed · no · pp. 4–5. Figure 1 and the trace semantics separate event generation from fluent updates and list the input vocabulary.
+- GOV-020-C02 · confirmed · no · pp. 4–6. The translation assigns inertia and violations to the common component and orders observations in the time component.
+- GOV-020-C03 · confirmed · no · pp. 6–8. Definitions 1–2 and the compatibility conditions specify typed placeholders and where a body input can originate.
+- GOV-020-C04 · confirmed · no · pp. 6–7, p. 12. Definition 2 quantifies the properties over every answer set of the background extended by the hypothesis.
+- GOV-020-C05 · confirmed · no · p. 7, p. 12. Definitions 3–4 minimize distance using the listed elementary changes. The solver can minimize atoms representing edits.
+- GOV-020-C06 · confirmed · no · pp. 8–10. Figure 2 and the validation procedure place the designer in charge of supplying cases and choosing a repair.
+- GOV-020-C07 · confirmed · no · pp. 11–12. Algorithm 1 and Figure 3 show the guards, learning step and unfolding, with special handling for shared variables.
+- GOV-020-C08 · confirmed · no · pp. 12–14. The top theory encodes successive literals, their argument bindings and the last literal of each possible new clause.
+- GOV-020-C09 · confirmed · no · pp. 9–10. The scenario distinguishes VIPs from ordinary participants. Rules 2–4 and 7 connect sharing, permission, misuse and power.
+- GOV-020-C10 · confirmed · no · pp. 8–9. The designer chooses the editable rules, mode declarations and preferred admissible revision.
+- GOV-020-C11 · confirmed · no · p. 10. Revised rules 4, 5 and 7 implement all three changes following the stronger test.
+- GOV-020-C12 · confirmed · no · pp. 4–6. The authors distinguish a forbidden occurrence, which can incur a violation, from an institutional action that requires power to occur.
+- GOV-020-C13 · confirmed · no · pp. 4–5. The semantics closes event generation, adds violations, then computes the next state from the resulting set.
+- GOV-020-C14 · confirmed · no · pp. 9–10. Alice's violation and misuse occur at i06 in the revised output, and rule 3 ends download power on misuse.
+- GOV-020-C15 · confirmed · no · pp. 9–10. Charlie's second download at i04 is expected to succeed under the VIP designation.
+- GOV-020-C16 · confirmed · no · pp. 4, 8. Figure 1 identifies rules 6–8, and section 4.1 assigns them to the editable part by default while retaining the supplied observations.
+- GOV-020-C17 · confirmed · no · p. 6. The complexity comparison qualifies its linear-time result by a complete trace and attributes NP-completeness to missing events.
+- GOV-020-C18 · confirmed · no · p. 10. The timing footnote gives 23 seconds and specifies the solver, processor and memory.
+- GOV-020-C19 · confirmed · no · pp. 9–10. The first revised rule 5 tests block possession alone. Inspecting its output reveals violations at unintended times.
+- GOV-020-C20 · confirmed · no · pp. 4–6. The initial fluents, inertia rules and generated events determine successive states for a given trace.
+- GOV-020-C21 · confirmed · no · p. 6, p. 8. The solver supplies unobserved events, and the case specification gives separate clocks to different executions.
+- GOV-020-C22 · confirmed · no · p. 3, p. 10. Answer sets accompany suggestions for debugging. Seeing extra violations leads the designer to strengthen the output conditions.
+- GOV-020-C23 · confirmed · no · p. 13. Theorem 1 gives both directions of the equivalence between an ILP solution and a decoding whose models meet the properties.
+- GOV-020-C24 · confirmed · no · p. 12. The account explicitly includes default negation, non-observed target predicates and learning multiple predicates within ASP.
+- GOV-020-C25 · confirmed · no · pp. 14–15. The authors cite their design experience as a reason to develop and retest the specification incrementally.
+- GOV-020-C26 · confirmed · no · p. 15. The discussion gives all three possible signals and explains why a penalty might fail to deter a violation.
+- GOV-020-C27 · confirmed · no · pp. 14–16. The limiting result requires an expressible solution and cases that exhaust the intended behavior.
+- GOV-020-C28 · confirmed · no · p. 8, p. 16. The authors connect mode breadth with cost and list four factors that warrant scaling experiments.
+- GOV-020-C29 · confirmed · no · pp. 15–16. The conclusion proposes ranking, confidence and joint revision. The preceding discussion identifies online design as unexplored.
+- GOV-020-C30 · confirmed · no · pp. 9–10, p. 16. (inference) The demonstration is one file-sharing scenario and reports one time. The authors call for more performance experiments.
+- GOV-020-C31 · confirmed · no · pp. 6–9. (inference) A test with outcome constraints can have a satisfying completion while a different completion fails the all-answer-sets requirement of Definition 2.
+- GOV-020-C32 · confirmed · no · p. 6, p. 13. The incomplete-trace discussion is deferred. Theorem 1 is stated with a reference to Corapi and Russo, identified as a technical report on p. 17.
+- GOV-020-C33 · confirmed · no · pp. 13–14. (inference) Equation 2 passes the rule identifier first to the recursive call. Figure 4 places the incremented level first.
+- GOV-022-C01 · confirmed · no · pp. 2, 6. Section 1.3 enumerates these abilities and identifies BDI as the predominant basis for implementations.
+- GOV-022-C02 · confirmed · no · p. 5. The representation survey describes deontic modalities, other modal logics and first-order representations of illegal behavior.
+- GOV-022-C03 · confirmed · no · p. 5. Section 2.21 describes a fact store, an inference engine and behavior rules with context conditions.
+- GOV-022-C04 · confirmed · no · p. 6. The position of each bit corresponds to a norm and its value indicates presence or absence.
+- GOV-022-C05 · confirmed · no · pp. 6, 12–13. Section 2.23 maps strategies to norms. Section 3.30 describes threshold, steady-state and payoff measurements.
+- GOV-022-C06 · confirmed · no · pp. 6–7, 9, 11–13. Figures 1–5 show how the processes nest and feed back, including reassessment, retransmission and forgetting.
+- GOV-022-C07 · confirmed · no · pp. 7–8. Sections 3.6–3.7 distinguish kinship, peers and authority, with overlapping routes in a model of human society.
+- GOV-022-C08 · confirmed · no · p. 8. Sections 3.9–3.10 give entrepreneurs as broadcasters and describe observation and imitation of successful peers.
+- GOV-022-C09 · confirmed · no · p. 9. Section 3.15 describes a known norm, two categories of agents and communication of labels following encounters.
+- GOV-022-C10 · confirmed · no · pp. 3, 9–10. Sections 2.4 and 3.16–3.21 describe sanctions, the possible sanctioning actors and norms that govern sanctioning.
+- GOV-022-C11 · confirmed · no · pp. 10–11. Section 3.22 uses common expectations and a payoff loss from deviating to explain compliance.
+- GOV-022-C12 · confirmed · no · pp. 10, 15. The reviewed designs keep named scores, exchange information and use thresholds. The social simulations also test group stereotypes.
+- GOV-022-C13 · confirmed · no · p. 11. Sections 3.23–3.26 describe conflict, transcription, possible distortion, continued monitoring and reacquisition.
+- GOV-022-C14 · confirmed · no · p. 12. Verhagen's proposal compares two decision models and treats agreement as the criterion for full internalization.
+- GOV-022-C15 · confirmed · no · p. 12. The Epstein example gauges dependence on outside pressure from the extent of the neighborhood consulted.
+- GOV-022-C16 · confirmed · no · pp. 12, 18. The BOID discussion describes separate motivations, a priority mechanism and the missing transfer operation.
+- GOV-022-C17 · confirmed · no · p. 14. Sections 3.37–3.38 distinguish manual design from ideation and filtering and contrast candidate search with preset options.
+- GOV-022-C18 · confirmed · no · p. 14. Franz and Matthews's proposed learner attends to manipulated objects and explores their uses under reinforcement.
+- GOV-022-C19 · confirmed · no · pp. 14–15. Sections 3.39–3.41 distinguish invasion tests between strategies, changes during acquisition and eventual removal.
+- GOV-022-C20 · confirmed · no · pp. 15–16. The lattice experiment compares blind, strength-sensitive and ownership-sensitive foraging with known ownership.
+- GOV-022-C21 · confirmed · no · p. 16. Section 4.5 specifies different costs for removal and avoidance, random deadlines and average travel time.
+- GOV-022-C22 · confirmed · no · p. 16. The institutional account gives roles, scenes, dialogue structures, ontologies and adaptive regulation.
+- GOV-022-C23 · confirmed · no · pp. 16–17. Sections 4.8–4.9 describe joining an open system, picking up local norms, taking a role and leaving or staying.
+- GOV-022-C24 · confirmed · no · p. 17. The norm-based Contract Net example appears in section 4.9 among applications to coordination.
+- GOV-022-C25 · confirmed · no · p. 17. Section 4.9 names NorMAS-RE and describes its graph-based requirements metamodeling purpose.
+- GOV-022-C26 · confirmed · no · p. 17. The five levels in section 5.2 move from designer encoding to autonomous construction of moral norms.
+- GOV-022-C27 · confirmed · no · pp. 3–4, 12–13. The societal threshold in section 2.7 measures adoption, and section 3.30 describes uptake and payoff criteria.
+- GOV-022-C28 · confirmed · no · p. 16. The electronic institution description specifies dialogue and scenes organized around roles and rules.
+- GOV-022-C29 · confirmed · no · pp. 5, 14. The contrast between authority and emergence in section 2.16 accompanies the prevalence of offline design in section 3.37.
+- GOV-022-C30 · confirmed · no · p. 16. Section 4.7 describes adaptive institutions revising their own regulations to pursue goals as participants act.
+- GOV-022-C31 · confirmed · no · p. 13. Section 3.33 reports emergence for utility-maximizing agents when particular learning heuristics are used.
+- GOV-022-C32 · confirmed · no · p. 17. The open-system example gives joining agents task roles after acquiring local norms and allows them to stay or depart.
+- GOV-022-C33 · confirmed · no · pp. 9, 13, 18. Sections 3.16, 3.32 and 5.9 link stability to both enforcement costs and the force of the sanction in its context.
+- GOV-022-C34 · confirmed · no · pp. 8–9. The network analysis separates the difficulty of detecting violations from restrictions on who can interact.
+- GOV-022-C35 · confirmed · no · p. 10. Section 3.20 reports more stable norms when reputation records circulate. Section 4.3 identifies the underlying artificial-society simulations.
+- GOV-022-C36 · confirmed · no · p. 11. Section 3.24 gives both rejection conditions and the authors' conjecture about accepting conflicts when forgetting is possible.
+- GOV-022-C37 · confirmed · no · pp. 3–4. Sections 2.4 and 2.10 connect deliberate deviance with behavioral diversity and potential improvements.
+- GOV-022-C38 · confirmed · no · p. 15. Section 4.3 reports that the universal ownership rule reduced attacks and made holdings more equal relative to the other strategies.
+- GOV-022-C39 · confirmed · no · p. 13. Section 3.33 contrasts dominant and coexisting norms and leaves the proportion of learning types open.
+- GOV-022-C40 · confirmed · no · pp. 10, 15. Sections 3.20 and 4.3 condition the success of stereotyping on homogeneity.
+- GOV-022-C41 · confirmed · no · pp. 3–4. The definition in section 2.6 expressly depends on how one draws the population boundary.
+- GOV-022-C42 · confirmed · no · pp. 9–10. Section 3.17 identifies the two-group limit and calls for simultaneous interaction between at least three groups.
+- GOV-022-C43 · confirmed · no · pp. 5, 14. Section 3.36 names negotiation and distinguishes it from the emphasis of macro-level learning studies.
+- GOV-022-C44 · confirmed · no · pp. 8, 13, 18. Sections 3.12, 3.33 and 5.7 distinguish transient effects, the lattice exception and questions about dynamic networks.
+- GOV-022-C45 · confirmed · no · p. 9. Section 3.15 limits simple deviant classification to settings with known norms and detectable immediate consequences.
+- GOV-022-C46 · confirmed · no · p. 8. Section 3.10 explains how a learner without the actor's rationale can acquire a different norm.
+- GOV-022-C47 · confirmed · no · p. 17. Section 4.9 lists all three applications and summarizes their engineering purposes.
+- GOV-022-C48 · confirmed · no · pp. 7–8. Sections 3.6–3.7 describe inheritance across generations and the acquisition of behaviors from unrelated peers.
+- GOV-022-C49 · confirmed · no · pp. 11–12, 18. Sections 3.26–3.27 and 5.8 distinguish continuing reinforcement and motivational change from immediate internalization in many systems.
+- GOV-022-C50 · confirmed · no · pp. 14–15, 17–18. Sections 3.41 and 5.5 distinguish replacement from forgetting and identify a lack of performance evidence.
+- GOV-022-C51 · confirmed · no · pp. 10, 15. The two discussions differ in the strength of their claims about scalar reputation and experimental evidence for forgiveness.
+- GOV-022-C52 · confirmed · no · pp. 3–4. Section 2.9 allows several acceptable solutions and identifies the cost of optimization as a reason to start with a sufficient one.
+- GOV-022-C53 · confirmed · no · p. 15. Sections 4.3–4.4 report the original result and its reversal for some settings of the extended property model.
+- GOV-022-C54 · confirmed · no · p. 15. Section 4.4 describes hunger overriding compliance and gives the survey authors' interpretation of the emotion study.
+- GOV-022-C55 · confirmed · no · p. 16. Section 4.5 reports context dependence and a weakly favorable comparison under the restricted definition of benevolence.
+- GOV-022-C56 · confirmed · no · p. 16. Section 4.6 connects reciprocal responses with obligations and reports greater cooperation relative to nonreciprocators.
+- GOV-022-C57 · confirmed · no · pp. 17–18. Sections 5.2–5.5 place most reviewed systems in levels one and two and call for work on creation and revision.
+- GOV-022-C58 · confirmed · no · pp. 18–19. Sections 5.10–5.11 ask about validation methods, parameter ranges, asymptotic behavior and the conditions for emergence.
+- GOV-022-C59 · confirmed · no · pp. 2–3, 11, 16. The authors give the survey's scope and identify the exclusions in the relevant topical discussions.
+- GOV-022-C60 · confirmed · no · pp. 8–9. Section 3.13 explicitly identifies the absence of a combined sparsity experiment in the work reviewed.
+- GOV-022-C61 · confirmed · no · pp. 8, 12, 14, 17–18. The transmission, internalization and evolution discussions each identify the indicated gaps.
+- GOV-022-C62 · confirmed · no · pp. 9–10, 13, 18. Sections 3.21, 3.32 and 5.9 identify immature methods for internal enforcement, context dependence and possible alternatives.
+- GOV-022-C63 · overstated · no · p. 10. Section 3.20 qualifies its implementation claim by use in a real system. The broader wording could also include simulations.
+- GOV-022-C64 · confirmed · no · pp. 6–7, 19–20. (inference) The framework identifies the operations, while the adoption threshold and implementations of conflict resolution and forgetting remain context-dependent.
+- GOV-027-C01 · confirmed · no · pp. 7–8. Definition 1 specifies enabled actions and a partial function mapping each defined state and joint action to its successor.
+- GOV-027-C02 · confirmed · no · p. 8. Definition 2 evaluates state pairs against values, with an action's intrinsic significance among the possible rationales.
+- GOV-027-C03 · confirmed · no · pp. 5–6. The defeat condition and preferred semantics are specified for a particular audience's priorities.
+- GOV-027-C04 · confirmed · no · pp. 8–10. Section 2.2 gives three stages covering model construction, assumptions about other moves and evaluation of the resulting arguments.
+- GOV-027-C05 · confirmed · no · pp. 8–9. The enumerated patterns include future feasibility and intrinsic effects. The objections can challenge each step of the reasoning.
+- GOV-027-C06 · confirmed · no · p. 5. The BDI account selects feasible desires, adopts intentions and chooses a course of action to realize them.
+- GOV-027-C07 · confirmed · no · pp. 23–25, p. 30. The authors discuss eliminating prohibited transitions and testing resulting properties under assumed compliance.
+- GOV-027-C08 · confirmed · no · pp. 23–25. The review of principles-based design allows an action to remain available and a sanction to accompany a rule.
+- GOV-027-C09 · confirmed · no · p. 4. The iterated-game description specifies opening cooperation and subsequent imitation of the opponent's previous choice.
+- GOV-027-C10 · confirmed · no · pp. 4–5, p. 30. The review distinguishes simulated emergence from formal analysis of games and identifies public-goods examples.
+- GOV-027-C11 · confirmed · no · pp. 11–13, p. 22. The cited simulation motivates a duty to enforce and a further sanction for neglecting that duty.
+- GOV-027-C12 · confirmed · no · pp. 25–26. The legal discussion gives all five ways of ranking conflicting rules or their sources.
+- GOV-027-C13 · confirmed · no · p. 26. The cited systems offer rival arguments, and the account of conflicting precedents compares the purposes served.
+- GOV-027-C14 · confirmed · no · pp. 28–29. The described search repeatedly adjusts a theory to improve the number of cases explained and derives its ordering.
+- GOV-027-C15 · confirmed · no · p. 29. The game takes an argument set and finds the audiences that could accept it.
+- GOV-027-C16 · confirmed · no · p. 29, p. 32. The meta-level construction and the extension allowing challenges to attacks are described separately.
+- GOV-027-C17 · confirmed · no · p. 29. The reviewed work infers character motivation from choices and uses morally pointed stories to identify advocated priorities.
+- GOV-027-C18 · confirmed · no · pp. 27–28. The traffic example presents both approaches for uncertainty about another driver's action or the presence of pedestrians.
+- GOV-027-C19 · confirmed · no · p. 23. The discussion of exceptions explicitly draws a parallel with a four-stage model of case-based reasoning.
+- GOV-027-C20 · confirmed · no · p. 29. The authors contrast the evidential force of dataset support with the legal authority of an exception.
+- GOV-027-C21 · confirmed · no · p. 29. The identification game can leave several audiences consistent with the input. A different game can form the ranking through dialogue.
+- GOV-027-C22 · confirmed · no · p. 22. The sketch pools the cost of a designated enforcer through a compulsory levy.
+- GOV-027-C23 · confirmed · no · p. 22. The state is presented as a possible provider of relief, adjudication and education.
+- GOV-027-C24 · confirmed · no · pp. 10–12. Figure 1 and section 3.2 give the recurring compliant path and the competing immediate benefit and possibility of rescue.
+- GOV-027-C25 · confirmed · no · pp. 13–15. The first-request proposals and the later distinction between culturally productive and idle play appear in the specified sections.
+- GOV-027-C26 · confirmed · no · pp. 15–17. Section 3.4.1 distinguishes a limit on demands from alternative role-specific requirements for the powerful.
+- GOV-027-C27 · confirmed · no · pp. 18–20. The discussion generalizes repayment to agreements and extends assistance to people undertaking worthy unpaid activities.
+- GOV-027-C28 · confirmed · no · pp. 21–22. Section 3.4.4 links increased surplus and paid cultural provision to a prescription for all agents.
+- GOV-027-C29 · confirmed · no · p. 23. The authors identify the Fourth Amendment vehicle exception as an instance of storing the salient features of a departure.
+- GOV-027-C30 · confirmed · no · p. 22. The dedicated enforcer is funded by members from their surplus under the proposed levy.
+- GOV-027-C31 · confirmed · no · p. 21. Patrons or many paying customers can collectively maintain specialized service roles.
+- GOV-027-C32 · confirmed · no · p. 11. Section 3 distinguishes ordinary legal and social sanctions from the customary status of purely moral obligations.
+- GOV-027-C33 · confirmed · no · pp. 12–14. Justice can support refusing aid, while a higher priority for Mercy and the expectation of reform support a first chance.
+- GOV-027-C34 · confirmed · no · p. 24. Either party faces starvation after the failed harvest. The example gives competing justifications for the ant's choice.
+- GOV-027-C35 · confirmed · no · pp. 24–25. The bollard example couples ordinary vehicle exclusion with a loss of safety in a medical emergency.
+- GOV-027-C36 · confirmed · no · pp. 26–28. Table 1 and its analysis identify the progress cost of stopping and distinguish the situation where the opposing lane is clear.
+- GOV-027-C37 · confirmed · no · pp. 26, 28. The account links precedent to preferred purposes and cites a US judicial observation about changing values.
+- GOV-027-C38 · confirmed · no · p. 28. The authors explicitly allow a partial moral ranking and exclude the example of refusing an affordable agreed payment.
+- GOV-027-C39 · confirmed · no · p. 4. The given payoffs make defection individually dominant while giving mutual cooperation the largest combined score.
+- GOV-027-C40 · confirmed · no · pp. 12–14. Unlimited food assistance would permit exploitation, motivating a history-sensitive limit on further aid.
+- GOV-027-C41 · confirmed · no · pp. 11–13, p. 22. The authors twice attribute the need for second-order enforcement in the studied setting to earlier simulations.
+- GOV-027-C42 · confirmed · no · pp. 15–17. The transition for refusing a powerful agent's demand disappears. Taking all food would also eliminate the producer.
+- GOV-027-C43 · confirmed · no · pp. 4–5, p. 17. The authors cite human game studies, including observations of voluntary giving and rejection of offers considered unfair.
+- GOV-027-C44 · confirmed · no · pp. 5–6, p. 9, p. 29. The defeat condition depends on audience preferences, and the inverse problem admits several possible rankings.
+- GOV-027-C45 · confirmed · no · p. 20. Lloyd-Kelly and colleagues' simulation is described as producing both symmetric outcomes and alternation under heterogeneous policies.
+- GOV-027-C46 · unsupported · yes · pp. 4–5, p. 31. All fifteen societies departed from the canonical prediction. On p. 31 the relevant factors are reliance on cooperation and the extent of exchange. The text does not identify measured gains from cooperation as the factor.
+- GOV-027-C47 · confirmed · no · p. 29. The authors suggest that diversity could support different roles and identify its desirability as an empirical question.
+- GOV-027-C48 · confirmed · no · pp. 15–17. The authors assume fewer coercive agents than workers, then discuss equality in class sizes as a limiting case.
+- GOV-027-C49 · confirmed · no · p. 20. The turn-taking example relies on a norm for honoring agreements. Its domestic illustration allows peer enforcement.
+- GOV-027-C50 · confirmed · no · p. 22. The enforcement discussion contrasts difficulty recognizing complex breaches with irregular costs to whoever must punish.
+- GOV-027-C51 · confirmed · no · p. 22, p. 26. The state may settle conflicts, and the legal analysis treats a decision for either party as an action requiring justification.
+- GOV-027-C52 · confirmed · no · p. 22. The authors discuss centralized relief and state subsidy of selected cultural activities alongside private patronage.
+- GOV-027-C53 · confirmed · no · pp. 23–25. The paper discusses both excluded actions and situations left undecided or governed by conflicting prescriptions.
+- GOV-027-C54 · confirmed · no · p. 23, pp. 28–29. The proposal identifies features of a justified departure for retention and later use in comparable cases.
+- GOV-027-C55 · confirmed · no · pp. 13–14. The authors explicitly add information about previous violations to distinguish first requests.
+- GOV-027-C56 · confirmed · no · pp. 28–29. Legal precedents record exceptions and can both establish a priority and determine which of competing priorities will prevail.
+- GOV-027-C57 · confirmed · no · pp. 5–6. The result attributed to Bench-Capon uses the absence of single-value cycles to obtain a unique nonempty preferred extension.
+- GOV-027-C58 · confirmed · no · pp. 10–11. Discrete work and the inability to store winter food through summer determine the recurring production constraint in the diagram.
+- GOV-027-C59 · confirmed · no · pp. 14–15. The critique credits the baseline with sustainability while identifying the loss of choice and the restriction to basic pleasures.
+- GOV-027-C60 · confirmed · no · pp. 18–19. The scenario lets a producer save sale proceeds to fund leisure, then lists ways someone already wealthy can keep receiving income.
+- GOV-027-C61 · confirmed · no · p. 18. The discussion distinguishes continued benefit from satiation and allows the latter to become harmful.
+- GOV-027-C62 · confirmed · no · pp. 17–18, pp. 20–21. The class sketch assigns cultural duties, and the turn-taking discussion distinguishes honesty toward different counterparties.
+- GOV-027-C63 · confirmed · no · p. 21. The proposed remuneration acts as a compliance reward, and the size of the surplus and audience affects specialization.
+- GOV-027-C64 · unsupported · yes · p. 30. The authors introduce metavalues generically. The example of acceptance of a social order is unattributed here. On p. 16 they describe deference as promoted by specific actions.
+- GOV-027-C65 · confirmed · no · pp. 23–25. The practical role of a norm is to save deliberation, with fresh reasoning required in exceptional circumstances.
+- GOV-027-C66 · confirmed · no · pp. 31–32. The authors propose simulations across cultures and periods, and qualitative evaluation through moral dilemmas.
+- GOV-027-C67 · confirmed · no · p. 3. The authors leave room for combining value reasoning with intention-based, deontic and quantitative approaches.
+- GOV-027-C68 · confirmed · no · pp. 9–10, p. 32. The method uses a pairwise comparison on the highest-ranked values. Comparing sets and degrees remains an open extension.
+- GOV-027-C69 · confirmed · no · p. 14, pp. 26–28, p. 30. The authors explicitly limit the later societal sketches and the road model to partial descriptions.
+- GOV-027-C70 · confirmed · no · pp. 4–5, pp. 30–31. The discussion questions homogeneous self-interest as a justification for later norms and credits model checking for conditional verification.
+- GOV-027-C71 · confirmed · no · p. 29. Data support is contrasted with the authority of a single precedent for an exceptional situation.
+- GOV-027-C72 · confirmed · no · p. 28, p. 32. The authors qualify the use of judicial orderings by a compatibility assumption and identify novel contexts as an open problem.
+- GOV-027-C73 · confirmed · no · pp. 7–8. (inference) The valuation signature takes two states and a value. An action-specific distinction at identical endpoints needs additional information.
+- GOV-027-C74 · confirmed · no · pp. 10–11. (inference) Figure 1 has work and play edges from q9. The text on p. 11 restricts choice to q1 and q6.
+- GOV-027-C75 · confirmed · no · p. 9, pp. 26–28. (inference) Which joint moves an agent expects constrains its possible outcomes and hence the applicable reasons in the traffic model.
+- GOV-027-C76 · confirmed · no · p. 5. The critique of BDI distinguishes activating a desire in a given situation from explaining why it is a desirable goal.
+- 
+- ## Omissions
+- 
+- Note · Ref · What is missing · Material
+- ---|---|---|---
+- GOV-020 · pp. 11–12 · The authors describe a one-to-one correspondence between abductive solutions and repairs. The program transformations on either side of learning preserve answer sets without invoking the solver. They report support for aggregate expressions and integrity constraints in the theory being revised. · yes
+- GOV-020 · pp. 13–14 · (inference) The worked encoding also uses rule identifier zero despite the lower bound of one in the general construction. Its exception head has different arguments from the exception guard in its own background program. These discrepancies matter when reconstructing the example. · no
+- GOV-022 · pp. 4–5 · The survey classifies norms by social function and by the costs or benefits they impose separately on actors and society. It also distinguishes rigid behavioral constraints from prescriptions that an agent can choose to disregard. · no
+- GOV-022 · p. 9 · The survey identifies conversation as a way people discover a group’s norms. Its single-rule software examples instead start the normative group with the rule already known, leaving the acquisition problem open. · yes
+- GOV-022 · p. 10 · Some vertical-transmission simulations penalize deviance by reducing reproductive opportunities, which reduces intergenerational passage of the behavior. In rational-agent games a self-sanction can already be included in the payoff for the action. · no
+- GOV-022 · p. 13 · The authors report that sanction strength must track the stage of emergence to motivate both initial adoption and continued compliance. The note describes context and cost limits but omits this temporal condition. · yes
+- GOV-022 · p. 14 · The creation experiments reviewed suggest a need for both individual innovation and social learning, even though the best mix remains unknown and may vary by context. · yes
+- GOV-022 · pp. 15, 18 · The follow-up property experiments identify power as important to transmission and enforcement. The survey connects differential influence with selective attention to particular teachers, and discusses clusters of behaviors that serve as local models for conformity. · yes
+- GOV-022 · p. 18 · A reviewed autonomy threshold changes the probability of following a group norm over personal desire. The authors criticize randomized compliance as a poor account of a deliberative choice. · yes
+- GOV-027 · p. 4 · In the numerical dilemma, prior bargaining and a side payment could give both players more than mutual defection. Standard play in this example excludes prior negotiation. · yes
+- GOV-027 · pp. 16–18 · The power sketch pairs deference by workers with restrained demands and generosity from the powerful. The authors suggest that difficulty enforcing sanctions against the powerful helps explain why generosity may remain a peer convention. · yes
+- GOV-027 · p. 22 · Withholding aid in the baseline example costs the enforcer nothing. The small levy in the later state sketch depends on infrequent violations. These conditions distinguish the institutional sketch from a demonstrated benefit of centralized enforcement. · yes
+- GOV-027 · p. 25 · The authors argue that the prospect of punishment can make it harder to choose a justified exception, even when obeying the rule would frustrate its purpose. · yes
+- GOV-027 · p. 29 · A single ranking imposed on all agents would embed the designer’s own moral choice even when several rankings fit the evidence. The authors distinguish that design decision from inferring the set of admissible rankings. · yes
+- 
+- ## Version, kinds, copying and coverage
+- 
+- Note · Check · Result
+- ---|---|---
+- GOV-020 · version · ok — The Bath cover on p. 1 identifies the published citation, and p. 2 starts the journal article.
+- GOV-020 · shorter version · ok — PDF pp. 2–18 reproduce all seventeen printed pages in the publication range on p. 1.
+- GOV-020 · evidence kinds · ok — The file-sharing intervention is an artificial-agent design example. The semantic definitions and theorem are marked formal.
+- GOV-020 · copying · ok — The definitions, rule changes and theorem are paraphrased. The note contains no matching fifteen-word passage.
+- GOV-020 · coverage · ok — The text and page-image record match the cover, body, conclusion and reference boundary on p. 16.
+- GOV-022 · version · ok — The journal, issue, article number and publication date match p. 1.
+- GOV-022 · shorter version · ok — The held file includes the published article through its bibliography on p. 24.
+- GOV-022 · evidence kinds · problem — C35 is a result from the reputation simulations reviewed on pp. 10, 15. These model social control in artificial societies, so the stability finding belongs with the formal results marked on C38 and C40.
+- GOV-022 · copying · ok — The life cycle, reviewed architectures and studies are restated in independent wording. No fifteen-word passage matches.
+- GOV-022 · coverage · ok — The reader’s five page images correspond to the five figures, the acknowledgments end on p. 20 and the bibliography runs through p. 24.
+- GOV-027 · version · ok — Volume, year, pagination and online publication date agree with p. 1.
+- GOV-027 · shorter version · ok — The 36 PDF pages span the published range from 29 through 64 inclusive.
+- GOV-027 · evidence kinds · ok — The paper distinguishes human game data and court practice from model-dependent examples and experiments with software agents. The note retains these distinctions.
+- GOV-027 · copying · ok — The formal systems, reasoning schemes and theorem are restated. No fifteen-word passage matches.
+- GOV-027 · coverage · ok — The recorded images match the formal definitions, example and table, and the body ends on p. 32 before the references.
+- 
+- ## Summary
+- 
+- - GOV-020 has 33 confirmed, 0 wrong, 0 unsupported, 0 overstated and 0 wrong_page.
+- - GOV-022 has 63 confirmed, 0 wrong, 0 unsupported, 1 overstated and 0 wrong_page.
+- - GOV-027 has 74 confirmed, 0 wrong, 2 unsupported, 0 overstated and 0 wrong_page.
+- - GOV-027-C46 attributes the cross-society difference to gains from cooperation. The article identifies the extent of cooperation and exchange (p. 31).
+- - GOV-027-C64 gives acceptance of the social order as the authors’ example of a metavalue. The discussion introduces metavalues without that example (p. 30).
+- - GOV-022 evidence kinds — C35 assigns agent evidence to a stability result from a model of social control (pp. 10, 15).
+- - GOV-020 omission (pp. 11–12) — The authors describe a one-to-one correspondence between abductive solutions and repairs. The program transformations on either side of learning preserve answer sets without invoking the solver. They report support for aggregate expressions and integrity constraints in the theory being revised.
+- - GOV-022 omission (p. 9) — The survey identifies conversation as a way people discover a group’s norms. Its single-rule software examples instead start the normative group with the rule already known, leaving the acquisition problem open.
+- - GOV-022 omission (p. 13) — The authors report that sanction strength must track the stage of emergence to motivate both initial adoption and continued compliance. The note describes context and cost limits but omits this temporal condition.
+- - GOV-022 omission (p. 14) — The creation experiments reviewed suggest a need for both individual innovation and social learning, even though the best mix remains unknown and may vary by context.
+- - GOV-022 omission (pp. 15, 18) — The follow-up property experiments identify power as important to transmission and enforcement. The survey connects differential influence with selective attention to particular teachers, and discusses clusters of behaviors that serve as local models for conformity.
+- - GOV-022 omission (p. 18) — A reviewed autonomy threshold changes the probability of following a group norm over personal desire. The authors criticize randomized compliance as a poor account of a deliberative choice.
+- - GOV-027 omission (p. 4) — In the numerical dilemma, prior bargaining and a side payment could give both players more than mutual defection. Standard play in this example excludes prior negotiation.
+- - GOV-027 omission (pp. 16–18) — The power sketch pairs deference by workers with restrained demands and generosity from the powerful. The authors suggest that difficulty enforcing sanctions against the powerful helps explain why generosity may remain a peer convention.
+- - GOV-027 omission (p. 22) — Withholding aid in the baseline example costs the enforcer nothing. The small levy in the later state sketch depends on infrequent violations. These conditions distinguish the institutional sketch from a demonstrated benefit of centralized enforcement.
+- - GOV-027 omission (p. 25) — The authors argue that the prospect of punishment can make it harder to choose a justified exception, even when obeying the rule would frustrate its purpose.
+- - GOV-027 omission (p. 29) — A single ranking imposed on all agents would embed the designer’s own moral choice even when several rankings fit the evidence. The authors distinguish that design decision from inferring the set of admissible rankings.
+
+### V-4
+
+GOV-029 — 62 confirmed, 1 wrong, 0 unsupported, 1 overstated, 0 wrong_page.
+GOV-030 — 75 confirmed, 1 wrong, 0 unsupported, 0 overstated, 0 wrong_page.
+GOV-031 — 71 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page.
+
+GOV-029-C63 — The open question concerns the relative seriousness of a fallback breach. Counting already penalizes adding a fallback breach to the same primary breach (p. 30, inference).
+GOV-029 omission (p. 2) — Human legal classifications and the timing of sanctions motivate qualitative severity before a planning choice.
+GOV-029 omission (pp. 23–24) — The omnibus policy-value result leaves the separation of plotted values in one scenario unexplained (inference).
+GOV-030-C23 — The related Coco method selects nondominated commitments. A selected commitment need not dominate any rival (p. 32, inference).
+GOV-030 omission (p. 13, pp. 14–15) — The stronger-to-weaker authorization satisfaction claim conflicts with consequent-based flags on an allowed alternative outcome (inference).
+GOV-030 omission (p. 18) — The authors cite a real disclosure of over 300,000 patient records from a retained copier cache.
+GOV-030 omission (p. 10, p. 20) — The printed mechanisms and initial facts do not generate the declarations needed to reach an emergency in the standalone example (inference).
+GOV-030 omission (pp. 24–25, p. 49) — Nominal subgroup tests without an interaction test limit conclusions about who benefits more from pattern instruction (inference).
+GOV-030 omission (p. 30) — Settings couple illness and outbreak probabilities, and vary a different quantity for Mech than for norm-based designs (inference).
+GOV-031 omission (pp. 15–17) — Only agents execute actions, and services cannot change organisations directly.
+GOV-031 omission (p. 18) — An assistant’s duty to disclose data after taking a role can conflict with its own patient’s preferences.
+GOV-031 omission (p. 20) — Human protocol compliance and discovery of organisational rules are explicit open questions, with ontologies proposed for discovery.
+
+- # V-4
+- Notes checked: GOV-029, GOV-030, GOV-031
+- ## Claims
+- Claim · Verdict · Material · Evidence
+- ---|---|---|---
+- GOV-029-C01 · confirmed · no · pp. 5–7 — The state valuation makes conditional duties testable, and a violated primary duty can activate a further requirement.
+- GOV-029-C02 · confirmed · no · pp. 6–8 — Equation 1 requires a witness on the preferred side of the comparison and a more serious counterweight for each opposing duty.
+- GOV-029-C03 · overstated · no · pp. 12–13 — Algorithm 1 returns false immediately for an empty starting set. (inference) Coverage alone would accept two identical violation sets, so the procedure as described here needs that guard. C02 gives the underlying strict condition.
+- GOV-029-C04 · confirmed · no · pp. 12–14 — Algorithm 2 assigns the same level to the current zero-indegree nodes before removing the next layer.
+- GOV-029-C05 · confirmed · no · pp. 14–16 — The horizon, observation and transition laws, shared objective and stochastic local continuations all enter the planning model.
+- GOV-029-C06 · confirmed · no · pp. 16–18 — Equations 7–12 give the coefficient ordering and a single negative reward term per state rank.
+- GOV-029-C07 · confirmed · no · p. 18, pp. 27–28 — The backward construction samples reachable beliefs and restricts the pool of continuations kept at each depth.
+- GOV-029-C08 · confirmed · no · pp. 17–19 — Figure 8 uses negative magnitudes for the objective comparison because the penalty coefficients are negative.
+- GOV-029-C09 · confirmed · no · pp. 18–20, p. 23 — Figure 9 constrains earlier components when optimizing the next one. Algorithm 3 and the evaluation discuss truncation.
+- GOV-029-C10 · confirmed · no · pp. 20–21 — Equation 13 renormalises occupancy on the states selected by a probability-weighted value test against a threshold.
+- GOV-029-C11 · confirmed · no · p. 21 — The decentralised heuristic takes the lowest sampled continuation value, while the hybrid evaluates sampled states with the MDP.
+- GOV-029-C12 · confirmed · no · pp. 21–23, p. 25 — Random-action sampling contributes beliefs in both planning conditions. Table 5 separately uses random policies as a comparator.
+- GOV-029-C13 · confirmed · no · pp. 23–25 — Table 3 crosses the two choices. The runtime follow-ups use rank tests with a multiple-comparison adjustment.
+- GOV-029-C14 · confirmed · no · p. 26 — The PDDL objective requires a quantitative metric. The second method supports temporally extended constraints and ordered priorities.
+- GOV-029-C15 · confirmed · no · p. 26 — The first design changes plans as norms change. The second invokes priorities when requirements conflict.
+- GOV-029-C16 · confirmed · no · pp. 26–27 — The reviewed single-agent model lets a sanction change actions or stochastic dynamics, affecting the agent's utility.
+- GOV-029-C17 · confirmed · no · p. 27 — Three reviewed approaches use scalarisations, Pareto search and ordered objectives respectively.
+- GOV-029-C18 · confirmed · no · p. 28 — The Brafman approach reduces a qualitative goal problem to classical planning. The Wu approach excludes policies outside cumulative bounds.
+- GOV-029-C19 · confirmed · no · pp. 28–30 — The worked network compares values conditional on other variables, and the importance extension requires mutual preferential independence.
+- GOV-029-C20 · confirmed · no · p. 30 — The displayed nested duties reconstruct a ranking supplied in advance by layer formulas.
+- GOV-029-C21 · confirmed · no · p. 30 — The proposed extension can express a bundle comparison reversing the individual priorities.
+- GOV-029-C22 · confirmed · no · p. 30 — The alternative totals penalties per breached obligation in each severity layer and ties the two example histories.
+- GOV-029-C23 · confirmed · no · p. 31 — The proposed state augmentation records norm development to handle constraints that span actions.
+- GOV-029-C24 · confirmed · no · p. 31 — The authors illustrate temporal obligations with a two-actor constraint and discuss tracking the norm instances.
+- GOV-029-C25 · confirmed · no · pp. 6–7 — Definitions 1–3 distinguish a breach from compliance and distinguish opposing support from indifference.
+- GOV-029-C26 · confirmed · no · pp. 3–6 — The scenario separates the duty that responds to a breach from explicit comparisons of seriousness.
+- GOV-029-C27 · confirmed · no · pp. 8–12 — Lemmas 1 and 2 give transitivity and exclusion of finite cycles under the stated severity assumptions.
+- GOV-029-C28 · confirmed · no · p. 8, p. 13 — Equation 1 gives strict subset ordering without severity edges and makes outside comparisons depend on the violation sets.
+- GOV-029-C29 · confirmed · no · pp. 14–15 — Table 2 puts a singleton serious breach at rank 6 and shows distinct sets at rank 7.
+- GOV-029-C30 · confirmed · no · pp. 2–3, p. 26 — The discussion explicitly permits a deliberate lesser breach to reduce future exposure to a more serious one.
+- GOV-029-C31 · confirmed · no · pp. 15–16, p. 22 — The capability differences and local observation model give different members different feasible contributions.
+- GOV-029-C32 · confirmed · no · p. 22 — The instance descriptions distinguish which simultaneous demands a two- or three-member team can cover.
+- GOV-029-C33 · confirmed · no · pp. 21–22 — Critical-state sampling directs optimisation toward serious reachable consequences using the fully observable surrogate.
+- GOV-029-C34 · confirmed · no · pp. 12–13 — The single traversal visits each node and edge at most once. The pair bound ranges over worlds or violation sets.
+- GOV-029-C35 · confirmed · no · pp. 23–25 — Table 3 gives 7609.10 and 3236.25 seconds for the respective three-by-three conditions.
+- GOV-029-C36 · confirmed · no · pp. 16–18 — The three histories reverse their ordering when the reward switches from summed ranks to the severity-first objective.
+- GOV-029-C37 · confirmed · no · pp. 15–16 — Local action and observation sequences feed the individual continuation policy.
+- GOV-029-C38 · confirmed · no · p. 27, p. 28 — Keeping a bounded pool at each step supports the authors’ stated memory and horizon-time bounds.
+- GOV-029-C39 · confirmed · no · p. 31 — The proposed extension tracks past norm states and the authors identify extra planning cost as a consequence.
+- GOV-029-C40 · confirmed · no · pp. 9–12 — The proof follows successively stronger obligations, and self-preference contradicts the witness requirement.
+- GOV-029-C41 · confirmed · no · p. 12 — The all-world preprocessing estimate assumes constant cost per obligation check.
+- GOV-029-C42 · confirmed · no · pp. 16–18 — (inference) The coefficients sum visits to each rank and the policy evaluation takes their probability-weighted mean.
+- GOV-029-C43 · confirmed · no · p. 19 — The discussion of Figure 9 allows a loss at a subordinate level following a stronger improvement and claims local optimality.
+- GOV-029-C44 · confirmed · no · p. 21, pp. 22–23 — The narrative reports better policies with the mixed variant. The table protocol specifies the MDP variant and random sampling.
+- GOV-029-C45 · confirmed · no · pp. 21–23 — The evaluation fixes twenty steps and two retained trees, with twenty runs from the same initial configuration.
+- GOV-029-C46 · confirmed · no · pp. 23–24 — The authors report the policy-value omnibus result as 1.000 without a significant difference.
+- GOV-029-C47 · confirmed · no · pp. 23–24 — Table 4 shows both nonsignificant contrasts in the two-agent instance. The three-agent contrasts clear the authors’ threshold.
+- GOV-029-C48 · confirmed · no · pp. 23–25 — The four contrasts in the two more constrained settings have smaller adjusted p-values than the two in the remaining setting.
+- GOV-029-C49 · confirmed · no · p. 24 — The explanation offered for the small greedy advantage is difficulty eliminating candidate strategies under tight constraints.
+- GOV-029-C50 · confirmed · no · p. 25 — Table 5 and Figure 13 support the direction in each setting and the paper reports values rounded to zero.
+- GOV-029-C51 · confirmed · no · pp. 28–30 — Figure 15 orders the two middle alternatives that Figure 14 leaves incomparable. The conditional dependence precludes the stated extension.
+- GOV-029-C52 · confirmed · no · p. 31 — The acknowledgement supplies the DOI and describes the simulator and planning and analysis software.
+- GOV-029-C53 · confirmed · no · pp. 5–6 — The scope is consistent obligations under uncertainty and action constraints, including functional conflicts.
+- GOV-029-C54 · confirmed · no · p. 18, p. 25 — The authors motivate approximation by computational hardness and expressly give no bound relative to the optimum.
+- GOV-029-C55 · confirmed · no · pp. 17–19 — The cited existence argument does not specify how to compute an adequate scaling parameter.
+- GOV-029-C56 · confirmed · no · pp. 19–20, p. 23 — Algorithm 3 ends on a true change flag. Its internal test uses a positive coefficient and the experiment describes a negative cutoff.
+- GOV-029-C57 · confirmed · no · pp. 12–14 — (inference) The layer number depends on predecessor depth, so unrelated vertices can fall in different layers.
+- GOV-029-C58 · confirmed · no · pp. 16–18 — (inference) A trajectory can make several bad visits after a single first entry, separating the expected count from the probability of any entry.
+- GOV-029-C59 · confirmed · no · pp. 21–25 — (inference) Vessel movements are exogenous, and a lack of significance in one simulated domain supplies neither an equivalence margin nor an adaptive opponent test.
+- GOV-029-C60 · confirmed · no · pp. 28–29 — (inference) Figure 14 labels the middle worlds consistently with the formulas but oppositely to the prose. The curved P1 edge in Figure 15 is independent of P3.
+- GOV-029-C61 · confirmed · no · p. 30 — The paper poses the construction of an acyclic ordering for set comparisons as future work.
+- GOV-029-C62 · confirmed · no · p. 30 — Its paired histories illustrate a preference for spreading breaches, and the authors qualify the link between rank and consequences.
+- GOV-029-C63 · wrong · yes · p. 30 — The authors ask how to preserve the special severity of a fallback breach relative to a primary breach. (inference) Comparing a primary breach alone with the very same breach plus one more penalty, as C63 does, is already settled by the counting proposal when other visits are equal.
+- GOV-029-C64 · confirmed · no · p. 31 — The authors distinguish personal motives from expectations of the group and propose future work on combining them.
+- GOV-030-C01 · confirmed · no · pp. 3–7, pp. 9–10 — The specification includes separate roles, assumptions, technical mechanisms and social expectations.
+- GOV-030-C02 · confirmed · no · pp. 7–9 — Figures 3–5 describe the three directed norm types with conditional, detached and terminal states.
+- GOV-030-C03 · confirmed · no · pp. 9–11 — Definition 2 imposes the implication globally. Its condition comes from the grammar, which allows event complements with a temporal reading on p. 7.
+- GOV-030-C04 · confirmed · no · pp. 9–10 — The enabling condition controls an update with disjoint insertion and deletion lists.
+- GOV-030-C05 · confirmed · no · p. 6, p. 10 — Definition 5 constructs the minimal reachable model from initial facts and interleaved individual mechanisms.
+- GOV-030-C06 · confirmed · no · pp. 10–12 — The three clauses of Definition 6 address assumptions, joint reachability of satisfaction and the printed per-norm implication.
+- GOV-030-C07 · confirmed · no · pp. 12–13, pp. 37–39 — Algorithm 1 groups updates by target variable and uses outcomes or their complements for satisfaction.
+- GOV-030-C08 · confirmed · no · pp. 40–41 — The example in Appendix B declares roles, guarded mechanisms, assumptions and social norms.
+- GOV-030-C09 · confirmed · no · pp. 14–16 — Definitions 7–9 give the same antecedent direction but opposite consequent directions according to norm type.
+- GOV-030-C10 · confirmed · no · pp. 14–16 — Table 2 pairs each strengthening operation with its stated norm type.
+- GOV-030-C11 · confirmed · no · pp. 14–16 — Table 2 includes the reversed strength conditions and a maximality condition on the original norm.
+- GOV-030-C12 · confirmed · no · pp. 15–16 — The amendment rows add trust and tie the extra norm's antecedent to the revised outcome.
+- GOV-030-C13 · confirmed · no · pp. 16–17 — The table lists three social additions and one technical addition under the Spawn name.
+- GOV-030-C14 · confirmed · no · pp. 16–17 — The new monitor's commitment uses the original beneficiary and trigger, with its outcome chosen by norm type.
+- GOV-030-C15 · confirmed · no · pp. 16–17 — The operational rewrites preserve effects and change the set of states where the mechanism is available.
+- GOV-030-C16 · confirmed · no · pp. 16–18 — Normify combines a guard rewrite with a duty for an actor and a trust assumption.
+- GOV-030-C17 · confirmed · no · pp. 16–18 — The discussion combines automation with a prohibition concerning interference with the new mechanism.
+- GOV-030-C18 · confirmed · no · pp. 18–19 — The planning formulation treats edits as operators and discusses path length and domain-specific cost and risk.
+- GOV-030-C19 · confirmed · no · pp. 22–26, pp. 42–49 — The study compares instruction across three tasks and scores participants’ specifications against the authors’ references.
+- GOV-030-C20 · confirmed · no · pp. 26–31 — The MASON model compares five designs using disclosure, remaining residents and average community health.
+- GOV-030-C21 · confirmed · no · p. 31 — The related-work discussion describes the multilevel institutional model and its use of answer set programming.
+- GOV-030-C22 · confirmed · no · p. 31 — The cited work combines deadline checking with temporal logics extended to reason about sanctions.
+- GOV-030-C23 · wrong · yes · p. 32 — The feasibility description is supported. Coco computes nondominated instances. (inference) An instance can be nondominated without dominating any rival, so the word dominant changes the selection rule.
+- GOV-030-C24 · confirmed · no · pp. 13–14 — The cited templates and ProPaS aim to help users express properties without expertise in logic.
+- GOV-030-C25 · confirmed · no · p. 31 — The paper describes MaNEA as coordinating open systems including agents without normative reasoning.
+- GOV-030-C26 · confirmed · no · p. 32 — The comparison identifies explicit social protocols and the resulting opportunity to check compliance.
+- GOV-030-C27 · confirmed · no · pp. 16–17 — The monitor is a different subject responsible to the original object for securing or preventing the specified result.
+- GOV-030-C28 · confirmed · no · pp. 19–20, p. 38 — Table 3 and Listing 5 require both declarations to enable emergency status. Area and period enter as assumptions.
+- GOV-030-C29 · confirmed · no · pp. 14–19 — The design operators modify a candidate specification that is checked against the requirements.
+- GOV-030-C30 · confirmed · no · pp. 20–23 — The worked example allows sharing after relaxation, then adds a prohibition to address redisclosure.
+- GOV-030-C31 · confirmed · no · p. 26 — The simulated hospital assigns available physicians and recruits outside physicians during emergencies.
+- GOV-030-C32 · confirmed · no · pp. 3–5, p. 9 — Technical guards restrict actions while autonomous participants can violate social norms.
+- GOV-030-C33 · confirmed · no · pp. 7–9 — The text and captions of Figures 3–5 give the opposite accountability directions.
+- GOV-030-C34 · confirmed · no · pp. 7–9 — The diagrams show direct satisfaction before detachment and the distinct violation conditions after detachment.
+- GOV-030-C35 · confirmed · no · pp. 14–15 — The text defines strength by flexibility for authorizations and asserts a stronger-to-weaker satisfaction implication.
+- GOV-030-C36 · confirmed · no · pp. 26–27, p. 29 — The simulation account contrasts unsolicited family contact under Desen with responding to requests under Control.
+- GOV-030-C37 · confirmed · no · p. 17 — The authors give both examples in discussing cited healthcare research on employee workarounds.
+- GOV-030-C38 · confirmed · no · pp. 24–25, p. 49 — Figures 8–9 and Table 8 support the two subgroup contrasts, including the nonsignificant coverage differences.
+- GOV-030-C39 · confirmed · no · pp. 26–27, pp. 30–31 — Table 5 fixes internal compliance at 0.90 and varies external compliance for the norm-containing designs.
+- GOV-030-C40 · confirmed · no · pp. 26–27, p. 30 — Table 5 includes the four staffing levels, one hospital and 100 residents.
+- GOV-030-C41 · confirmed · no · p. 6, p. 26, p. 32 — Roles represent agents at design time, and outside clinicians can enter and leave with emergency status.
+- GOV-030-C42 · confirmed · no · pp. 18–22 — The two heuristics compare implementation cost and failure risk. The paper also permits domain-specific distance.
+- GOV-030-C43 · confirmed · no · p. 6 — The analyst checks, simulates when needed, filters, refines and repeats.
+- GOV-030-C44 · confirmed · no · pp. 30–31 — The paper attributes poor treatment outcomes to unavailable mechanisms in Mech and distinguishes the publication-only control in Stos.
+- GOV-030-C45 · confirmed · no · p. 7, p. 13 — The event history grows monotonically and a complementary event can represent missing a deadline.
+- GOV-030-C46 · confirmed · no · pp. 3–5, pp. 19–22 — Machine-mediated access and social constraints on further sharing both appear in the example.
+- GOV-030-C47 · confirmed · no · pp. 17–18 — The shared-device example substitutes automated deletion and adds a prohibition on removing the plugin.
+- GOV-030-C48 · confirmed · no · pp. 22–26, p. 46 — The methods and appendix give the two recruitment counts, balancing criteria and pen-and-paper tasks.
+- GOV-030-C49 · confirmed · no · p. 24, p. 49 — Table 8 gives the four pooled percentages and p-values of .66 and .55.
+- GOV-030-C50 · confirmed · no · p. 25, p. 49 — The overall times, additional learning time and reported later-phase p-values agree with Table 8.
+- GOV-030-C51 · confirmed · no · p. 25, p. 49 — The authors report similar ease, and Table 9 gives the three post-study helpfulness means.
+- GOV-030-C52 · confirmed · no · pp. 28–29 — The paper specifies asymmetric exclusions and constructs one specification from each surviving group of submissions.
+- GOV-030-C53 · confirmed · no · pp. 29–30 — The simulation uses three runs per setting and design, and reports its omnibus test and two adjusted thresholds.
+- GOV-030-C54 · confirmed · no · p. 30 — The results give the three p-values and effect sizes cited in the note.
+- GOV-030-C55 · confirmed · no · pp. 30–31, pp. 50–55 — Table 7 supports the averages and rankings. The appendix supports the low-compliance counts and the text qualifies the pairwise results.
+- GOV-030-C56 · confirmed · no · pp. 30–31, p. 50 — The paper identifies the two significant Stos comparisons. The appendix rows support the six-setting count for Desen.
+- GOV-030-C57 · confirmed · no · p. 31, p. 50, p. 54 — Figure 12 identifies zero disclosure for Mech, while Tables 7 and 10 use dashes.
+- GOV-030-C58 · confirmed · no · p. 24 — The text assigns t-tests to three hypotheses, a rank-sum test to the subjective outcome, and Hedges’ g to mean differences.
+- GOV-030-C59 · confirmed · no · p. 6, p. 21, pp. 31–33 — The authors bracket elicitation and describe unfinished work on completeness, sanctions and violation paths.
+- GOV-030-C60 · confirmed · no · pp. 18–19, pp. 32–33 — The authors identify individual trust, norm mining, optimisation tooling, conflict analysis and practitioner evaluation as extensions.
+- GOV-030-C61 · confirmed · no · pp. 22–26, p. 33, p. 49 — (inference) The students worked manually and the authors devised the scoring oracle, limiting conclusions about automated tools.
+- GOV-030-C62 · confirmed · no · p. 22, p. 46 — (inference) The percentages in Table 4 fit 30 respondents, while the selection account gives 32.
+- GOV-030-C63 · confirmed · no · pp. 24–25, p. 49 — Table 9 orders difficulty responses oppositely to the main account. Table 8 prints .05 for the cited phase and subgroup.
+- GOV-030-C64 · confirmed · no · pp. 26–27, pp. 30–31 — The model fixes recovery times for its illness categories and the authors discuss susceptibility and uniform compliance as simplifying assumptions.
+- GOV-030-C65 · confirmed · no · pp. 26–29, p. 33 — (inference) Earlier recovery enters the model conditional on family awareness, and selected participant submissions supply the two constructed designs.
+- GOV-030-C66 · confirmed · no · pp. 11–12, pp. 37–38 — (inference) Listing 4 initializes flags false. Definition 6’s global antecedent can consequently fail at the initial state regardless of whether later continuations meet the requirement.
+- GOV-030-C67 · confirmed · no · pp. 7–8, p. 10, pp. 12–13 — (inference) Algorithm 1 groups effects by target and sets flags from outcomes. It shows neither a shared mechanism selector nor the complete lifecycle automata.
+- GOV-030-C68 · confirmed · no · p. 20, pp. 37–41 — (inference) Listing 3 differs from Table 3 in norm coverage and arguments. Listing 6 assigns the same flag under three different prohibition comments.
+- GOV-030-C69 · confirmed · no · pp. 16–18 — (inference) The guard implication in Table 2 expands applicability, while a longer inactivity threshold delays the timeout in the example.
+- GOV-030-C70 · confirmed · no · pp. 16–18, p. 28 — The table gives opposite entailments for the two cases, the prose gives one, and the simulation applies the operation to a permission.
+- GOV-030-C71 · confirmed · no · p. 21 — (inference) AF permits the required absence to be reached later even when a communication currently occurs during an emergency.
+- GOV-030-C72 · confirmed · no · pp. 19–23 — (inference) Figure 7 combines both sorts of edit. The no-consent block lacks a specific emergency exception.
+- GOV-030-C73 · confirmed · no · p. 31, pp. 50–55 — (inference) The two appendix series match the opposite Table 7 labels, and the tables and plots differ on two of the averages.
+- GOV-030-C74 · confirmed · no · pp. 28–30 — (inference) Alongside the added proactive duty, the two printed designs give family-sharing authorizations with different triggers.
+- GOV-030-C75 · confirmed · no · p. 30, p. 50, p. 54 — The Table 10 caption names Mech. Its numeric columns support Control for the six-setting comparison and Figure 12 places Mech at zero.
+- GOV-030-C76 · confirmed · no · p. 10, pp. 19–20 — (inference) The unguarded consent operation preserves other facts, while Table 3 requires every emergency state to lack consent.
+- GOV-031-C01 · confirmed · no · pp. 12–17 — Figure 2 separates local governance of resources and agents from organisational norms. Members give organisations their substance.
+- GOV-031-C02 · confirmed · no · p. 6 — The BDI account distinguishes knowledge acquired through observation or communication, desired outcomes and current commitments to goals or plans.
+- GOV-031-C03 · confirmed · no · p. 14 — The robotics and hybrid examples contrast stimulus responses with reasoning about later actions and describe giving reactions priority.
+- GOV-031-C04 · confirmed · no · pp. 6–7 — The platform overview identifies the listed JADE behaviours, BDI extension and other agent programming options.
+- GOV-031-C05 · confirmed · no · pp. 7, 13, 24 — The descriptions of JaCaMo and Jason distinguish environment and organisation support from the AgentSpeak interpreter.
+- GOV-031-C06 · confirmed · no · p. 7 — The early communication account distinguishes message intent from the knowledge content represented in KIF.
+- GOV-031-C07 · confirmed · no · pp. 7–9 — The authors connect semantic vocabularies with machine-readable relationships and provenance descriptions of workflows.
+- GOV-031-C08 · confirmed · no · p. 8 — The service research overview gives the WSMO, DAML-S, protocol ontology and registry examples.
+- GOV-031-C09 · confirmed · no · p. 8 — The two tools illustrate services for improving the quality of published linked data.
+- GOV-031-C10 · confirmed · no · pp. 8, 13 — The review distinguishes federation over distributed endpoints from proposals to incorporate preference criteria into result selection.
+- GOV-031-C11 · confirmed · no · pp. 8, 11 — The Linked Data Platform offers HTTP operations on RDF. Solid builds on linked-data platforms and uses the stated WebID extension.
+- GOV-031-C12 · confirmed · no · pp. 9, 13 — The servient can initiate interactions, respond and host several things. The authors discuss distinguishing proactive things using extra metadata.
+- GOV-031-C13 · confirmed · no · pp. 8–9, 24 — The WoT description connects affordance metadata, discovery and API access, with sensor, provenance and time vocabularies.
+- GOV-031-C14 · confirmed · no · pp. 9–11 — The review distinguishes externally regimented, norm-aware and value-aware agents and implicit from externally represented norms.
+- GOV-031-C15 · confirmed · no · p. 10 — The two systems use different input routes for internalisation, observed conduct and perceived institutional facts.
+- GOV-031-C16 · confirmed · no · p. 10 — The planner may re-evaluate an in-progress or learned plan after revision, consult an oracle or acquire a compliant alternative.
+- GOV-031-C17 · confirmed · no · p. 10 — The bottom-up account names advice and observation-based learning and discusses using a strategy update function.
+- GOV-031-C18 · confirmed · no · p. 11 — The policy-language review distinguishes general languages from the OWL DL approach to soft regulation.
+- GOV-031-C19 · confirmed · no · p. 11 — The privacy-language history describes P3P’s intended machine-readable notices, obsolescence and later work on privacy and consent.
+- GOV-031-C20 · confirmed · no · pp. 11, 13 — The discussion traces the licensing language’s extensions and proposes it as an organisational norm representation.
+- GOV-031-C21 · confirmed · no · p. 11 — The stated FAIR principles accompany an agent design in which preferences, norms and usage restrictions constrain behaviour.
+- GOV-031-C22 · confirmed · no · pp. 12, 22 — The paper gives decision-cycle intervention, operational monitoring and deployment authority as distinct human oversight functions.
+- GOV-031-C23 · confirmed · no · pp. 16, 19–20 — The authors review the three protocol families and highlight declarative causal and integrity conditions on messages.
+- GOV-031-C24 · confirmed · no · p. 16 — The paper describes the global perspective in service choreography and mapping Petri nets to human-readable process diagrams.
+- GOV-031-C25 · confirmed · no · p. 16 — The authors contrast discovery from event logs at the process level with mining individual agents across processes.
+- GOV-031-C26 · confirmed · no · p. 16 — Dialogue protocols regulate moves and the paper distinguishes the effects of persuasion, suggestion and command.
+- GOV-031-C27 · confirmed · no · pp. 18–23 — The case and roadmap give roles for argumentation before and after alleged breaches and in achieving agreement across jurisdictions.
+- GOV-031-C28 · confirmed · no · pp. 5, 17 — The passport is illustrative, with these technologies listed as possible ways to make status verifiable while protecting privacy.
+- GOV-031-C29 · confirmed · no · pp. 23–24 — The first integration option connects full frameworks and acknowledges additional technological overhead.
+- GOV-031-C30 · confirmed · no · pp. 23–24 — The modular option allows selected platform features behind service or mainstream-language interfaces. The Java example defers Jason.
+- GOV-031-C31 · confirmed · no · p. 21 — The uncertainty discussion identifies all four candidate techniques without evaluating their relative performance.
+- GOV-031-C32 · confirmed · no · pp. 10–11, 16, 22 — The paper discusses majority approval, anticipating consequences, and selfish or altruistic motives in deciding how to vote.
+- GOV-031-C33 · confirmed · no · p. 22 — A choice of suitable mechanisms for agent-only and mixed groups appears among the explicit open questions.
+- GOV-031-C34 · confirmed · no · pp. 11, 16–17 — Preference negotiation and using arguments to assess revisions against community values both appear as proposals.
+- GOV-031-C35 · confirmed · no · pp. 16, 22 — The dialogue account links persuasive moves to beliefs and negotiation, and associates commands with new obligations.
+- GOV-031-C36 · confirmed · no · p. 12 — The authors state that design, monitoring and authority over engagement inspired their framework.
+- GOV-031-C37 · confirmed · no · p. 16 — The federation example explicitly allows dependencies in both directions between different levels.
+- GOV-031-C38 · confirmed · no · pp. 10–11 — The review describes a system-wide transition and the possible loss of compliance during an executing plan.
+- GOV-031-C39 · confirmed · no · p. 10 — The authors give the three adoption criteria and flag possible oscillation when a simple majority suffices.
+- GOV-031-C40 · confirmed · no · pp. 10–11 — The distinction concerns asking to take a particular action without sanction versus supplying a new abstract norm.
+- GOV-031-C41 · confirmed · no · p. 22 — The authors distinguish decentralised implicit emergence from three models of revision differing in who proposes and decides.
+- GOV-031-C42 · confirmed · no · p. 22 — The discussion identifies the single-norm limitation and the open assessment problem, and characterises software participation in uHelp as supportive.
+- GOV-031-C43 · confirmed · no · pp. 17–18 — The launch and admission descriptions assign distinct roles and require the practitioner agent to authenticate.
+- GOV-031-C44 · confirmed · no · pp. 9–10, 14–16 — Resource policy enforcement can prevent a breach, and subsequent conformance checking and discretionary compliance are distinguished.
+- GOV-031-C45 · confirmed · no · pp. 18–19 — In the scenario an organiser can grant or deny an exception and can change the relevant policy to accommodate the request.
+- GOV-031-C46 · confirmed · no · pp. 19, 21 — The example considers a defence in a situation of competing obligations, and the roadmap asks when an explanation can excuse a breach.
+- GOV-031-C47 · confirmed · no · pp. 19–21 — The research questions cover querying, protocol design and temporal validity, plus runtime monitoring of changing organisations.
+- GOV-031-C48 · confirmed · no · pp. 10, 21 — The survey links compliance choices to goals and anticipated enforcement. Incentives and nonrational agents recur in the roadmap.
+- GOV-031-C49 · confirmed · no · pp. 5, 19 — The case describes forgery resistance and possible preferential allocation as design issues without estimates of either in practice.
+- GOV-031-C50 · confirmed · no · pp. 14–15, 21–22 — The authors discuss architecture diversity, designer control over later entrants and differing reasoning requirements for policy access.
+- GOV-031-C51 · confirmed · no · pp. 20–23 — Overlapping organisations, timescales, inconsistent rules and partial agreements are explicit distributed-governance challenges.
+- GOV-031-C52 · confirmed · no · pp. 15, 17, 20–21 — The framework permits nested groups, and its example centre belongs to a state health service. The roadmap considers structures of varying duration.
+- GOV-031-C53 · confirmed · no · p. 15 — The organisation model explicitly permits several concurrent roles, group memberships and rule-governed changes.
+- GOV-031-C54 · confirmed · no · pp. 17–18 — The example connects limits on role numbers with service policy, then describes how entrants obtain and evaluate role specifications.
+- GOV-031-C55 · confirmed · no · pp. 10–11, 20, 22 — The discussion includes mid-plan changes, time validity, cascading revisions, oscillation and the limits of human review speed.
+- GOV-031-C56 · confirmed · no · pp. 18–19, 21 — The walkthrough distinguishes prospective exception requests from later defences, and the roadmap raises transparency and excusal.
+- GOV-031-C57 · confirmed · no · pp. 4–5, 18–19 — The scheduling discussion requires availability and capacity across sources. A footnote expresses tolerance for limited waste.
+- GOV-031-C58 · confirmed · no · p. 21 — The authors give no time bound for BDI reasoning and discuss extra deliberation costs from normative inputs.
+- GOV-031-C59 · confirmed · no · pp. 10, 19–20 — The survey raises norm drift, limits of request-response for several parties and growth in expressive protocol specifications.
+- GOV-031-C60 · confirmed · no · p. 18 — The launch procedure publishes both an organisational specification and an updated Web-accessible account of role assignments.
+- GOV-031-C61 · confirmed · no · pp. 14–15, 21 — The authors connect the representation of agent state to observations and interactions and ask about representation and time costs.
+- GOV-031-C62 · confirmed · no · pp. 4–5, 17–19 — The scenario joins sources subject to access policy, maps data, updates records and calls for a privacy-preserving status proof.
+- GOV-031-C63 · confirmed · no · pp. 11, 19–20 — The authors identify policy propagation across organisations and policy-aware retrieval as separate requirements.
+- GOV-031-C64 · confirmed · no · pp. 21–23 — Belief propagation, belief revision and argumentation are named challenges. The argument exchange standard has seen limited uptake.
+- GOV-031-C65 · confirmed · no · pp. 19–20, 24 — Figure 4 separates four domain issues from two challenges that cut across them, as its introductory text explains.
+- GOV-031-C66 · confirmed · no · pp. 19–20 — The maturity legend and Figure 4 support the listed assignments. The figure also marks distributed organisations as developing.
+- GOV-031-C67 · confirmed · no · pp. 6–9, 11, 23–24 — The survey contrasts WoT industrial alignment and working reference software with limited agent-programming and FIPA adoption.
+- GOV-031-C68 · confirmed · no · pp. 23–24 — The authors place conceptual selection before technology selection and describe practical points between the two integration extremes.
+- GOV-031-C69 · confirmed · no · pp. 3, 6, 12, 24 — The authors delimit their background review, leave the blueprint open to implementations and call for practical evaluation.
+- GOV-031-C70 · confirmed · no · pp. 19–23 — The challenges include runtime verification and enforcement, conflicting policies and persuasive interactions with humans.
+- GOV-031-C71 · confirmed · no · pp. 17–24 — (inference) The walkthrough and roadmap supply scenarios and research questions. They provide no measured comparison of decision rules or participant types.
+- ## Omissions
+- Note · Ref · What is missing · Material
+- ---|---|---|---
+- GOV-029 · p. 2 · The authors draw the severity idea from legal classifications of offences. A sanction may depend on context only assessed after the breach, while a planner must choose beforehand. This is a rationale grounded in human institutions, with no reported test of transfer. · yes
+- GOV-029 · p. 18 · The paper identifies the quantitative finite-horizon approximation problem as NEXP-complete and argues the qualitative extension is at least as hard. C54 records the lack of an optimality guarantee without specifying the complexity result. · no
+- GOV-029 · pp. 23–24 · (inference) Figure 11 shows separated standard and MCS policy-value distributions for the magnitude solver in the three-agent, two-boat case. The paper gives one omnibus value of 1.000 without identifying a scenario-specific value test that explains the visual separation. The null result cannot establish a null effect in each scenario. · yes
+- GOV-030 · p. 13, pp. 14–15 · (inference) There is a counterexample to the stated satisfaction implication for authorizations. With equal triggers, an authorization permitting A or B is stronger than one permitting only A. An occurrence of B alone sets the former satisfaction flag under Algorithm 1 and need not set the latter. · yes
+- GOV-030 · p. 18 · The authors cite a real copier-cache incident in which more than 300,000 patient records were disclosed. It supplies human institutional evidence that data can persist beyond its intended use, in addition to the hypothetical cache-clearing design. · yes
+- GOV-030 · p. 10, p. 20 · (inference) In the standalone Table 3 example, no listed mechanism adds either declaration required to enable an emergency, and neither declaration is an unconditional fact. Under Definition 5’s reachability rule, the existential emergency-sharing requirement cannot be witnessed without additional transitions or inputs. · yes
+- GOV-030 · pp. 24–25, p. 49 · (inference) The reported subgroup p-values use the nominal .05 threshold across multiple comparisons. No subgroup-by-treatment interaction is reported, so these tests alone do not establish that inexperience changes the treatment effect. · yes
+- GOV-030 · pp. 26–27 · The simulation recruits outside clinicians after average health crosses a lower threshold and releases them only after recovery above a higher threshold. The two cutoffs and separate staffing capacities help explain the conditions under which the simulated community changes its emergency regime. · no
+- GOV-030 · p. 30 · (inference) Table 6 varies illness and outbreak probabilities together. Its compliance column changes mechanism availability for Mech and external physician compliance for the other designs. This limits which individual causes can be separated by comparisons across settings. · yes
+- GOV-031 · p. 11 · The authors cite Ostrom as a pluralist alternative for acting on explicit norm changes. They give no procedure or comparative evidence for this option. · no
+- GOV-031 · pp. 15–17 · In the proposed architecture only agents execute actions. A service can respond in a chain or adapt its policy to an organisation, and its state can inform the organisation, but the organisation retains control of this relationship. This delimits who can change collective rules. · yes
+- GOV-031 · p. 18 · Joining imposes an obligation on the assistant to make patient data accessible, which can conflict with the preferences of the patient it represents. The scenario identifies a conflict between a delegated agent’s role and its principal, in addition to disagreement between organisations. · yes
+- GOV-031 · p. 20 · The roadmap asks how to ensure that human participants themselves comply with interaction protocols and how agents discover an unfamiliar organisation and its norms. It proposes ontologies as a candidate aid to discovery. · yes
+- ## Version, kinds, copying and coverage
+- Note · Check · Result
+- ---|---|---
+- GOV-029 · version · ok — The journal heading, page span and online publication date agree with p. 1.
+- GOV-029 · shorter version · ok — The inclusive journal range on p. 1 matches the length through p. 33 of the held published article.
+- GOV-029 · evidence kinds · ok — The stated preferences and theorems are mathematical, and the team comparisons describe the simulated model on p. 22. The existing findings do not claim a human trial.
+- GOV-029 · copying · ok — The note recasts the world comparisons, ranking and reward in its own wording, including the definitions on pp. 6–8 and the reward on p. 17.
+- GOV-029 · coverage · ok — The article concludes on p. 31 and references run to p. 33. The retained renders match the page list and the reported equation and table extraction issues.
+- GOV-030 · version · ok — The Kent cover on p. 1 designates an accepted manuscript and dates its citation to 2019.
+- GOV-030 · shorter version · ok — The cover on p. 1 identifies a later version of record without giving its length.
+- GOV-030 · evidence kinds · ok — The specification and agent-based model of human healthcare are distinguished from the actual participant experiment on pp. 22–26 and cited human workplace observations on p. 17.
+- GOV-030 · copying · ok — The note paraphrases the definitions, operations and empirical results, including pp. 11–17 and pp. 29–31.
+- GOV-030 · coverage · ok — The note covers the evaluation and appendices through p. 55, and its image inventory and description of lost complement notation match the retained files and printed formulas.
+- GOV-031 · version · ok — The Bath cover on p. 1 identifies the accepted, peer-reviewed version and references the 2022 article.
+- GOV-031 · shorter version · ok — The manuscript supplies its own length on p. 2, and the separate publication citation on p. 1 supplies no final page count.
+- GOV-031 · evidence kinds · ok — The design, survey proposals and unresolved choices for agent systems are not presented as experiments with people. The limits of the illustrative scenario are explicit on pp. 17–19 and p. 24.
+- GOV-031 · copying · ok — The note paraphrases the framework, oversight taxonomy and roadmap on pp. 12–16 and pp. 19–24.
+- GOV-031 · coverage · ok — Acknowledgements and references meet on p. 25. The five retained images correspond to the cover and figures listed in the log.
+- ## Summary
+- GOV-029 — 62 confirmed, 1 wrong, 0 unsupported, 1 overstated, 0 wrong_page.
+- GOV-030 — 75 confirmed, 1 wrong, 0 unsupported, 0 overstated, 0 wrong_page.
+- GOV-031 — 71 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page.
+- 
+- GOV-029-C63 — The open question concerns the relative seriousness of a fallback breach. Counting already penalizes adding a fallback breach to the same primary breach (p. 30, inference).
+- GOV-029 omission (p. 2) — Human legal classifications and the timing of sanctions motivate qualitative severity before a planning choice.
+- GOV-029 omission (pp. 23–24) — The omnibus policy-value result leaves the separation of plotted values in one scenario unexplained (inference).
+- GOV-030-C23 — The related Coco method selects nondominated commitments. A selected commitment need not dominate any rival (p. 32, inference).
+- GOV-030 omission (p. 13, pp. 14–15) — The stronger-to-weaker authorization satisfaction claim conflicts with consequent-based flags on an allowed alternative outcome (inference).
+- GOV-030 omission (p. 18) — The authors cite a real disclosure of over 300,000 patient records from a retained copier cache.
+- GOV-030 omission (p. 10, p. 20) — The printed mechanisms and initial facts do not generate the declarations needed to reach an emergency in the standalone example (inference).
+- GOV-030 omission (pp. 24–25, p. 49) — Nominal subgroup tests without an interaction test limit conclusions about who benefits more from pattern instruction (inference).
+- GOV-030 omission (p. 30) — Settings couple illness and outbreak probabilities, and vary a different quantity for Mech than for norm-based designs (inference).
+- GOV-031 omission (pp. 15–17) — Only agents execute actions, and services cannot change organisations directly.
+- GOV-031 omission (p. 18) — An assistant’s duty to disclose data after taking a role can conflict with its own patient’s preferences.
+- GOV-031 omission (p. 20) — Human protocol compliance and discovery of organisational rules are explicit open questions, with ontologies proposed for discovery.
+
+### V-5
+
+GOV-032 — 59 confirmed, 0 wrong, 0 unsupported, 1 overstated, 0 wrong_page.
+GOV-036 — 44 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page.
+GOV-038 — 65 confirmed, 0 wrong, 0 unsupported, 2 overstated, 0 wrong_page.
+
+GOV-038-C26 — The earlier normative strategy's lower strength in mixed runs coexisted with lower inequality than the strategic group.
+GOV-038-C30 — Theft ends attacks on the previous holder. The new holder can face further attacks over the same item.
+GOV-032 omission (p. 8) — The bounded-always rewrite loses equality at the specified probability.
+GOV-032 omission (pp. 11–14) — The printed grammar cannot express the worked specification.
+GOV-032 omission (pp. 14–16, 33) — The commitment scorer has the wrong direction for the upper-limit cleanup commitments.
+GOV-032 omission (p. 18) — The transition model assumes origin-independent execution probabilities and the step size can exclude the target endpoint.
+GOV-032 omission (pp. 14, 30–31) — The baseline cannot lower pollution, so a positive score can measure avoiding the trigger.
+GOV-032 omission (pp. 27, 29) — The six-step plot shows a gain over baseline absent from the prose.
+GOV-032 omission (p. 40) — The reviewed norm-emergence studies report a benefit and limits on scale of evaluation and rule expressiveness.
+GOV-036 omission (p. 8) — Multiple attackers impose cumulative costs on the target even when a single attacker contests possession.
+GOV-036 omission (p. 15) — The sensitivity study reports a relative normative advantage when compliers form a 75% majority.
+GOV-036 omission (p. 2) — The review includes a counterprediction to the positive cohesion–compliance account.
+GOV-036 omission (p. 17) — Resistance to nonreporting is proposed as an explanation of gossip stability and remains untested.
+GOV-038 omission (p. 4) — The architecture comparison identifies a scaling cost for fixed ends and specific prospective benefits of cognitive rule use.
+GOV-038 omission (p. 5) — The earlier reputation experiment never implemented the four-role theory.
+GOV-038 omission (p. 13) — Rescaling Table 9 dispersion by mean strength reverses the normative group's inequality rank.
+GOV-032 coverage check — The prepared statistics table retains all numerical entries.
+GOV-038 evidence kinds check — Two findings about outcomes in a simulated society carry the agent label.
+
+- # V-5
+- Notes checked: GOV-032, GOV-036, GOV-038
+- 
+- ## Claims
+- 
+- Claim · Verdict · Material · Evidence
+- ---|---|---|---
+- GOV-032-C01 · confirmed · no · Figure 1 routes model-checking results to the designer and the requirements owner on separate feedback paths, p. 9.
+- GOV-032-C02 · confirmed · no · The condition pair applies to a debtor and a creditor, with opposite requirements for the consequent, p. 12.
+- GOV-032-C03 · confirmed · no · The guard determines applicability and the two lists describe state changes, pp. 11–13.
+- GOV-032-C04 · confirmed · no · Equation 1 multiplies the normalized factors across norms. The interval calculation supplies the exponent, pp. 15–16.
+- GOV-032-C05 · confirmed · no · Algorithm 1 cycles through actors and multiplies two likelihoods on each edge, pp. 17–19.
+- GOV-032-C06 · confirmed · no · The logic admits bounded path properties and extrema over resolutions of nondeterminism, pp. 8–9, 21–22.
+- GOV-032-C07 · confirmed · no · The redesign options and relaxation parameters have separate decision makers, pp. 23–24.
+- GOV-032-C08 · confirmed · no · The checker represents the model symbolically and performs a reachability filter, pp. 36–37.
+- GOV-032-C09 · confirmed · no · The two comparisons concern interaction goals and qualitative organization-level contract robustness, p. 38.
+- GOV-032-C10 · confirmed · no · An exception can trigger a notification to the assigned agent. A violator may be asked to account for or remedy the breach, pp. 38–39.
+- GOV-032-C11 · confirmed · no · The review distinguishes an intervening sentinel from an obligation-based protocol handler, p. 39.
+- GOV-032-C12 · confirmed · no · Mandrake's transport assumptions and its treatment of protocol exceptions appear alongside fault-tolerance patterns, p. 39.
+- GOV-032-C13 · confirmed · no · The Aydogan discussion connects norm revision to values and ontology-based negotiation, pp. 39–40.
+- GOV-032-C14 · confirmed · no · The review describes context-dependent sanctions and a separate approach with explicit norms, p. 40.
+- GOV-032-C15 · confirmed · no · The planning comparison combines world preferences, rewards and fallback duties in a partially observable model, p. 40.
+- GOV-032-C16 · confirmed · no · Event sequences supply candidate normative patterns for revision, pp. 40–41.
+- GOV-032-C17 · confirmed · no · The simulation comparison favors resource-dependent punishment as neighborhoods grow, p. 41.
+- GOV-032-C18 · confirmed · no · The reviewed Bayesian method learns from execution and alters sanctions according to preferences, p. 41.
+- GOV-032-C19 · confirmed · no · The review distinguishes hospital-agent simulations from a trace-derived Markov chain checked with PRISM, p. 41.
+- GOV-032-C20 · confirmed · no · The institutional governor can overrule members and Z specifies state evolution, p. 40.
+- GOV-032-C21 · confirmed · no · Additional rules can authorize changes in resource allocation and use rules, p. 42.
+- GOV-032-C22 · confirmed · no · The conclusion distinguishes two MDP encodings and work resolving normative conflict through preferences, pp. 42–43.
+- GOV-032-C23 · confirmed · no · The surveyed negotiation design links proposed norm changes to parties’ values, p. 39.
+- GOV-032-C24 · confirmed · no · The example introduces monitoring and fines but represents the regulator through pollution prohibitions, pp. 6–7, 12–14.
+- GOV-032-C25 · confirmed · no · Sentinel intervention and a governor's override power are distinct examples, pp. 39–40.
+- GOV-032-C26 · confirmed · no · Norm revision follows model checking and automation of the iterative process is future work, pp. 22–24, 43.
+- GOV-032-C27 · confirmed · no · All five procedures appear in the review of norm sources and revisions, pp. 39–42.
+- GOV-032-C28 · confirmed · no · The norm is a violable directed expectation while requirements apply to system behavior, pp. 5–7, 12–13.
+- GOV-032-C29 · confirmed · no · The proposed accountability trigger and the reviewed use of context in sanctioning appear on pp. 39–40.
+- GOV-032-C30 · confirmed · no · The weight reflects willingness to violate, with alternative dependencies left to the designer, p. 15.
+- GOV-032-C31 · confirmed · no · The near and far firms have distinct limits because of their location, pp. 6, 13–14.
+- GOV-032-C32 · confirmed · no · The text calls the turn variable a scheduling approximation. Algorithm 1 processes agents in order and wraps to the first, pp. 17–18.
+- GOV-032-C33 · confirmed · no · Theorems 2 and 3 state the reported loop bounds, with the separate state growth qualification on pp. 34–38.
+- GOV-032-C34 · confirmed · no · The first and last rows of Table 4 give these model sizes and durations on the specified machine, p. 37.
+- GOV-032-C35 · confirmed · no · The design guidelines give the two parties these distinct revision choices, pp. 23–24.
+- GOV-032-C36 · confirmed · no · The reported values match the prose and the formal target in Equation 4, pp. 26–27. Figure 3 differs on the near-only result at six steps, p. 29.
+- GOV-032-C37 · confirmed · no · Table 2 attributes Equation 5 to the original model. The prose gives 0.73 at ten steps for Equation 4 and certainty for Equation 5 at six, pp. 26, 29.
+- GOV-032-C38 · confirmed · no · Equation 7 specifies both deadlines. Figure 6 and Listing 4 supply the two scores and the design change, pp. 31–33.
+- GOV-032-C39 · confirmed · no · The Case 5 result at ten steps and the seven-step threshold comparisons match the text and plots, pp. 32–36.
+- GOV-032-C40 · confirmed · no · The authors identify historical executions as an intended empirical source and describe random generation in this study, p. 17.
+- GOV-032-C41 · confirmed · no · The two reviewed systems use recorded data for these distinct purposes, p. 41.
+- GOV-032-C42 · confirmed · no · The authors use a DOT export of the matrix to display a partial example, pp. 20–21.
+- GOV-032-C43 · confirmed · no · The labels and axes of Figures 4 and 5 identify both six-step values and each fixed threshold, pp. 29–30.
+- GOV-032-C44 · confirmed · no · The three values of one are explicitly reported in the text accompanying Figures 4 and 5, pp. 28–30.
+- GOV-032-C45 · confirmed · no · The reported filtered probability on p. 30 and the seven-step results on pp. 31–32 are distinct verification statements.
+- GOV-032-C46 · confirmed · no · Listing 4 and Equation 7 show the two different pairs of thresholds, pp. 31–33.
+- GOV-032-C47 · confirmed · no · The authors describe an abstraction and formal assurance trade-off, p. 42.
+- GOV-032-C48 · confirmed · no · The proposed future work would use a PRISM adversary to identify a redesign, p. 43.
+- GOV-032-C49 · confirmed · no · Stakeholders supply the requirements. Both revisions and acceptable relaxations require judgment, pp. 9–11, 22–24, 43.
+- GOV-032-C50 · confirmed · no · (inference) The one-attribute assumption after Algorithm 2 is visibly stronger than the two-attribute updates in Listing 1, pp. 14, 20.
+- GOV-032-C51 · confirmed · no · (inference) Theorem 1 interchanges a sum and a product without cross terms. The two resulting scores in the example are 4/9 and 1/9, pp. 15–17.
+- GOV-032-C52 · overstated · no · (inference) At a deterministic threshold both branches of Equation 2 apply and give opposite answers. The appendix code evaluates the full-compliance branch first. The finding treats the equation alone as unambiguous, pp. 12, 16, 51.
+- GOV-032-C53 · confirmed · no · (inference) Algorithm 1 deletes the state with no insertion step. Its initialization, the prose and Listing 5 give three distinct accounts, pp. 17–18, 51.
+- GOV-032-C54 · confirmed · no · (inference) The authors use sampled probabilities, discretized outcomes and a fixed scheduler to verify a case model, pp. 17–18, 25–26.
+- GOV-032-C55 · confirmed · no · (inference) The blue series exceeds the orange one at two and four steps. Listing 2 changes the near firm's commitment, pp. 27–29.
+- GOV-032-C56 · confirmed · no · (inference) The text introduces Listing 1 and then Case 3 without a step count for 0.81, p. 28.
+- GOV-032-C57 · confirmed · no · (inference) Under the stated common-model assumption the implication in Equation 7 is true at every state if all filtered states satisfy certain recovery in Equation 6, pp. 30–31.
+- GOV-032-C58 · confirmed · no · (inference) Figure 6's blue five- and six-step points disagree with the two prose values and decline as the horizon grows, pp. 31–32.
+- GOV-032-C59 · confirmed · no · (inference) Equation 8 excludes fewer paths when fewer states trigger recovery and requires a subsequent visit below the target, pp. 33–34.
+- GOV-032-C60 · confirmed · no · (inference) The state-count illustration on p. 35 uses two raised to the product of variable and value counts. Independent assignments give one factor of n per variable.
+- GOV-036-C01 · confirmed · no · The C++ environment, torus and local action repertoire appear on pp. 5–8.
+- GOV-036-C02 · confirmed · no · The blind routine compares the food opportunity with alternative acquisition costs, pp. 6, 9.
+- GOV-036-C03 · confirmed · no · The strategic routine adds a local comparison of strengths, pp. 6, 9.
+- GOV-036-C04 · confirmed · no · Proximity and public flags determine whose meal is protected, pp. 6–7, 9.
+- GOV-036-C05 · confirmed · no · The initial vector and the firsthand breach update are specified in the first reputation experiment, p. 13.
+- GOV-036-C06 · confirmed · no · Neighbors add each other's reports about known violators, pp. 13–14.
+- GOV-036-C07 · confirmed · no · The sensitivity comparison distinguishes punishment with and without the strength test, pp. 15–16.
+- GOV-036-C08 · confirmed · no · The reviewed repeated-game explanation applies expected reciprocation to both levels of cooperation, pp. 2–3.
+- GOV-036-C09 · confirmed · no · The review describes approval seeking under cohesion and the exchange view of approval, pp. 2–3.
+- GOV-036-C10 · confirmed · no · The account ties continuing cooperation to the same opponent's conduct, p. 4.
+- GOV-036-C11 · confirmed · no · Exchange can provide advance information and may induce compliance indirectly, p. 4.
+- GOV-036-C12 · confirmed · no · Neighboring compliers share reports and coordinate enforcement in the model, pp. 1, 13–14.
+- GOV-036-C13 · confirmed · no · The authors identify the formation and diffusion of the fixed routines as open, p. 17.
+- GOV-036-C14 · confirmed · no · Table 1 gives the normative run the highest strength and the lowest variance and attack count, p. 9.
+- GOV-036-C15 · confirmed · no · The strategic group beats the blind group on strength and attacks but has greater variance, Table 1, p. 9.
+- GOV-036-C16 · confirmed · no · (inference) The two strength differences are 5973 minus 3764 and 4968 minus 4734. Tables 3 and 4 also give the stated changes in attacks, pp. 13–14.
+- GOV-036-C17 · confirmed · no · The variances in Table 4 exceed both the two corresponding Table 2 values and the Table 3 values, pp. 11, 13–14.
+- GOV-036-C18 · confirmed · no · The relative success of the two retaliation policies depends on the mix, p. 16.
+- GOV-036-C19 · confirmed · no · Tables 1 and 2 give higher blind and strategic strength alongside normative peers and lower normative strength, pp. 9, 11.
+- GOV-036-C20 · confirmed · no · The authors contrast learning too late to benefit with failing to observe a weaker violator, p. 15.
+- GOV-036-C21 · confirmed · no · In both normative pairings, Table 2 gives the normative subgroup lower variance and fewer initiated attacks, p. 11.
+- GOV-036-C22 · confirmed · no · Table 1 and Table 2 give decreases of 50 for blind variance and 556 for strategic variance in the normative pairings, pp. 9, 11.
+- GOV-036-C23 · confirmed · no · The first pair of Table 2 rows gives the three within-mixture comparisons, p. 11.
+- GOV-036-C24 · confirmed · no · The paper gives the two majority-to-minority strength ratios and the group proportions, p. 15.
+- GOV-036-C25 · confirmed · no · The density crossover appears on p. 15, and the comparison of density with population size on p. 16.
+- GOV-036-C26 · confirmed · no · The grid setup and simultaneous contest procedure specify the counts, duration and tie rule, pp. 8–9.
+- GOV-036-C27 · confirmed · no · The robustness discussion says even high density did not close the performance gap in the no-exchange experiments, p. 16.
+- GOV-036-C28 · confirmed · no · The glossary describes perception, victim experience and communication among neighbors, pp. 6–7.
+- GOV-036-C29 · confirmed · no · The authors report about 84% recognition before adding exchange and 100% after, pp. 13–14.
+- GOV-036-C30 · confirmed · no · Additional information loses its advantage as knowledge saturates in a fixed population, p. 15.
+- GOV-036-C31 · confirmed · no · New reports are added and must be truthful, p. 14.
+- GOV-036-C32 · confirmed · no · Ownership flags last until consumption. New food placement changes who receives a claim, pp. 6–7, 9–10.
+- GOV-036-C33 · confirmed · no · The repeated homogeneous and mixed experiments use 100 matches per condition and record variability, pp. 9, 11.
+- GOV-036-C34 · confirmed · no · The authors explain the result through foregone gains for stronger agents and repeated reassignment, pp. 10–11.
+- GOV-036-C35 · confirmed · no · The discussion distinguishes the regress in higher-order enforcement from the recognition and disapproval objections, pp. 2–3.
+- GOV-036-C36 · confirmed · no · The authors attribute group-level redistribution to the individual advantage of inexpensive advance information, pp. 4, 16–17.
+- GOV-036-C37 · confirmed · no · (inference) The Table 3 value on p. 14 exceeds the Table 2 value on p. 11, despite the reported decline on p. 13.
+- GOV-036-C38 · confirmed · no · (inference) Figure 1 resembles the strategic–normative pair in Table 2, whereas Table 1 gives a standalone normative advantage, pp. 9–11.
+- GOV-036-C39 · confirmed · no · (inference) Table 2 preserves the normative advantage in variance and attacks in both mixtures, unlike the broad conclusion, pp. 11, 16.
+- GOV-036-C40 · confirmed · no · The study calls its parameter sweep partial and proposes testing depletable food, pp. 10, 15–17.
+- GOV-036-C41 · confirmed · no · The communication finding needs more testing and the conversion of violators remains open, pp. 16–17.
+- GOV-036-C42 · confirmed · no · The operational distinction is potential cost even though the underlying mechanics are fixed routines, pp. 8–9, 17.
+- GOV-036-C43 · confirmed · no · (inference) Truthful cumulative exchange with fixed strategies provides no test of false accusations or rehabilitation, pp. 13–14, 17.
+- GOV-036-C44 · confirmed · no · (inference) The outcome definition is within-population strength variance. Other governance objectives do not enter this comparison, pp. 8–11.
+- GOV-038-C01 · confirmed · no · The three game situations differ in common interests, conflict or preservation of privilege, p. 2.
+- GOV-038-C02 · confirmed · no · Table 1 treats constraints as action exclusions modified offline, pp. 3–4.
+- GOV-038-C03 · confirmed · no · Goals compete and agents may search alternative means before abandoning one, pp. 3–4.
+- GOV-038-C04 · confirmed · no · Explicit duties can yield goals through beliefs acquired online and abandonment costs distinguish normative goals, pp. 3–4.
+- GOV-038-C05 · confirmed · no · The account names four positions and singles out two for a formal account of beliefs, p. 4.
+- GOV-038-C06 · confirmed · no · The reviewed model conditions protection on counterpart type obtained by observation or report, pp. 7–8.
+- GOV-038-C07 · confirmed · no · Different causes may be functionally interchangeable at the system level, p. 7.
+- GOV-038-C08 · confirmed · no · The torus, starting resources, policy conditions and action priorities match the model description and Table 2, pp. 8–9.
+- GOV-038-C09 · confirmed · no · The replication changes the order of decision and execution to reduce conflicts, pp. 9–10.
+- GOV-038-C10 · confirmed · no · The inheritance process replaces neighbors in place after transferring their combined resources at the prescribed split, p. 11.
+- GOV-038-C11 · confirmed · no · Equation 1 uses lagged strength and a floor. Portion size determines consumption time in the restricted runs, p. 12.
+- GOV-038-C12 · confirmed · no · Group bargaining, rule internalization, social expectation, labeling and perceived sanction probability appear in the theory, p. 14.
+- GOV-038-C13 · confirmed · no · The group endowments, sanction changes, unit contributions and lagged-power formula appear on pp. 15–16.
+- GOV-038-C14 · confirmed · no · The proposed macro-level dynamics link expansion of a group's norms to new local alignments, p. 18.
+- GOV-038-C15 · confirmed · no · The proposed micro-level account focuses on exposure to deviant actions and motives, p. 18.
+- GOV-038-C16 · confirmed · no · The review reports communication enabling coordination and cost redistribution in the earlier simulated society, p. 5.
+- GOV-038-C17 · confirmed · no · Institutional storage and transfers belong to the macro agent while local members enforce, p. 15.
+- GOV-038-C18 · confirmed · no · The same prescription yields different dispersion rankings across the homogeneous simulations, pp. 10–13.
+- GOV-038-C19 · confirmed · no · Group-funded institutionalization and universal knowledge are programmed assumptions in the static system, pp. 15, 18.
+- GOV-038-C20 · confirmed · no · Group membership fixes which actors may sanction, p. 15.
+- GOV-038-C21 · confirmed · no · The authors' objection to the earlier design turns on who is bound by its rule, pp. 7–8.
+- GOV-038-C22 · confirmed · no · The modeled rule binds both groups and a nearby in-group member punishes out-group attacks, pp. 14–15.
+- GOV-038-C23 · confirmed · no · Table 1 contrasts constraint reliability, competing goals and belief-dependent obligations with repairable plans, pp. 3–4.
+- GOV-038-C24 · confirmed · no · The authors trace the difference in attacks to eating time and the temporary removal of food from circulation, p. 16.
+- GOV-038-C25 · confirmed · no · The cited simulation describes unequal compliance costs and changing payoffs after introducing reputation, p. 5.
+- GOV-038-C26 · overstated · yes · Page 9 gives this shorthand, but p. 16 explicitly says the earlier normative group retained lower inequality than strategic opponents. The unfavorable strength ranking needs a named outcome or clear attribution.
+- GOV-038-C27 · confirmed · no · Table 10 gives the in-group higher strength, smaller dispersion and fewer attacks, p. 16.
+- GOV-038-C28 · confirmed · no · Table 11 gives the in-group lower strength, smaller dispersion and more attacks, pp. 16–17.
+- GOV-038-C29 · confirmed · no · The authors attribute loss of minority groups in almost all learning runs to the absence of stable clustering, p. 18.
+- GOV-038-C30 · overstated · yes · The stopping condition concerns further attacks on the dispossessed victim, p. 10. The food can still expose a new eater to attack, as the attempted recaptures on p. 16 illustrate.
+- GOV-038-C31 · confirmed · no · The unlocated redistributor makes uniform transfers because targeted transfers would require knowledge of membership, p. 15.
+- GOV-038-C32 · confirmed · no · The parents give way to two offspring on the original cells in the same step, p. 11.
+- GOV-038-C33 · confirmed · no · The initialization and enforcement rules differentiate two groups with equal assignment probabilities, p. 15.
+- GOV-038-C34 · confirmed · no · Delegation to paid specialist groups is part of the reviewed theory, p. 14.
+- GOV-038-C35 · confirmed · no · Resource-rich groups exchange resources for institutionalization, and enforcement increases their power, p. 14.
+- GOV-038-C36 · confirmed · no · Only in-group sanctioners accrue power. The replenishment rule makes it consequential for food value, pp. 15–17.
+- GOV-038-C37 · confirmed · no · The earlier model learns types from personal experience and peers' communications, pp. 7–8.
+- GOV-038-C38 · confirmed · no · Institutionalization stores a rule in the redistributor, and members recognize its applicability, p. 15.
+- GOV-038-C39 · confirmed · no · Equations 1 and 2 both draw on a preceding state value, pp. 12, 16.
+- GOV-038-C40 · confirmed · no · Tables 3 and 4 retain the same ordering for all three outcome measures, p. 10.
+- GOV-038-C41 · confirmed · no · The strategy ordering survives equal inheritance as dispersion falls sharply, Tables 4 and 5, pp. 10–11.
+- GOV-038-C42 · confirmed · no · Table 6 reverses the normative policy's rank on dispersion while the mean and attack rankings persist, pp. 10–12.
+- GOV-038-C43 · confirmed · no · Table 7 increases all three dispersions relative to Table 4 and still puts the normative strategy lowest, pp. 10, 12.
+- GOV-038-C44 · confirmed · no · The three dispersions in Table 8 place the normative strategy between the others, p. 13.
+- GOV-038-C45 · confirmed · no · Table 9 gives the largest dispersion to the normative policy at markedly greater absolute scales, pp. 12–13.
+- GOV-038-C46 · confirmed · no · Mean strength and attack rankings are stable across the replication and all homogeneous variants, pp. 10–13.
+- GOV-038-C47 · confirmed · no · The authors' mechanism contrasts the vulnerability of large food items with strategic restraint and time spent consuming them, p. 13.
+- GOV-038-C48 · confirmed · no · The authors describe transfers and the cost of sanctioning as drag on the in-group and food-value feedback as an offset, p. 16.
+- GOV-038-C49 · confirmed · no · The baseline methods, the key to Tables 3–4 and the key to Tables 10–11 define these measures, pp. 9–10, 16–17.
+- GOV-038-C50 · confirmed · no · The review contrasts four conceptions, including context-specific expectations and moral development, pp. 6–7.
+- GOV-038-C51 · confirmed · no · The sociological comparisons distinguish integration, class interests and status ranking, p. 7.
+- GOV-038-C52 · confirmed · no · The review separates collective, individual-wide and subgroup interests, p. 5.
+- GOV-038-C53 · confirmed · no · Different rules can govern local groups while power determines which group's standard controls public sanctioning, p. 14.
+- GOV-038-C54 · confirmed · no · The critique of self-sufficient actors invokes complementary skills and collective rationality, p. 3.
+- GOV-038-C55 · confirmed · no · Comparing Tables 7 and 8 with Table 4 gives the stated attack-count directions, pp. 10, 12–13.
+- GOV-038-C56 · confirmed · no · The reversal threshold is unknown and the authors call for systematic parameter tests, pp. 13, 17.
+- GOV-038-C57 · confirmed · no · The authors qualify their interpretation of the very large unrestricted outcomes, p. 13.
+- GOV-038-C58 · confirmed · no · The text flags the lack of an expenditure mechanism and the static institutional design, pp. 17–18.
+- GOV-038-C59 · confirmed · no · The authors explain why adding enforcement to either alternative would change the blind–strategic comparison, p. 16.
+- GOV-038-C60 · confirmed · no · The stated reason for equal probabilities is comparison with the prior study. Smaller out-groups interest the authors, p. 15.
+- GOV-038-C61 · confirmed · no · The conclusion classifies the simulation as constraint-based and proposes testing cognitively richer implementations, pp. 4, 18.
+- GOV-038-C62 · confirmed · no · (inference) The absolute dispersion in Table 9 is largest for norm followers, whose mean strength is also several times larger, p. 13.
+- GOV-038-C63 · confirmed · no · (inference) The changes to sanctions, transfers, endowments and replenishment all occur together in the mixed design, pp. 15–17.
+- GOV-038-C64 · confirmed · no · (inference) Table 9 combines a different coefficient with unrestricted consumption, pp. 12–13.
+- GOV-038-C65 · confirmed · no · (inference) The attack-count difference of 65 is smaller than either reported subgroup standard deviation, pp. 16–17.
+- GOV-038-C66 · confirmed · no · (inference) Table 10 lists 7,775 and 2,757 subgroup attacks. Their sum exceeds the reported aggregate by 180, p. 16.
+- GOV-038-C67 · confirmed · no · (inference) The evidence concerns agents programmed with policies in the foraging grid. The comparison with more autonomous rule reasoning remains prospective, pp. 8–9, 18.
+- 
+- ## Omissions
+- 
+- Note · Ref · What is missing · Material
+- ---|---|---|---
+- GOV-032 · p. 8 · (inference) The printed bounded-always equivalence mishandles equality. A requirement of at least p holds when the probability of violating the condition is at most 1−p. Negating a test that violation probability is at least 1−p excludes the equality case. · yes
+- GOV-032 · pp. 11–14 · (inference) Table 1 makes norms and actions alternatives for the entire specification, and the numeric update grammar omits the multiplication by PPE used in Listing 1. A literal parser would reject the joined example. · yes
+- GOV-032 · pp. 14–16, 33 · (inference) Equation 3 rewards larger attribute outcomes for commitments. Listing 4 introduces commitments with an upper limit on pollution, for which this ordering is reversed. The text supplies no separate scoring rule for that direction. · yes
+- GOV-032 · p. 18 · Algorithm 1 assumes that the input likelihood of a destination given an action is independent of the origin. Discretization also changes which endpoints are possible. Stepping by 20 from 50 stops at 90 in the example. · yes
+- GOV-032 · pp. 14, 30–31 · (inference) Every original pollution update is nonnegative for nonnegative PPE. From a triggering state at or above 180 ppm, Listing 1 alone cannot reach 100 ppm. A positive nested score on this model can represent avoiding the trigger throughout the outer horizon. · yes
+- GOV-032 · pp. 27, 29 · (inference) The near-only curve is above the baseline at six steps as well as earlier. Its six-step point is about 0.73, although the prose assigns both designs 0.69. · yes
+- GOV-032 · p. 40 · The related-work account reports improved agent outcomes after decentralized norm emergence, but limits those methods to local observations and comparatively simple norm forms. · yes
+- GOV-032 · p. 38 · For a fixed model the authors distinguish the claimed linear dependence of checking cost on property length from the cost of constructing a potentially very large model. · no
+- GOV-036 · p. 8 · A target pays an attack cost for every simultaneous aggressor although only the strongest attacker carries out the contest. The winner keeps the food. This accounting matters for reproducing the resource distribution. · yes
+- GOV-036 · p. 15 · The authors report a normative efficiency advantage under a 75% compliant majority. C24's changes within each type do not establish which type led under that mix. · yes
+- GOV-036 · p. 2 · The social-approval review identifies conditions under which greater demand for approval can weaken compliance with group obligations. · yes
+- GOV-036 · p. 17 · The authors hypothesize that the low cost of reporting limits invasion by agents that receive information but keep silent. These runs do not vary willingness to report. · yes
+- GOV-038 · p. 4 · Table 1 also identifies a computational cost of fixed ends. Without online acquisition, each social prescription needs a corresponding internal goal. The hypothesized benefits of richer cognition include avoiding self-defeating routines and errors propagated by imitation. · yes
+- GOV-038 · p. 5 · The earlier reputation simulation lacks the four differentiated normative roles proposed in its underlying theory. The authors explicitly use that mismatch to qualify what its performance demonstrates. · yes
+- GOV-038 · p. 13 · (inference) Dividing each Table 9 dispersion by its own mean gives roughly 0.39 for norm followers, 0.78 for blind agents and 0.80 for strategic agents. The comparison on this scale reverses the absolute-dispersion ranking of norm followers. These are ratios of the reported averages. · yes
+- GOV-038 · p. 14 · Haferkamp places negotiation at the societal level and distinguishes four phases, from producing candidate norms through definition, integration and identification. The implementers instead start their model with a known rule. · no
+- 
+- ## Version, kinds, copying and coverage
+- 
+- Note · Check · Result
+- ---|---|---
+- GOV-032 · version · ok — The repository cover on p. 1 identifies the accepted author manuscript.
+- GOV-032 · shorter version · ok — The cover cites the published item without its length, p. 1.
+- GOV-032 · evidence kinds · ok — The normative designs and reviews concern computational agents. C30 addresses the formal weighting rule, p. 15.
+- GOV-032 · copying · ok — The note paraphrases definitions and arguments, including the normalization argument on pp. 15–17. No matching 15-word run was found.
+- GOV-032 · coverage · problem — The extent of the reading and retained page images agree with the log. Its specific assertion that values are missing from the statistics table's text layer is inaccurate. All six numerical columns and all six rows survive in the prepared text for p. 37, though headers and line numbers interrupt the layout.
+- GOV-036 · version · ok — The JASSS volume, issue and publication date match p. 1.
+- GOV-036 · shorter version · ok — This is the dated journal article, with its reference list continuing to p. 19.
+- GOV-036 · evidence kinds · ok — The findings under the sub-questions concern a modeled society with scripted behavior, pp. 8–9, 13–17.
+- GOV-036 · copying · ok — Both the strategies and comparisons are paraphrased. No matching 15-word run was found.
+- GOV-036 · coverage · ok — The paper ends its body and starts its bibliography on p. 17. The retained images match the pages listed and show the table break on pp. 13–14.
+- GOV-038 · version · ok — The JASSS volume, issue and publication date agree with p. 1, including the publication date despite the later displayed acceptance date.
+- GOV-038 · shorter version · ok — The held journal article runs from its abstract on p. 1 through its bibliography on p. 20.
+- GOV-038 · evidence kinds · problem — C16 and C25 describe outcomes of the earlier simulated society, p. 5. Cost redistribution and differential payoffs are formal model findings, like C26, rather than independent observations of deployed agents. The descriptions of proposed agent architectures in C21 and C23 can retain the agent label.
+- GOV-038 · copying · ok — The formulas, rules and theoretical accounts are restated, with no matching 15-word run.
+- GOV-038 · coverage · ok — The body and references meet on p. 18. The staged reader images match the documented page list and the formula and table locations.
+- 
+- ## Summary
+- 
+- GOV-032 — 59 confirmed, 0 wrong, 0 unsupported, 1 overstated, 0 wrong_page.
+- GOV-036 — 44 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page.
+- GOV-038 — 65 confirmed, 0 wrong, 0 unsupported, 2 overstated, 0 wrong_page.
+- 
+- GOV-038-C26 — The earlier normative strategy's lower strength in mixed runs coexisted with lower inequality than the strategic group.
+- GOV-038-C30 — Theft ends attacks on the previous holder. The new holder can face further attacks over the same item.
+- GOV-032 omission (p. 8) — The bounded-always rewrite loses equality at the specified probability.
+- GOV-032 omission (pp. 11–14) — The printed grammar cannot express the worked specification.
+- GOV-032 omission (pp. 14–16, 33) — The commitment scorer has the wrong direction for the upper-limit cleanup commitments.
+- GOV-032 omission (p. 18) — The transition model assumes origin-independent execution probabilities and the step size can exclude the target endpoint.
+- GOV-032 omission (pp. 14, 30–31) — The baseline cannot lower pollution, so a positive score can measure avoiding the trigger.
+- GOV-032 omission (pp. 27, 29) — The six-step plot shows a gain over baseline absent from the prose.
+- GOV-032 omission (p. 40) — The reviewed norm-emergence studies report a benefit and limits on scale of evaluation and rule expressiveness.
+- GOV-036 omission (p. 8) — Multiple attackers impose cumulative costs on the target even when a single attacker contests possession.
+- GOV-036 omission (p. 15) — The sensitivity study reports a relative normative advantage when compliers form a 75% majority.
+- GOV-036 omission (p. 2) — The review includes a counterprediction to the positive cohesion–compliance account.
+- GOV-036 omission (p. 17) — Resistance to nonreporting is proposed as an explanation of gossip stability and remains untested.
+- GOV-038 omission (p. 4) — The architecture comparison identifies a scaling cost for fixed ends and specific prospective benefits of cognitive rule use.
+- GOV-038 omission (p. 5) — The earlier reputation experiment never implemented the four-role theory.
+- GOV-038 omission (p. 13) — Rescaling Table 9 dispersion by mean strength reverses the normative group's inequality rank.
+- GOV-032 coverage check — The prepared statistics table retains all numerical entries.
+- GOV-038 evidence kinds check — Two findings about outcomes in a simulated society carry the agent label.
+
+### XV-1
+
+- GOV-004 had 7 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. All 4 omissions were resolved.
+- GOV-091 had 4 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. All 3 omissions were resolved.
+- GOV-174 had 12 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. All 5 omissions were resolved.
+
+- # XV-1
+- Notes checked: GOV-004, GOV-091, GOV-174
+- Re-checks: V-1
+- 
+- ## Claims
+- 
+- Claim · Verdict · Material · Evidence
+- ---|---|---|---
+- GOV-004-C53 · confirmed · no · pp. 17–18 distinguish domain-specific recognition and capability matching from the general test for an unfilled role. On pp. 21–22 the estimates are qualitative, the sensing model assumes equal capabilities, and the domain supplies the costs.
+- GOV-004-C60 · confirmed · no · p. 15 specifies group operators, local representations of group state, and limits on which operators can change each state. It assigns the remaining coordination logic to a rule module. p. 30 links closer architectural integration to the depth and variability of joint plans.
+- GOV-004-C61 · confirmed · no · p. 19 distinguishes loss of a dependency for one participant from loss of a critical role for the whole group. The affected participant seeks a new counterpart. Subteams can do the same.
+- GOV-004-C62 · confirmed · no · p. 21 assigns high risk of missing commitment to a random tie-break. With a single next option, risk is high for a strictly enlarged team and low for an unchanged or smaller team or an initial operator.
+- GOV-004-C63 · confirmed · no · p. 22 assigns probability one to a matching termination condition. In the disjunctive example the estimate falls in inverse proportion to the number of members.
+- GOV-004-C64 · confirmed · no · Table 2 on p. 23 distinguishes the percentage of STEAM rules reused across domains from the count of team operators that can call on the teamwork capabilities within each domain.
+- GOV-004-C65 · confirmed · no · Figure 12a on p. 28 shows the curves together in some phases and apart in others. Tambe attributes their separation to the activity of the observed agent’s subteam.
+- GOV-091-C54 · confirmed · no · pp. 7–8 connect Arrow’s requirements to judgment aggregation. On p. 8 the full pairwise ranking agenda for at least three alternatives satisfies both agenda conditions in Theorem 1.
+- GOV-091-C55 · confirmed · no · p. 8 explains that imposing monotonicity in the earlier result dispenses with the even-negatability premise. Total blocking then suffices to rule out a non-dictatorial rule under the other stated requirements.
+- GOV-091-C56 · confirmed · no · Footnote 7 on p. 9 defines the earlier collective output by intersection over the oligarchs. A split leaves both possible answers to that issue outside the intersection.
+- GOV-091-C57 · confirmed · no · pp. 11–12 give the size and agenda conditions and the implications of ruling out an individual veto. In the existence proof on pp. 21–23, each proposition has a fixed acceptance threshold on its vote count, yielding anonymity and monotonicity together.
+- GOV-174-C03 · confirmed · no · Table 2 on p. 14 specifies the direction of each update. Equation 3 on p. 15 divides the scaled absolute difference between the two magnitudes by the recipient’s magnitude. (inference) Equal nonzero magnitudes give a zero numerator for both recipients, including for opposite signs.
+- GOV-174-C27 · confirmed · no · Figure 11 on p. 33 plots topic concentration and the mean actor-level disagreement percentage. The latter starts near 42% and ends near 27–28% in both groups. p. 34 explains the greater topic concentration in take-off runs.
+- GOV-174-C47 · confirmed · no · p. 7 describes party alignment by existing views. Footnote 2 on p. 6 describes selective activist recruitment through ideological appeals and a possible feedback effect on party leaders.
+- GOV-174-C48 · confirmed · no · p. 8 reviews rising social similarity within associations and the shift toward professionally directed lobbying. The authors link these changes to fewer opportunities for ties across social groups.
+- GOV-174-C49 · confirmed · no · p. 11 distinguishes group composition from personal choice and specifies a model in which similarity affects partner selection and the network develops through encounters.
+- GOV-174-C50 · confirmed · no · p. 11 cites empirical studies of people choosing political and other discussion partners from within their social groups.
+- GOV-174-C51 · confirmed · no · Footnote 5 on p. 11 attributes to Carley a model in which the probability of subsequent contact depends on the information the participants share.
+- GOV-174-C52 · confirmed · no · p. 15 cites political opinion and group studies for the authors’ conclusion that moderately interested people are most open to influence.
+- GOV-174-C53 · confirmed · no · p. 15 explains that issues attracting little interest rarely come up. Equation 3 makes the update smaller as the recipient’s magnitude grows for the same gap.
+- GOV-174-C54 · confirmed · no · After Equation 3 on p. 15 the authors attribute the pace of change to the scale parameter and report the same substantive outcomes across scales.
+- GOV-174-C55 · confirmed · no · p. 15 contrasts recall of striking exchanges with the small, cumulative changes people seldom register in ordinary discussion.
+- GOV-174-C56 · confirmed · no · pp. 36–37 propose that biased impressions of public support can prompt an otherwise unlikely mobilization effort and change its eventual prospects.
+- 
+- ## Omissions
+- 
+- Note · Ref · Result
+- ---|---|---
+- GOV-004 · p. 15, p. 30 · resolved — C60 explains the author’s rationale, the three architectural requirements and the role of the separate module.
+- GOV-004 · p. 19 · resolved — C61 records the affected participant’s local repair, including the subteam case.
+- GOV-004 · pp. 21–22 · resolved — C62 gives the commitment estimates for the competing-choice and participant-set cases. C63 gives the team-size dependence for the disjunctive role.
+- GOV-004 · pp. 23, 28 · resolved — C64 distinguishes the two reuse measures and C65 describes the variation in subteam activity across phases.
+- GOV-091 · pp. 7–8 · resolved — C54 identifies the Arrow agenda and C55 states the monotonic variant and its weaker agenda premise.
+- GOV-091 · p. 9 · resolved — C56 identifies the intersection rule and the possibility of an undecided issue.
+- GOV-091 · pp. 11–12 · resolved — C57 records the joint anonymity and monotonicity guarantees and the consequences of veto freedom for unanimity and oligarchy.
+- GOV-174 · pp. 6–8 · resolved — C47 covers party sorting, activist selection and feedback. C48 covers social homogeneity, professional leadership and opportunities for cross-group ties.
+- GOV-174 · p. 11 · resolved — C49 and C50 explain the modeling choice and its empirical motivation. C51 records the earlier shared-information model.
+- GOV-174 · pp. 12, 14–15 · resolved — C52 gives the human evidence. C53 distinguishes infrequent discussion from small updates. C54 records the authors’ claim about the scale parameter.
+- GOV-174 · p. 15 · resolved — C55 records the authors’ account of selective recall.
+- GOV-174 · pp. 36–37 · resolved — C56 records how perceived support may change mobilization and its outcome.
+- 
+- ## Version, kinds, copying and coverage
+- 
+- Note · Check · Result
+- ---|---|---
+- GOV-004 · evidence kinds · ok — The additions describe the STEAM design and its evaluation with software teams on pp. 15–30.
+- GOV-091 · evidence kinds · ok — The added voting findings on pp. 7–12 concern mathematical results.
+- GOV-174 · evidence kinds · ok — The additions distinguish the cited human studies on pp. 6–11 and p. 15 from model rules and simulated outcomes on pp. 11–16 and pp. 33–34.
+- 
+- ## Summary
+- 
+- - GOV-004 had 7 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. All 4 omissions were resolved.
+- - GOV-091 had 4 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. All 3 omissions were resolved.
+- - GOV-174 had 12 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. All 5 omissions were resolved.
+
+### XV-2
+
+- GOV-008 had 13 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 8 reported omissions were resolved.
+- GOV-009 had 14 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 7 reported omissions were resolved, including the disputed reading of Table 8 on p. 35.
+- GOV-017 had 9 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 4 reported omissions and the evidence-kinds problem were resolved.
+
+- # XV-2
+- Notes checked: GOV-008, GOV-009, GOV-017
+- Re-checks: V-2
+- 
+- ## Claims
+- 
+- Claim · Verdict · Material · Evidence
+- ---|---|---|---
+- GOV-008-C15 · confirmed · no · The worked bid uses the latest price and good. Schema 38 tests the guard and checks the grounded expressions. The accompanying prose describes their effects on properties (pp. 36–39).
+- GOV-008-C29 · confirmed · no · The survey credits one project with answer-set tools and a study of interacting institutions, giving no encoding details (p. 51).
+- GOV-008-C87 · confirmed · no · The example restricts the ordinary member’s actions and lets the chair assume a member’s duties (pp. 15–16).
+- GOV-008-C88 · confirmed · no · The prose requires presence at the exit and checks whether the parent has a second process in another scene (p. 35).
+- GOV-008-C89 · confirmed · no · (inference) In Schema 35, line 6 compares two process names, then tests the requesting process for scene membership. A different process sharing its name can escape that test (p. 35).
+- GOV-008-C90 · confirmed · no · (inference) The text restricts speakers to scene participants. In Schema 38 the speaker input appears in the declaration alone, so the predicates establish neither its membership nor its identity with the message sender (pp. 36–38).
+- GOV-008-C91 · confirmed · no · (inference) In Schema 42, line 6 identifies the post-state as new. Line 10 compares each branch result to the same existential variable, try, and gives no equality between new and try (p. 41).
+- GOV-008-C92 · confirmed · no · A breach may further a shared goal. When enforcement is central and every breach is visible, the authors describe activating the specified follow-on obligations (p. 48).
+- GOV-008-C93 · confirmed · no · The normative interpretation relates constitutive rules to domain terms, procedural duties and permissions to the paths between places, and functional norms to constraints and updates (p. 48).
+- GOV-008-C94 · confirmed · no · The review credits ORA4MAS with direct agent contact and interaction with environmental artefacts and compares its scope to a single scene (p. 48).
+- GOV-008-C95 · confirmed · no · The surveyed modal encoding of scene protocols supports reasoning by agents about compliance (p. 49).
+- GOV-008-C96 · confirmed · no · The reviewed proposal introduces managers for individual scenes and the institution, and envisages using coloured Petri nets to prove institutional properties (p. 49).
+- GOV-008-C97 · confirmed · no · The authors propose storing each agent’s commitments, specifying lifecycle changes, and adding inferences about speech acts. They separately claim commitments propagate across active scenes (pp. 49–51).
+- GOV-009-C27 · confirmed · no · The authors report small overhead without formal timings, give a linear count of additional operations, and describe comparing similarly skilled developers using one platform with or without the extension (p. 28).
+- GOV-009-C41 · confirmed · no · In the planning comparison, initial state, actions and desired outcome define feasible solutions. A numerical metric distinguishes solutions by their satisfaction of soft requirements (pp. 4–5).
+- GOV-009-C42 · confirmed · no · Toranzo’s argumentation framework handles competing desires, intention reconsideration and plan choice, and requires alternatives to be totally ordered (p. 6).
+- GOV-009-C43 · confirmed · no · Dasgupta and Ghose let users value individual plans. The authors identify global and conditional preferences as limitations of that approach (p. 6).
+- GOV-009-C44 · confirmed · no · GOAL applies temporal constraints to available actions and ignores preferences if none of the remaining options meets them (p. 6).
+- GOV-009-C45 · confirmed · no · Hindriks and coauthors use utilities encoded in the agent program to guide action choice (p. 7).
+- GOV-009-C46 · confirmed · no · The survey attributes dynamic evaluation of preference values attached to plans to Padgham and Singh (p. 7).
+- GOV-009-C47 · confirmed · no · The review describes DT-Golog planning with part of the Bienvenu preference language and cites the travel planner as a demonstration (p. 7).
+- GOV-009-C48 · confirmed · no · Both cited research groups use lower-level annotations to anticipate conflicts and opportunities for coordinated action higher in the hierarchy (p. 7).
+- GOV-009-C49 · confirmed · no · The survey identifies Shaw’s Petri-net representation as an alternative means of reasoning about goals without hierarchical summary propagation (p. 7).
+- GOV-009-C50 · confirmed · no · The authors cite the growing number of possible runs and the uncertainty of later decisions when explaining their use of preferences during execution (pp. 4–5).
+- GOV-009-C51 · confirmed · no · The scoring examples allow a satisfied conditional preference to override another formula and assign different penalty increases when a first choice is missed (pp. 21–22).
+- GOV-009-C52 · confirmed · no · Each supporting formula contributes one to an ordering weight. The authors leave individual differences in those contributions for future research (p. 25).
+- GOV-009-C53 · confirmed · no · (inference) Properties enter the record on successful completion. The two conditions depend on air travel, while Execution 2 in Table 2 lists airline and airport transport successes before FlightPlan. The itinerary alone cannot identify which preferences caused those choices (pp. 27, 31–32).
+- GOV-017-C22 · confirmed · no · Resource access illustrates the authors’ design question about expressing permissions and their relationship to obligations when norms use domain-specific constraints (p. 4).
+- GOV-017-C23 · confirmed · no · Therborn’s taxonomy gives constitutive rules the function of defining an action system and its membership, and regulative rules the function of specifying expected contributions (p. 2).
+- GOV-017-C37 · confirmed · no · After discussing institutional roles the authors ask how to represent constitutive rules and how to relate them to regulative norms (p. 5).
+- GOV-017-C38 · confirmed · no · Gibbs includes judgments about how people should act, predictions of their conduct, and reactions that can include sanctions. His formulation allows combinations (p. 2).
+- GOV-017-C39 · confirmed · no · Therborn describes personal and moral expectations in everyday life, then describes institutional conduct through the expectations, duties and entitlements associated with a role (pp. 2–3).
+- GOV-017-C40 · confirmed · no · The discussion identifies changing social conditions and reinterpretation as possible impediments to changes in an individual’s norms (p. 3).
+- GOV-017-C41 · confirmed · no · Meyer and Wieringa’s definition requires norms to affect system behavior and normative concepts to be needed for its specification (p. 3).
+- GOV-017-C42 · confirmed · no · The authors locate agents outside a normative system, then include them alongside normative systems in the combined multiagent definition (p. 4).
+- GOV-017-C43 · confirmed · no · The agenda discusses contract frames, legal settings and relations among courts, then identifies four topics concerning individual agents, their interactions, system boundaries and combinations of systems (pp. 5–6).
+- 
+- ## Omissions
+- 
+- Note · Ref · Result
+- ---|---|---
+- GOV-008 · pp. 15–16 · resolved — C87 gives both directions of the committee example.
+- GOV-008 · p. 35 · resolved — C88 gives the departure rule and C89 checks its expression in Schema 35.
+- GOV-008 · pp. 36–38 · resolved — C90 identifies the membership and sender tests missing from Schema 38.
+- GOV-008 · pp. 40–41 · resolved — C91 identifies the missing post-state equality in Schema 42.
+- GOV-008 · p. 48 · resolved — C92 covers group-beneficial breaches and enforcement under full observation. C93 records the three normative interpretations.
+- GOV-008 · pp. 47–48 · resolved — C94 gives both the interaction mechanism and its single-scene scope.
+- GOV-008 · p. 49 · resolved — C95 and C96 cover modal compliance reasoning and the proposed use of coloured nets.
+- GOV-008 · pp. 49–51 · resolved — C97 distinguishes the conclusion about propagation from the proposed additions for explicitly managing commitments.
+- GOV-009 · pp. 4–5 · resolved — C41 describes scoring feasible plans and C50 gives the reasons for deciding during execution.
+- GOV-009 · p. 6 · resolved — C42–C44 cover argumentation, plan values, and GOAL’s action filtering and fallback.
+- GOV-009 · p. 7 · resolved — C45–C49 cover all five surveyed approaches and their respective decision mechanisms.
+- GOV-009 · pp. 21–22 · resolved — C51 covers numerical first-choice values, differential penalties and conditional precedence.
+- GOV-009 · p. 25 · resolved — C52 records the proposed extension beyond equal contributions to an ordering weight.
+- GOV-009 · pp. 27, 31–32 · resolved — C53 connects the recording rule and plan completion order to the limits of causal attribution.
+- GOV-009 · pp. 34–35 · resolved — The correction rightly contests V-2’s reading. Table 8 on p. 35 shows suitcase penalties of 100, 100 and 0, totaling 200. The bag totals 150 and is preferred in the text.
+- GOV-017 · p. 2 · resolved — C38 adds Gibbs’s distinctions and C39 explains Therborn’s accounts of ordinary and institutional norms.
+- GOV-017 · p. 3 · resolved — C40 covers impediments to individual change and C41 gives Meyer and Wieringa’s definition.
+- GOV-017 · p. 4 · resolved — C42 identifies where the authors place agents in each of the two systems.
+- GOV-017 · pp. 5–6 · resolved — C43 records the contract and court questions and all four areas of the agenda.
+- 
+- ## Version, kinds, copying and coverage
+- 
+- Note · Check · Result
+- ---|---|---
+- GOV-017 · evidence kinds · ok — C22 labels the agent-design question on p. 4 as agent evidence. C23 labels the definitions on p. 2 as formal. C37 identifies the relation between the two kinds of norms as an open question on p. 5.
+- 
+- ## Summary
+- 
+- - GOV-008 had 13 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 8 reported omissions were resolved.
+- - GOV-009 had 14 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 7 reported omissions were resolved, including the disputed reading of Table 8 on p. 35.
+- - GOV-017 had 9 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 4 reported omissions and the evidence-kinds problem were resolved.
+
+### XV-3
+
+- GOV-020 has 4 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. Both omissions are resolved.
+- GOV-022 has 13 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. All seven omissions and the evidence-kind issue are resolved.
+- GOV-027 has 7 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. All five omissions are resolved.
+
+- # XV-3
+- Notes checked: GOV-020, GOV-022, GOV-027
+- Re-checks: V-3
+- 
+- ## Claims
+- 
+- Claim · Verdict · Material · Evidence
+- ---|---|---|---
+- GOV-020-C34 · confirmed · no · p. 11. Section 5 explicitly pairs each abductive solution with a revision through a one-to-one mapping.
+- GOV-020-C35 · confirmed · no · p. 12. Section 5.1 gives both properties of the transformations before and after learning. They retain the answer sets and require no solver invocation.
+- GOV-020-C36 · confirmed · no · p. 11. The authors include constraints and aggregates among the features supported for revision in AnsProlog.
+- GOV-020-C37 · confirmed · no · pp. 13–14. (inference) Figure 4 assigns identifier 0 to all three abduced atoms, below the stated minimum of 1. Its exception head starts with 4, while the guard starts with a termination term.
+- GOV-022-C35 · confirmed · no · p. 10. Section 3.20 links circulating reputation lists with increased stability. The survey identifies the underlying artificial-society experiments on p. 15.
+- GOV-022-C63 · confirmed · no · p. 10. Section 3.20 connects forgiveness to online acquisition through horizontal or oblique transmission. The authors qualify the implementation gap by their knowledge of real systems.
+- GOV-022-C65 · confirmed · no · pp. 4–5. Sections 2.14–2.15 discuss expectations and responses to conduct, then trace the gains and losses to participants and society.
+- GOV-022-C66 · confirmed · no · p. 5. Section 2.18 contrasts system-wide compulsory rules with rules each agent chooses whether to follow.
+- GOV-022-C67 · confirmed · no · p. 9. Section 3.15 cites conversation as a means by which people recognize a group’s norms.
+- GOV-022-C68 · confirmed · no · p. 9. In section 3.15 the normative agents already know the rule. Their interactions reveal which agents deviate from it.
+- GOV-022-C69 · confirmed · no · p. 10. Section 3.19 describes a penalty that limits mating, reducing the opportunity to transmit deviance to offspring.
+- GOV-022-C70 · confirmed · no · p. 10. Section 3.21 assigns the internal penalty to the action cost in games with rational agents.
+- GOV-022-C71 · confirmed · no · p. 13. Section 3.32 ties sanction magnitude to the extent of adoption and distinguishes the incentives for acquiring a norm and continuing to obey it.
+- GOV-022-C72 · confirmed · no · p. 14. Section 3.36 reports evidence for combining individual and social learning and leaves their relative contributions dependent on context.
+- GOV-022-C73 · confirmed · no · p. 15. Section 4.4 reports that power affected how norms spread and how agents enforced them in the property experiments.
+- GOV-022-C74 · confirmed · no · p. 18. Section 5.6 identifies power in human transmission, selective choice of whom to learn from and local clusters that guide conformity.
+- GOV-022-C75 · confirmed · no · p. 18. Section 5.8 describes the compliance probability set by agent autonomy and questions its suitability for representing deliberation.
+- GOV-027-C46 · confirmed · no · pp. 4–5, p. 31. The authors report deviations in every one of the fifteen societies and associate the largest departures with dependence on cooperation and the extent of exchange.
+- GOV-027-C64 · confirmed · no · p. 30. The authors propose that a ranking of values can itself favor or disfavor a metavalue.
+- GOV-027-C77 · confirmed · no · p. 4. The hypothetical transfer yields three to one player and two to the other, both above the mutual-defection payoff of one. Ordinary play precludes advance agreement.
+- GOV-027-C78 · confirmed · no · pp. 16–18. The power example connects restraint and generosity to workers’ deference. Difficulty punishing powerful agents is offered as a reason generosity might be enforced only by peers.
+- GOV-027-C79 · confirmed · no · p. 22. The initial sanction has zero cost to the punisher. The proposal for a small levy to support a designated enforcer explicitly assumes few offenders.
+- GOV-027-C80 · confirmed · no · p. 25. Potential penalties reduce the attraction of violating a rule even in an emergency when an exception would advance its underlying purpose.
+- GOV-027-C81 · confirmed · no · p. 29. Several audiences can explain the decisions. Requiring all agents to adopt one audience’s ordering would embody the designer’s own moral judgment.
+- 
+- ## Omissions
+- 
+- Note · Ref · Result
+- ---|---|---
+- GOV-020 · pp. 11–12 · resolved — C34–C36 cover the correspondence with revisions, the solver-free transformations that preserve answer sets, and support for constraints and aggregates.
+- GOV-020 · pp. 13–14 · resolved — C37 identifies the identifier bound and the conflicting argument positions in the worked example.
+- GOV-022 · pp. 4–5 · resolved — C65 and C66 cover norm function, distribution of costs and benefits, and whether software agents have discretion.
+- GOV-022 · p. 9 · resolved — C67 and C68 cover human conversation and the prior knowledge granted to the normative group in the software examples.
+- GOV-022 · p. 10 · resolved — C69 and C70 describe the intergenerational effect of a reproductive penalty and the internal sanction represented by an action payoff.
+- GOV-022 · p. 13 · resolved — C71 gives the rationale for adjusting sanctions as uptake changes.
+- GOV-022 · p. 14 · resolved — C72 records the need for both types of learning and the uncertainty about their best combination.
+- GOV-022 · pp. 15, 18 · resolved — C73 and C74 cover power in the property model and the discussion of power, choice of teachers and local examples in social learning.
+- GOV-022 · p. 18 · resolved — C75 gives the threshold mechanism and the objection to modeling deliberation with a random choice.
+- GOV-027 · p. 4 · resolved — C77 gives the payoffs with a transfer and the standard restriction on negotiation.
+- GOV-027 · pp. 16–18 · resolved — C78 covers both sets of social expectations and the explanation for treating generosity as a peer convention.
+- GOV-027 · p. 22 · resolved — C79 states the cost and frequency assumptions in the two examples of enforcement.
+- GOV-027 · p. 25 · resolved — C80 records the deterrent effect on a justified exception.
+- GOV-027 · p. 29 · resolved — C81 distinguishes the set of compatible rankings from a designer’s choice to require one.
+- 
+- ## Version, kinds, copying and coverage
+- 
+- Note · Check · Result
+- ---|---|---
+- GOV-022 · evidence kinds · ok — C35 now labels the norm-stability result formal. The evidence comes from modeled social control in artificial societies (pp. 10, 15).
+- 
+- ## Summary
+- 
+- - GOV-020 has 4 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. Both omissions are resolved.
+- - GOV-022 has 13 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. All seven omissions and the evidence-kind issue are resolved.
+- - GOV-027 has 7 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page and 0 removed. All five omissions are resolved.
+
+### XV-4
+
+GOV-029 — 5 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 3 omissions resolved.
+
+GOV-030 — 7 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 6 omissions resolved.
+
+GOV-031 — 5 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 4 omissions resolved.
+
+- # XV-4
+- Notes checked: GOV-029, GOV-030, GOV-031
+- Re-checks: V-4
+- 
+- ## Claims
+- 
+- Claim · Verdict · Material · Evidence
+- ---|---|---|---
+- GOV-029-C03 · confirmed · no · In Algorithm 1 the search exits if the second world has no unique violation. Otherwise it seeds the stack with those violations and tests whether the traversal covers the first world's unique violations (pp. 12–13).
+- GOV-029-C63 · confirmed · no · The proposed alternative assigns equal rewards to the two histories. The authors identify a remaining difficulty in expressing the greater undesirability of violating a contrary-to-duty obligation compared with its primary obligation (p. 30).
+- GOV-029-C65 · confirmed · no · The discussion cites US offence classifications and explains that context can determine the sanction after an offence, while an agent needs a severity comparison when deciding how to act (p. 2).
+- GOV-029-C66 · confirmed · no · The authors give the NEXP-complete classification for the approximation task and argue that introducing ranked rewards preserves at least that level of difficulty (p. 18).
+- GOV-029-C67 · confirmed · no · (inference) In Figure 11, the magnitude planner's policy values cluster near −2.69 × 10⁻²⁰ with MCS and −3.68 × 10⁻²⁰ with standard sampling. The authors give one policy-quality p-value of 1.000. The pairwise tests in Table 4 measure time (pp. 23–24).
+- GOV-030-C23 · confirmed · no · The cited feasibility method encodes joint satisfiability as a constraint problem. Coco selects commitments that survive dominance comparisons by answer set programming and checks actions against the selected instances (p. 32).
+- GOV-030-C77 · confirmed · no · (inference) In Definition 9's own example, permission to treat either patient category ranks above permission restricted to one's own patients. Treating only another physician's patient supplies the consequent for just the broader permission under the satisfaction rule explained with Algorithm 1. This puts the general implication on p. 15 in question (pp. 13–15).
+- GOV-030-C78 · confirmed · no · The article cites a 2010 disclosure involving over 300,000 patient records still stored in a copier (p. 18).
+- GOV-030-C79 · confirmed · no · (inference) Definition 5 starts with domain facts and builds reachable states through enabled mechanisms. Table 3 supplies the two officials' declarations solely as prerequisites. Its emergency transition therefore cannot witness the existential sharing requirement on those inputs (p. 10, p. 20).
+- GOV-030-C80 · confirmed · no · (inference) Figures 8 and 9 and Table 8 compare the treatments within subsets of participants. The authors apply a 5% cutoff. Testing whether treatment effects differ across levels of experience requires a comparison across those levels, which these results do not supply (pp. 24–25, p. 49).
+- GOV-030-C81 · confirmed · no · Each physician has capacity for one critical case or three noncritical cases. In the model's outbreak response, a community requests outside physicians below a mean health score of 75 and releases them above 85 (pp. 26–27).
+- GOV-030-C82 · confirmed · no · (inference) Across all eight Table 6 settings the two disease probabilities move together, so there is no comparison varying either alone. The table footnote defines the final factor as mechanism availability for Mech and outside physicians' compliance for the other designs (p. 30).
+- GOV-031-C72 · confirmed · no · The authors name Ostrom's pluralism among the options for enacting a proposed norm revision and supply no operational procedure for it (p. 11).
+- GOV-031-C73 · confirmed · no · The framework reserves action execution for agents. A service may participate in a sequence of reactions, adapt to organisational norms, or supply information through its state. The organisation directs its relationship with the service (pp. 16–17).
+- GOV-031-C74 · confirmed · no · The vaccination example makes access to the patient's data a duty of the assistant upon role adoption and explicitly allows the duty to clash with preferences expressed by that patient (p. 18).
+- GOV-031-C75 · confirmed · no · The roadmap asks how human agents can be brought into compliance with interaction protocols and how conflicting requirements can be resolved (p. 20).
+- GOV-031-C76 · confirmed · no · The authors identify the need to discover organisations and their rules across the Web, illustrating it with healthcare systems in other jurisdictions and suggesting ontologies on the strength of their use for service discovery (p. 20).
+- 
+- ## Omissions
+- 
+- Note · Ref · Result
+- ---|---|---
+- GOV-029 · p. 2 · resolved — C65 gives the legal example and explains why advance planning uses severity information before a sanction is known.
+- GOV-029 · p. 18 · resolved — C66 distinguishes the cited quantitative complexity result from the authors' argument about qualitative rewards.
+- GOV-029 · pp. 23–24 · resolved — C67 identifies the separation in the three-agent, two-boat plot and the scope of the reported quality test.
+- GOV-030 · p. 13, pp. 14–15 · resolved — C77 supplies an authorization example in which the reported satisfaction implication fails under the stated consequent rule.
+- GOV-030 · p. 18 · resolved — C78 records the cited copier disclosure, including the scale and persistence of the records.
+- GOV-030 · p. 10, p. 20 · resolved — C79 traces the unreachable emergency in the printed example to missing declaration inputs.
+- GOV-030 · pp. 24–25, p. 49 · resolved — C80 identifies the nominal subgroup tests and the missing comparison of treatment effects by experience.
+- GOV-030 · pp. 26–27 · resolved — C81 records the two emergency staffing thresholds and the treatment capacity of a physician.
+- GOV-030 · p. 30 · resolved — C82 records the paired disease probabilities and the two meanings of the compliance setting.
+- GOV-031 · p. 11 · resolved — C72 identifies the pluralist proposal and the lack of a specified procedure.
+- GOV-031 · pp. 15–17 · resolved — C73 gives the allocation of action and control across agents, services and organisations.
+- GOV-031 · p. 18 · resolved — C74 explains how a disclosure duty may put an assistant at odds with its patient.
+- GOV-031 · p. 20 · resolved — C75 covers human protocol compliance and C76 covers discovery of organisations and norms, including the proposed use of ontologies.
+- 
+- ## Version, kinds, copying and coverage
+- 
+- None found.
+- 
+- ## Summary
+- 
+- GOV-029 — 5 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 3 omissions resolved.
+- 
+- GOV-030 — 7 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 6 omissions resolved.
+- 
+- GOV-031 — 5 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All 4 omissions resolved.
+
+### XV-5
+
+GOV-032 — 9 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All eight omissions and the coverage problem were resolved.
+
+GOV-036 — 5 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All four omissions were resolved.
+
+GOV-038 — 8 confirmed, 1 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All four omissions and the evidence-kind problem were resolved. C70 retains a non-material attribution error about the source of the four-role scheme.
+
+- # XV-5
+- Notes checked: GOV-032, GOV-036, GOV-038
+- Re-checks: V-5
+- 
+- ## Claims
+- 
+- Claim · Verdict · Material · Evidence
+- ---|---|---|---
+- GOV-032-C52 · confirmed · no · (inference) The prohibition in Listing 1 includes equality. When both endpoints equal the target, Equation 2 admits scores of both zero and one. Listing 6 tests the upper endpoint first and selects one, pp. 14–16, 51.
+- GOV-032-C61 · confirmed · no · (inference) At exact equality both inclusive probability comparisons on p. 8 hold before the negation. Applying the printed negation therefore makes the two sides disagree.
+- GOV-032-C62 · confirmed · no · (inference) Table 1 on p. 11 offers a choice between two lists and restricts the increment to a number or numeric interval. Listing 1 on p. 14 uses both lists and scales a pollution increment by the PPE variable.
+- GOV-032-C63 · confirmed · no · (inference) Equation 3 on p. 16 assigns full satisfaction above the threshold and zero below it for an interval wholly on one side. The cleanup commitments on p. 33 require a final level at or below 40.
+- GOV-032-C64 · confirmed · no · The execution-probability input on p. 18 depends on action and destination. That page's example includes 100 at step size ten and ends at 90 at step size twenty.
+- GOV-032-C65 · confirmed · no · (inference) All pollution multipliers on p. 14 are nonnegative. Starting from 180 or more, those updates cannot reach 100 or less with nonnegative PPE. Keeping pollution below 180 throughout satisfies the implication on p. 31.
+- GOV-032-C66 · confirmed · no · (inference) At six steps, the Case 2 symbol on Figure 3 is near 0.73 and Case 1 is near 0.69, p. 29. The case descriptions give both as 0.69, pp. 26–27.
+- GOV-032-C67 · confirmed · no · The review credits Ajmeri's group with a benefit to participants, then discusses the simplicity of both groups' norms and the limits of local assessment on p. 40.
+- GOV-032-C68 · confirmed · no · The complexity discussion on p. 38 gives linear growth in formula size for checking and exponential worst-case time for model construction.
+- GOV-036-C45 · confirmed · no · On p. 8 each attacker increases the eater's cost. The strongest attacker contests the food, which goes to the winner, including the defender in a tie.
+- GOV-036-C46 · confirmed · no · In its discussion of group proportions, p. 15 reports that efficiency favored the normative type when it accounted for three quarters of the population.
+- GOV-036-C47 · confirmed · no · The review on p. 2 attributes the conditional prediction of weaker compliance under greater demand for approval to work by Macy and Flache.
+- GOV-036-C48 · confirmed · no · On p. 17 the authors connect inexpensive reporting to a reduced chance that a strategy of silence can invade. They present this as an explanation.
+- GOV-036-C49 · confirmed · no · (inference) Both normative partners report at each meeting under the exchange rule on p. 14. The silent recipient discussed on p. 17 would require another strategy.
+- GOV-038-C16 · confirmed · no · The reviewed simulation links sharing reputations to cooperation without discussion and redistribution of costs, p. 5. The finding concerns the modeled society.
+- GOV-038-C25 · confirmed · no · The account on p. 5 describes how some simulated agents gain from others' compliance and how reputation helps those who bear the costs.
+- GOV-038-C26 · confirmed · no · Table 3 on p. 10 places the homogeneous normative group first in strength and lowest in attacks and dispersion. Page 9 specifies the equal mix, and p. 16 distinguishes the strategic group's strength advantage from its greater inequality.
+- GOV-038-C30 · confirmed · no · Sequential decisions reduce action conflicts on pp. 9–10. Losing the food ends the previous holder's exposure to attack over that possession.
+- GOV-038-C68 · confirmed · no · Table 1 on p. 4 links offline addition of ends and one internal goal per norm to computational cost.
+- GOV-038-C69 · confirmed · no · The discussion on p. 4 proposes that reasoning about norms can avert harmful routine actions and reduce the spread of mistakes by imitation. It calls for tests.
+- GOV-038-C70 · wrong · no · The missing roles and the programmed constraints are accurate. The phrase “their theory” attributes the role scheme to Saam and Harrer. They credit Conte and Castelfranchi on p. 4 and assess the earlier group's implementation on p. 5.
+- GOV-038-C71 · confirmed · no · (inference) Table 9 on p. 13 yields 331122/842996 for normative agents, 192707/246394 for blind agents and 224561/280354 for strategic agents. Normative agents have the highest numerator and lowest ratio.
+- GOV-038-C72 · confirmed · no · The account on p. 14 describes four societal negotiation stages in the stated order. The simulation on p. 15 gives each agent knowledge of the rule associated with the situation.
+- 
+- ## Omissions
+- 
+- Note · Ref · Result
+- ---|---|---
+- GOV-032 · p. 8 · resolved — C61 identifies the equality case that invalidates the printed equivalence.
+- GOV-032 · pp. 11–14 · resolved — C62 describes both grammar restrictions that conflict with Listing 1.
+- GOV-032 · pp. 14–16, 33 · resolved — C63 checks the commitment score against the upper bound in the cleanup rule.
+- GOV-032 · p. 18 · resolved — C64 records both the origin-independence assumption and the omitted endpoint.
+- GOV-032 · pp. 14, 30–31 · resolved — C65 explains why avoiding the trigger can satisfy the nested test despite the baseline's inability to reduce pollution.
+- GOV-032 · pp. 27, 29 · resolved — C66 identifies the six-step disagreement between the graph and the numerical account.
+- GOV-032 · p. 40 · resolved — C67 states the reported benefit and the limits on logical complexity and whole-system assessment.
+- GOV-032 · p. 38 · resolved — C68 distinguishes the two complexity claims and their respective inputs.
+- GOV-036 · p. 8 · resolved — C45 supplies the cost per attacker, the selection of the contestant and the award of the food.
+- GOV-036 · p. 15 · resolved — C46 gives the relative efficiency result for the normative majority.
+- GOV-036 · p. 2 · resolved — C47 includes the competing prediction about approval and compliance.
+- GOV-036 · p. 17 · resolved — C48 and C49 identify the silent-recipient hypothesis and the fixed reporting rule that leaves it untested.
+- GOV-038 · p. 4 · resolved — C68 and C69 cover the cost of separate ends and the two proposed benefits of reasoning about rules.
+- GOV-038 · p. 5 · resolved — C70 supplies the missing comparison with the four-role scheme. C05 already identifies the scheme's authors. C70's own attribution is imprecise.
+- GOV-038 · p. 13 · resolved — C71 gives the ratios of the reported averages and the reversal in ranking.
+- GOV-038 · p. 14 · resolved — C72 records the societal negotiation stages and the simulated agents' prior knowledge of the rule.
+- 
+- ## Version, kinds, copying and coverage
+- 
+- Note · Check · Result
+- ---|---|---
+- GOV-032 · coverage · ok — The log accurately describes Table 4 on p. 37. All six data rows retain their six numerical entries in the prepared text. Headers and manuscript line numbers interrupt the layout. The correction's retained page images match its log.
+- GOV-038 · evidence kinds · ok — C16 and C25 now classify the outcomes of the cited reputation simulation on p. 5 as formal.
+- 
+- ## Summary
+- 
+- GOV-032 — 9 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All eight omissions and the coverage problem were resolved.
+- 
+- GOV-036 — 5 confirmed, 0 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All four omissions were resolved.
+- 
+- GOV-038 — 8 confirmed, 1 wrong, 0 unsupported, 0 overstated, 0 wrong_page, 0 removed. All four omissions and the evidence-kind problem were resolved. C70 retains a non-material attribution error about the source of the four-role scheme.
+
+## Script results
+
+- `check_sources.py` returned `sources: 87 checked, 0 problem(s): OK`.
+- `promote.py F-GOV-004` returned `F-GOV-004: PROMOTED`.
+- `promote.py F-GOV-091` returned `F-GOV-091: PROMOTED`.
+- `promote.py F-GOV-174` returned `F-GOV-174: PROMOTED`.
+- `promote.py XV-1` returned `XV-1: PROMOTED`.
+- `promote.py R-GOV-008` returned `R-GOV-008: PROMOTED`.
+- `promote.py R-GOV-009` returned `R-GOV-009: PROMOTED`.
+- `promote.py R-GOV-017` returned `R-GOV-017: PROMOTED`.
+- `promote.py R-GOV-020` returned `R-GOV-020: PROMOTED`.
+- `promote.py R-GOV-022` returned `R-GOV-022: PROMOTED`.
+- `promote.py R-GOV-027` returned `R-GOV-027: PROMOTED`.
+- `promote.py R-GOV-029` returned `R-GOV-029: PROMOTED`.
+- `promote.py R-GOV-030` returned `R-GOV-030: PROMOTED`.
+- `promote.py R-GOV-031` returned `R-GOV-031: PROMOTED`.
+- `promote.py R-GOV-032` returned `R-GOV-032: PROMOTED`.
+- `promote.py R-GOV-036` returned `R-GOV-036: PROMOTED`.
+- `promote.py R-GOV-038` returned `R-GOV-038: PROMOTED`.
+- `promote.py V-2` returned `V-2: PROMOTED`.
+- `promote.py V-3` returned `V-3: PROMOTED`.
+- `promote.py V-4` returned `V-4: PROMOTED`.
+- `promote.py V-5` returned `V-5: PROMOTED`.
+- `promote.py F-GOV-008` returned `F-GOV-008: PROMOTED`.
+- `promote.py F-GOV-009` returned `F-GOV-009: PROMOTED`.
+- `promote.py F-GOV-017` returned `F-GOV-017: PROMOTED`.
+- `promote.py F-GOV-020` returned `F-GOV-020: PROMOTED`.
+- `promote.py F-GOV-022` returned `F-GOV-022: PROMOTED`.
+- `promote.py F-GOV-027` returned `F-GOV-027: PROMOTED`.
+- `promote.py F-GOV-029` returned `F-GOV-029: PROMOTED`.
+- `promote.py F-GOV-030` returned `F-GOV-030: PROMOTED`.
+- `promote.py F-GOV-031` returned `F-GOV-031: PROMOTED`.
+- `promote.py F-GOV-032` returned `F-GOV-032: PROMOTED`.
+- `promote.py F-GOV-036` returned `F-GOV-036: PROMOTED`.
+- `promote.py F-GOV-038` returned `F-GOV-038: PROMOTED`.
+- `promote.py XV-2` returned `XV-2: PROMOTED`.
+- `promote.py XV-3` returned `XV-3: PROMOTED`.
+- `promote.py XV-4` returned `XV-4: PROMOTED`.
+- `promote.py XV-5` returned `XV-5: PROMOTED`.
+- `note_states.py --block 1` after pilot re-verification and during the first verification batch reported 3 corrected and 12 unverified.
+- `note_states.py --block 1` after initial verification reported 3 corrected and 12 uncorrected.
+- The final `note_states.py --block 1` produced the table above. Prior runs returned 3 corrected and 12 unverified, then 3 corrected and 12 uncorrected.
+- Helper check_task.py final results appear under Tasks, with first results where reported.
+- No task failed or needed a promotion retry. Coordinator report and promotion wrapper syntax errors were corrected before completing those steps.
+- Helper `check_task.py` final results appear under Tasks. First results are included where helpers reported them.
+- All 36 block tasks were promoted. No task failed or needed a promotion retry.
+- A coordinator tool call hit a JavaScript syntax error before running any commands. The corrected call promoted the four staged corrections successfully.
+
+## Stop reason
+
+Block 1 complete. All 12 new notes and the three pilot notes reached corrected. XV-5 records a non-material attribution error in GOV-038-C70. Stopped after the block report as requested.

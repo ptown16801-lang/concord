@@ -1,0 +1,19 @@
+# Check of C-build (Memory)
+
+Verdict: PASS
+
+| # | Severity | Where | Problem | Evidence | Fix |
+|---|---|---|---|---|---|
+| — | — | Named corrections | No outstanding findings | All eight material findings and both named minor corrections are resolved below. | — |
+
+## Checked clean
+
+- **1–2. Release contents and verification status.** The European Parliament checkout contains the four named persona and speech CSVs. It includes a prediction writer but no saved predictions or expected-result fixtures. The December 1 recheck closed all three flags. C preserves the uncertainty about which Island implementation the Concordia paper used and what the AgentVillage service did in deployment. (`C-build.md` lines 21 and 123, `R-GOV-340 B1/A1.25`, `XV-RECHECK.md`)
+- **3–4. Retrieval, reflection and access.** Ranked retrieval must beat both lexical and recency baselines without leaking protected content or metadata. Reflection has separate tests for factual accuracy and for propagation of a known error through correction, later decisions and restart. The Python file map requires authorization at discovery and again when the owning domain opens a result. It tests revocation between those checks and disclosure of a restricted record’s existence. (`C-build.md` lines 78–81 and 108, `GENERATIVE_AGENTS_ANALYSIS.md` §§9–10, `IDENTITY_PERSISTENCE_CONTRACT.md` §8)
+- **5–6. Voting context and memory mechanisms.** C explains how a counterfactual label can accompany real speeches and how modified text can retain party affiliation. The proposed experiment checks the delivered text and order, binds the proposition revision, and separates valid choices from parser substitutes. C correctly describes NomicLaw’s seat-switch measure, Generative Agents’ reflection evidence IDs, stale entries after soul.py reindexing, the Habermas Machine’s prior winner and shuffled critiques, and the European Parliament’s date-sensitive join of roll calls to member records. (`C-build.md` lines 51, 63–65, 77 and 87, `R-GOV-340 A1.13/A1.21/B7/B9`, `R-GOV-342 A20/A22/B9`, `R-GOV-329 A1.13/B9`, `R-GOV-362 B2`, `R-GOV-325 B9`)
+- **7–8. Panel replay and work handoff.** C4 retains separate proposer and affirmative-voter attribution. Its panel test gives an authorized reviewer the evidence needed to reproduce the draw and checks public fields and references for disclosure of investigator identities or protected reasons. The ordinary-work handoff now reaches a fresh checker result and explicit acceptance linked to both intervals. Withholding a required receipt must leave the handoff pending or frozen. Standby-checker failover has its own test. (`C-build.md` lines 84, 98 and 111, `GOVERNMENT_RECORDS.md` §§5.4–5.5, `SCHEDULER_CHECKER_CONTINUITY_CONTRACT.md` §§7–8, Develo at `318d4f6`)
+- **9–10. Recovery wording and source precision.** Deep Time replaces the target with the temporary file and ignores `OSError`. AgentSociety resumes after the contiguous completed prefix, and separately saved state can be ahead of that position. The revised citations support the Habermas demo’s four-candidate override, CivilServant’s 2,190 article discussions and 24 additional retained Q&As, and the Point of Order paper’s reported licence terms. (`C-build.md` lines 11, 45, 59 and 117, `R-GOV-330 B3`, `R-GOV-337 B3`, `R-GOV-325 A1.8/A1.8.1`, `R-GOV-324 A1.7`, `R-GOV-350` Repository)
+
+## Could not be checked
+
+The held evidence does not establish experimental outcomes, production behavior, or the terms of the separately released Point of Order artifact. Truncated terminal displays were followed by targeted reads covering the named corrections. No file was written and no repository code or tests were run.
