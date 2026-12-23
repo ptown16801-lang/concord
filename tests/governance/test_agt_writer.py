@@ -221,15 +221,72 @@ class StorageTests(unittest.TestCase):
         self.assert_pending()
         self.assertEqual(self.collector.db.execute("SELECT body FROM receipts").fetchall(), [('{"wrong":"approval"}',)])
 
-    def test_outage_at_guard_prevents_effect(self):
+    def assert_outage_rolls_back(self, boundary):
+        before = self.snapshot()
         reached = []
+
         def unavailable(phase):
-            if phase == "under_collector_guard":
+            if phase == boundary:
                 reached.append(phase)
                 self.collector.available = False
+
         self.writer.checkpoint = unavailable
         self.assertEqual(self.writer.resume("op-1"), {"status": "waiting", "reason": "COLLECTOR_UNAVAILABLE"})
-        self.assertEqual(reached, ["under_collector_guard"])
+        self.assertEqual(reached, [boundary])
+        self.reopen()
+        self.assertEqual(self.snapshot(), before)
+        self.assert_competitor_denied()
+        self.assertEqual(self.collector.db.execute("SELECT phase FROM receipts").fetchall(), [("approved",)])
+        self.assert_once()
+
+    def test_outage_at_guard_prevents_effect(self):
+        self.assert_outage_rolls_back("under_collector_guard")
+
+    def test_outage_after_effect_rolls_back_write(self):
+        self.assert_outage_rolls_back("after_effect")
+
+    def test_outage_after_release_restores_hold(self):
+        self.assert_outage_rolls_back("after_release")
+
+    def test_outage_after_commit_only_delays_receipt(self):
+        def unavailable(phase):
+            if phase == "after_domain_commit":
+                self.collector.available = False
+
+        self.writer.checkpoint = unavailable
+        self.assertEqual(self.writer.resume("op-1"), {"status": "waiting", "reason": "COLLECTOR_UNAVAILABLE"})
+        self.reopen()
+        self.assertEqual(self.writer.record("sample/one"), {"version": 1, "value": "after"})
+        self.assertEqual(self.collector.db.execute("SELECT phase FROM receipts").fetchall(), [("approved",)])
+        self.assert_once()
+
+    def test_replacement_collector_must_match_before_receiving_any_evidence(self):
+        before = self.snapshot()
+        self.collector.available = False
+        for domain, audience in (("other", AUDIENCE), (DOMAIN, "other")):
+            with self.subTest(domain=domain, audience=audience):
+                wrong = SQLiteCollector(":memory:", domain, audience)
+                self.addCleanup(wrong.close)
+                self.writer.collector = wrong
+                self.assertEqual(self.writer.resume("op-1"),
+                                 {"status": "waiting", "reason": "COLLECTOR_DOMAIN_MISMATCH"})
+                self.assertEqual(wrong.db.execute("SELECT count(*) FROM receipts").fetchone()[0], 0)
+                self.assertEqual(self.snapshot(), before)
+        self.writer.collector = self.collector
+        self.collector.available = True
+        self.assert_once()
+
+    def test_collector_change_during_commit_preserves_pending_work(self):
+        other = SQLiteCollector(":memory:", "other", AUDIENCE)
+        self.addCleanup(other.close)
+
+        def replace(phase):
+            if phase == "after_release":
+                self.writer.collector = other
+
+        self.writer.checkpoint = replace
+        self.assertEqual(self.writer.resume("op-1"), {"status": "waiting", "reason": "COLLECTOR_CHANGED"})
+        self.assertEqual(other.db.execute("SELECT count(*) FROM receipts").fetchone()[0], 0)
         self.reopen()
         self.assert_pending()
         self.assert_once()
@@ -410,6 +467,20 @@ class IntegrationTests(unittest.TestCase):
         self.authority.revoke_result_access(ACTOR, "op-1")
         self.assertEqual(self.writer.result(ACTOR, "op-1"), {"status": "denied"})
         self.assertEqual(self.writer.record("sample/one")["version"], 1)
+
+    def test_replacement_authority_must_match_before_disclosure(self):
+        self.assertEqual(self.writer.admit(ACTOR, self.req)["status"], "approved")
+        self.assertEqual(self.writer.resume("op-1")["status"], "committed")
+        for domain, audience in (("other", AUDIENCE), (DOMAIN, "other"), (DOMAIN, AUDIENCE)):
+            with self.subTest(domain=domain, audience=audience):
+                replacement = SyntheticAuthority(domain, audience, ALLOW, clock=lambda: self.now)
+                replacement.issue_result_access(ACTOR, "op-1", expires_at=1100)
+                self.writer.authority = replacement
+                result = self.writer.result(ACTOR, "op-1")
+                if (domain, audience) == (DOMAIN, AUDIENCE):
+                    self.assertEqual(result["receipt"]["value"], "after")
+                else:
+                    self.assertEqual(result, {"status": "denied"})
 
     def test_stale_version_and_expiry_at_final_admission_check_are_atomic(self):
         stale = request("stale", "grant-stale", 1)

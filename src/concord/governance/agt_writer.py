@@ -306,12 +306,30 @@ class SQLiteCollector:
     def __init__(self, path, domain, audience):
         self._store = _Database(path, domain, audience)
         self.db = self._store.db
-        self.available = True
+        self._availability_lock = threading.Lock()
+        self._available = True
         self.db.execute("""CREATE TABLE IF NOT EXISTS receipts (
             operation_id TEXT NOT NULL, phase TEXT NOT NULL, body TEXT NOT NULL,
             PRIMARY KEY(operation_id,phase)) WITHOUT ROWID""")
         _immutable(self.db, "receipts", ("operation_id", "phase", "body"),
                    "operation_id=NEW.operation_id AND phase=NEW.phase")
+
+    @property
+    def available(self):
+        with self._availability_lock:
+            return self._available
+
+    @available.setter
+    def available(self, value):
+        with self._availability_lock:
+            self._available = value is True
+
+    @contextmanager
+    def hold_availability(self):
+        """Order local outage changes against the domain commit under the receipt guard."""
+        with self._availability_lock:
+            _require(self._available and self.db.in_transaction, "COLLECTOR_UNAVAILABLE")
+            yield
 
     def _compatible(self, op, phase, body):
         previous = self.db.execute("SELECT body FROM receipts WHERE operation_id=? AND phase=?", (op, phase)).fetchone()
@@ -346,16 +364,22 @@ class DomainWriter:
 
     def __init__(self, path, *, domain, audience, collector, authority=None, checkpoint=None):
         _require(_name(domain) and _name(audience), "INVALID_CONTEXT")
-        _require(type(collector) is SQLiteCollector, "COLLECTOR_REQUIRED")
-        target = _canonical({"domain": domain, "audience": audience})
-        _require(collector.db.execute("SELECT value FROM metadata WHERE key='target'").fetchone()[0] == target,
-                 "COLLECTOR_DOMAIN_MISMATCH")
-        _require(authority is None or (type(authority) is SyntheticAuthority
-                 and authority.domain == domain and authority.audience == audience), "AUTHORITY_DOMAIN_MISMATCH")
         self.domain, self.audience = domain, audience
+        self._check_collector(collector)
+        _require(authority is None or self._authority_matches(authority), "AUTHORITY_DOMAIN_MISMATCH")
         self.authority, self.collector = authority, collector
         self.checkpoint = checkpoint or (lambda phase: None)
         self._store = _Store(path, domain, audience)
+
+    def _check_collector(self, collector):
+        _require(type(collector) is SQLiteCollector, "COLLECTOR_REQUIRED")
+        target = _canonical({"domain": self.domain, "audience": self.audience})
+        row = collector.db.execute("SELECT value FROM metadata WHERE key='target'").fetchone()
+        _require(row == (target,), "COLLECTOR_DOMAIN_MISMATCH")
+
+    def _authority_matches(self, authority):
+        return (type(authority) is SyntheticAuthority
+                and authority.domain == self.domain and authority.audience == self.audience)
 
     def seed(self, resource, value):
         """Host bootstrap only. Cannot overwrite or reset an existing record."""
@@ -367,7 +391,7 @@ class DomainWriter:
         try:
             envelope = _envelope(actor, self.domain, self.audience, request)
             authority = self.authority
-            _require(authority is not None, "AUTHORITY_UNAVAILABLE")
+            _require(self._authority_matches(authority), "AUTHORITY_DOMAIN_MISMATCH")
             with authority._lock:
                 grant = authority._grant(envelope)
                 policy = authority.policy
@@ -406,11 +430,14 @@ class DomainWriter:
                          "EVIDENCE_CONFLICT")
                 approved = self._store.db.execute(
                     "SELECT body FROM audit WHERE operation_id=? AND phase='approved'", (op,)).fetchone()[0]
-                self.collector.collect(op, "approved", approved)
+                # Bind both audit phases to one checked collector, including after replacement.
+                collector = self.collector
+                self._check_collector(collector)
+                collector.collect(op, "approved", approved)
                 self.checkpoint("after_approval_collection")
-                with self.collector.guard(op, approved, receipt):
+                with collector.guard(op, approved, receipt):
                     self.checkpoint("under_collector_guard")
-                    _require(self.collector.available, "COLLECTOR_UNAVAILABLE")
+                    _require(collector.available, "COLLECTOR_UNAVAILABLE")
                     outcome = self._store.db.execute("SELECT binding,receipt FROM outcomes WHERE operation_id=?",
                                                      (op,)).fetchone()
                     if outcome is None:
@@ -432,7 +459,9 @@ class DomainWriter:
                         _require(outcome == (binding, receipt), "OUTCOME_CONFLICT")
                     # The domain commit precedes collector delivery. A crash here
                     # leaves an outbox row, never a success receipt for rollback.
-                    self._store.db.execute("COMMIT")
+                    with collector.hold_availability():
+                        _require(self.collector is collector, "COLLECTOR_CHANGED")
+                        self._store.db.execute("COMMIT")
                     self.checkpoint("after_domain_commit")
             return {"status": "committed"}
         except (Refused, sqlite3.Error) as exc:
@@ -446,7 +475,7 @@ class DomainWriter:
     def result(self, actor, operation_id):
         """Fresh host-held disclosure permission is separate from internal recovery."""
         authority = self.authority
-        if authority is None:
+        if not self._authority_matches(authority):
             return {"status": "denied"}
         with authority._lock:
             try:
