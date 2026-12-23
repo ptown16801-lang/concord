@@ -94,3 +94,15 @@ test/eligibility.test.js,restoration after close does not reopen the election,te
 test/eligibility.test.js,invalid and repeated transitions roll back an entire optimistic batch,tests/governance/test_eligibility.py::EligibilityTest::test_invalid_and_repeated_transitions_roll_back_an_entire_optimistic_batch,ported
 test/eligibility.test.js,historical version reconstruction is auditable,tests/governance/test_eligibility.py::EligibilityTest::test_historical_version_reconstruction_is_auditable,ported
 test/eligibility.test.js,JON-315 standalone eligibility applies the shared ID policy to all transition and authority fields,tests/governance/test_eligibility.py::EligibilityTest::test_jon_315_shared_id_policy_applies_to_all_transition_and_authority_fields,ported
+test/agt-admission.test.js,"real SDK YAML allow, explicit deny, and unmatched default deny; kernel has no execution API",tests/governance/test_agt_policy.py::ReferenceDecisions::test_positive_negative_and_no_match,partial (policy decisions only)
+test/agt-admission.test.js,"malformed, unknown and caller-authority fields deny before context lookup",tests/governance/test_agt_policy.py::InvalidInputs::test_malformed_requests,partial (policy fields only)
+test/agt-admission.test.js,"canonical profile is ordered, versioned and rejects ambiguous/non-JSON values",,not ported (signed admission kernel)
+test/agt-admission.test.js,"missing, forged, expired, incompatible and insufficient trusted context deny",tests/governance/test_agt_policy.py::HostExample::test_grant_gates_policy_allow,partial (synthetic grant only)
+test/agt-admission.test.js,"signed manifests bind exact policy bytes, target, issuer, freshness and compatibility tuples",,not ported (signed admission kernel)
+test/agt-admission.test.js,parse failures and permissive/malformed policies seal admission,tests/governance/test_agt_policy.py::InvalidInputs::test_malformed_policies,partial (validation only)
+test/agt-admission.test.js,deny overrides an overlapping allow,tests/governance/test_agt_policy.py::ReferenceDecisions::test_conflict_is_order_independent_and_deny_wins,ported
+test/agt-admission.test.js,failed updates seal; generation high-water survives failure; explicit newer repair succeeds,,not ported (signed admission kernel)
+test/agt-admission.test.js,concurrent updates are atomic and invalidate an in-flight pre-admission decision,,not ported (signed admission kernel)
+test/agt-admission.test.js,"context exceptions, timeouts and late resolution never permit dispatch",,not ported (signed admission kernel)
+test/agt-admission.test.js,policy worker deadline denies and leaves no active policy,,not ported (signed admission kernel)
+test/agt-admission.test.js,expiry and clock rollback fail closed for new decisions,,not ported (signed admission kernel)
